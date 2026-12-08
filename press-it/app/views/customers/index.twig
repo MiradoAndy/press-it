@@ -1,0 +1,23 @@
+{% extends 'layout.twig' %}
+{% import 'partials/macros.twig' as ui %}
+{% block title %}Clients{% endblock %}
+{% block body %}
+<div class="heading"><h1>Clients</h1><a class="btn btn-primary" href="{{ base_url }}customers/create">Nouveau client</a></div>
+<form method="get" class="filters" data-live>
+    <label>Recherche <input type="search" name="q" value="{{ query.search }}" placeholder="Nom ou téléphone"></label>
+    <button class="btn">Filtrer</button>
+</form>
+{% if result.rows is empty %}
+    <p class="empty">{{ query.search ? 'Aucun client ne correspond à cette recherche.' : 'Aucun client. Ajoutez le premier avec « Nouveau client ».' }}</p>
+{% else %}
+    <div class="table-wrap"><table>
+        <thead><tr><th>{{ ui.sort(query, 'name', 'Nom') }}</th><th>{{ ui.sort(query, 'phone', 'Téléphone') }}</th><th>{{ ui.sort(query, 'date', 'Inscrit le') }}</th></tr></thead>
+        <tbody>
+        {% for customer in result.rows %}
+            <tr><td><a href="{{ base_url }}customers/{{ customer.id }}">{{ customer.name }}</a></td><td>{{ customer.phone }}</td><td>{{ customer.created_at|day }}</td></tr>
+        {% endfor %}
+        </tbody>
+    </table></div>
+    {{ ui.pages(query, result) }}
+{% endif %}
+{% endblock %}

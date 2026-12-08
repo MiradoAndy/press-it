@@ -1,0 +1,19 @@
+{% extends 'layout.twig' %}
+{% import 'partials/macros.twig' as ui %}
+{% set title = customer ? 'Modifier le client' : 'Nouveau client' %}
+{% block title %}{{ title }}{% endblock %}
+{% block breadcrumb %}{{ ui.crumbs(base_url, [['Clients', 'customers'], [title]]) }}{% endblock %}
+{% block body %}
+<section class="card narrow">
+    <h1>{{ title }}</h1>
+    <form method="post" action="{{ base_url }}customers{{ customer ? '/' ~ customer.id }}">
+        {% include 'partials/csrf.twig' %}
+        {% if not customer %}<input type="hidden" name="form_token" value="{{ form_token() }}">{% endif %}
+        {{ ui.field('name', 'Nom', old.name|default(''), errors, 'text', 'required maxlength="100"') }}
+        {{ ui.field('phone', 'Téléphone', old.phone|default(''), errors, 'tel', 'required maxlength="20"') }}
+        {{ ui.field('email', 'E-mail (facultatif)', old.email|default(''), errors, 'email', 'maxlength="150"') }}
+        {{ ui.field('address', 'Adresse (facultative)', old.address|default(''), errors, 'text', 'maxlength="200"') }}
+        <button class="btn btn-primary">Enregistrer</button>
+    </form>
+</section>
+{% endblock %}

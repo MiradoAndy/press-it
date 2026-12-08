@@ -81,13 +81,13 @@ Niveau 1 : socle:
     ✔ Test : tenter une URL interdite et noter le résultat dans le suivi @deux
 
   Clients:
-    ☐ Liste avec pagination côté serveur @kanty
-    ☐ Détail avec ses dépôts @kanty
-    ☐ 404 pour un identifiant inexistant @kanty
-    ☐ Création avec validation côté serveur @kanty
-    ☐ Modification @kanty
-    ☐ Suppression logique avec confirmation @kanty
-    ☐ État vide « aucun client » @kanty
+    ✔ Liste avec pagination côté serveur @kanty
+    ✔ Détail avec ses dépôts @kanty
+    ✔ 404 pour un identifiant inexistant @kanty
+    ✔ Création avec validation côté serveur @kanty
+    ✔ Modification @kanty
+    ✔ Suppression logique avec confirmation @kanty
+    ✔ État vide « aucun client » @kanty
 
   Maquettes (à faire avant les écrans):
     ☐ Personas et parcours « prendre une commande » @deux
