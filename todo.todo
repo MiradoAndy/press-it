@@ -52,8 +52,8 @@ Niveau 1 : socle:
     ✔ Index sur les colonnes triées, filtrées et cherchées @mirado
     ✔ Dessiner le schéma du modèle et l'ajouter au dépôt @kanty
     ✔ Écrire schema.sql @mirado
-    ☐ Écrire seed.sql : un compte par rôle, catégories (chemises, pantalons, costumes, literie, linge traditionnel), services, clients, commandes @kanty
-    ☐ Vérifier que la base se recrée de zéro @deux
+    ✔ Écrire seed.sql : un compte par rôle, catégories (chemises, pantalons, costumes, literie, linge traditionnel), services, clients, commandes @kanty
+    ✔ Vérifier que la base se recrée de zéro @deux
 
   Base commune de l'application:
     ☐ Layout Twig : menu, zone de messages, contenu @kanty
