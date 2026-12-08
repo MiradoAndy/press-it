@@ -187,32 +187,32 @@ Niveau 3 : avancé (seulement si le niveau 2 est validé):
 Note de recherche (3 à 5 lignes par question, au moins une source fiable):
 
   Fonctionnalités:
-    ☐ Comment stocker un mot de passe en sécurité ? @mirado
-    ☐ Session ou jeton : quelle différence ? @mirado
-    ☐ Authentification et autorisation : quelle différence ? Où vérifier les droits ? @mirado
-    ☐ Que désigne une route ? Comment traiter une adresse inexistante ? @mirado
-    ☐ Pagination côté client ou serveur ? Comment trier et filtrer sans tout charger ? @mirado
-    ☐ Qu'est-ce que le problème N+1 ? Comment réagir à un identifiant inexistant ? @mirado
-    ☐ Où valider les données ? Comment éviter le double envoi ? @mirado
-    ☐ Suppression logique ou définitive ? Que devient une donnée liée ? @mirado
-    ☐ Quels indicateurs pour un pressing ? Quel graphique pour quelle donnée ? @kanty
-    ☐ Quelles modifications demandent une vérification supplémentaire ? @kanty
-    ☐ Quels états par écran ? Comment présenter une erreur sans détail technique ? @kanty
+    ✔ Comment stocker un mot de passe en sécurité ? @mirado
+    ✔ Session ou jeton : quelle différence ? @mirado
+    ✔ Authentification et autorisation : quelle différence ? Où vérifier les droits ? @mirado
+    ✔ Que désigne une route ? Comment traiter une adresse inexistante ? @mirado
+    ✔ Pagination côté client ou serveur ? Comment trier et filtrer sans tout charger ? @mirado
+    ✔ Qu'est-ce que le problème N+1 ? Comment réagir à un identifiant inexistant ? @mirado
+    ✔ Où valider les données ? Comment éviter le double envoi ? @mirado
+    ✔ Suppression logique ou définitive ? Que devient une donnée liée ? @mirado
+    ✔ Quels indicateurs pour un pressing ? Quel graphique pour quelle donnée ? @kanty
+    ✔ Quelles modifications demandent une vérification supplémentaire ? @kanty
+    ✔ Quels états par écran ? Comment présenter une erreur sans détail technique ? @kanty
 
   Design:
-    ☐ Que désignent un persona et un parcours utilisateur ? @kanty
-    ☐ Comment organiser un menu ? Que montre un tri par cartes ? @kanty
-    ☐ Que contient une charte graphique ? @kanty
-    ☐ Grille, espacement, hiérarchie typographique : quelles pratiques ? @kanty
-    ☐ Quel contraste minimal ? Quelle taille de zone tactile ? @kanty
-    ☐ Que désigne un design system ? @kanty
-    ☐ Quels états dessiner pour un composant ? @kanty
-    ☐ Quels outils de maquette ? Comment tester avec peu d'utilisateurs ? @kanty
+    ✔ Que désignent un persona et un parcours utilisateur ? @kanty
+    ✔ Comment organiser un menu ? Que montre un tri par cartes ? @kanty
+    ✔ Que contient une charte graphique ? @kanty
+    ✔ Grille, espacement, hiérarchie typographique : quelles pratiques ? @kanty
+    ✔ Quel contraste minimal ? Quelle taille de zone tactile ? @kanty
+    ✔ Que désigne un design system ? @kanty
+    ✔ Quels états dessiner pour un composant ? @kanty
+    ✔ Quels outils de maquette ? Comment tester avec peu d'utilisateurs ? @kanty
 
   Consignes:
-    ☐ Justifier chaque choix technique @deux
-    ☐ Sourcer chaque valeur chiffrée (taille, contraste, durée) @deux
-    ☐ Signaler les points ouverts ou non résolus @deux
+    ✔ Justifier chaque choix technique @deux
+    ✔ Sourcer chaque valeur chiffrée (taille, contraste, durée) @deux
+    ✔ Signaler les points ouverts ou non résolus @deux
     ☐ Chacun relit les réponses de l'autre @deux
 
 
