@@ -5,11 +5,16 @@
 <section class="card narrow">
     <h1>Connexion</h1>
     {% if error is defined %}<p class="alert alert-error" role="alert">⚠ {{ error }}</p>{% endif %}
+    {% if locked is defined %}
+        <p class="alert alert-error" role="alert">⚠ Trop d'essais. Réessayez dans <span data-countdown="{{ locked }}">{{ '%d:%02d'|format(locked // 60, locked % 60) }}</span> (min:s).</p>
+    {% endif %}
     <form method="post" action="{{ base_url }}login">
+        <fieldset class="plain" {{ locked is defined ? 'disabled' }}>
         {% include 'partials/csrf.twig' %}
         {{ ui.field('email', 'E-mail', old.email|default(''), [], 'email', 'required autocomplete="username"') }}
         {{ ui.field('password', 'Mot de passe', '', [], 'password', 'required autocomplete="current-password"') }}
         <button class="btn btn-primary">Se connecter</button>
+        </fieldset>
     </form>
     <p><a href="{{ base_url }}password/forgot">Mot de passe oublié ?</a></p>
 </section>

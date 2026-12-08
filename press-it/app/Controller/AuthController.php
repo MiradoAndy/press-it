@@ -8,29 +8,43 @@ use App\Repository\LoginAttemptRepository;
 use App\Repository\UserRepository;
 use App\Support\Validator;
 use App\Support\Web;
+use flight\Session;
 
 /** Inscription, connexion et déconnexion. */
 class AuthController extends Controller
 {
-    public function __construct(Web $web, private UserRepository $users, private LoginAttemptRepository $attempts)
-    {
+    public function __construct(
+        Web $web,
+        private UserRepository $users,
+        private LoginAttemptRepository $attempts,
+        private Session $session
+    ) {
         parent::__construct($web);
     }
 
     public function showLogin(): void
     {
-        $this->render('auth/login');
+        // L'e-mail bloqué est gardé en session : le blocage reste affiché après un rechargement.
+        $email = (string) $this->session->get('blocked_email');
+        $seconds = $email === '' ? 0 : $this->attempts->secondsBlocked($email, $this->ip());
+        if ($seconds === 0) {
+            $this->session->delete('blocked_email');
+            $this->render('auth/login');
+
+            return;
+        }
+
+        $this->render('auth/login', ['locked' => $seconds, 'old' => ['email' => $email]], 429);
     }
 
     public function login(): void
     {
         $input = new Validator($this->input());
         $email = mb_strtolower($input->value('email'));
-        $ip = (string) $this->web->app->request()->ip;
+        $ip = $this->ip();
         // Même réponse que le compte existe ou non, et mot de passe non vérifié pendant le blocage.
-        if ($this->attempts->isBlocked($email, $ip)) {
-            $error = "Trop d'essais. Réessayez dans 15 minutes.";
-            $this->render('auth/login', ['error' => $error, 'old' => ['email' => $email]], 429);
+        if ($this->attempts->secondsBlocked($email, $ip) > 0) {
+            $this->showBlocked($email);
 
             return;
         }
@@ -39,6 +53,11 @@ class AuthController extends Controller
         $error = null;
         if ($user === null || !password_verify($input->value('password'), $user['password_hash'])) {
             $this->attempts->recordFailure($email, $ip);
+            if ($this->attempts->secondsBlocked($email, $ip) > 0) {
+                $this->showBlocked($email);
+
+                return;
+            }
             $error = 'E-mail ou mot de passe incorrect.';
         } elseif ($user['status'] === 'pending') {
             $error = "Votre compte attend la validation d'un administrateur.";
@@ -55,6 +74,18 @@ class AuthController extends Controller
         $this->web->auth->login((int) $user['id']);
         $this->log('connexion', 'compte', (int) $user['id']);
         $this->redirect('/orders', 'Bienvenue ' . $user['name'] . '.');
+    }
+
+    /** Redirection : recharger la page ne renvoie pas le formulaire. */
+    private function showBlocked(string $email): void
+    {
+        $this->session->set('blocked_email', $email);
+        $this->redirect('/login');
+    }
+
+    private function ip(): string
+    {
+        return (string) $this->web->app->request()->ip;
     }
 
     public function showRegister(): void

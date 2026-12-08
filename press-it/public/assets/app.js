@@ -14,6 +14,20 @@ window.addEventListener('pageshow', (event) => {
     if (event.persisted) location.reload();
 });
 
+// Connexion bloquée : compte à rebours, puis rechargement qui réactive le formulaire
+const countdown = document.querySelector('[data-countdown]');
+if (countdown) {
+    const end = Date.now() + Number(countdown.dataset.countdown) * 1000;
+    const timer = setInterval(() => {
+        const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+        countdown.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+        if (left === 0) {
+            clearInterval(timer);
+            location.reload();
+        }
+    }, 1000);
+}
+
 // Recherche et filtres : envoi après 400 ms sans saisie
 document.querySelectorAll('form[data-live]').forEach((form) => {
     let timer;

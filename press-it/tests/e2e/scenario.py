@@ -9,6 +9,7 @@ import http.cookiejar
 import os
 import pathlib
 import re
+import sqlite3
 import socket
 import subprocess
 import sys
@@ -211,9 +212,18 @@ try:
     # Limite d'essais de connexion
     intruder = Client()
     for _ in range(5):
+        code, html, url = intruder.login('gestionnaire@press-it.test', 'faux')
+    check('blocage au 5e échec', code == 429 and url == '/login' and '<fieldset class="plain" disabled>' in html, html)
+    check('bon mot de passe refusé pendant le blocage', intruder.login('gestionnaire@press-it.test')[0] == 429)
+    code, html, _ = intruder.get('/login')
+    check('blocage gardé après rechargement', code == 429 and 'data-countdown' in html, html)
+    with sqlite3.connect(database) as db:  # simule les 3 minutes écoulées
+        db.execute("UPDATE login_attempts SET attempted_at = datetime(attempted_at, '-1 day')")
+    db.close()
+    code, html, _ = intruder.get('/login')
+    check('formulaire réactivé après le délai', code == 200 and 'disabled' not in html, html)
+    for _ in range(5):
         intruder.login('gestionnaire@press-it.test', 'faux')
-    code, html, _ = intruder.login('gestionnaire@press-it.test')
-    check('blocage après 5 échecs', code == 429 and 'Trop' in html, html)
     check('autres comptes non bloqués', Client().login('admin@press-it.test')[2] == '/orders')
 
     # Mot de passe oublié (e-mail écrit dans le journal local)

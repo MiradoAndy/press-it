@@ -34,6 +34,9 @@ td.actions, td .actions { margin: 0; }
 .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
 .btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; }
 .btn:disabled { opacity: .6; cursor: wait; }
+fieldset.plain { border: 0; margin: 0; padding: 0; }
+fieldset:disabled input { background: #f1f5f9; cursor: not-allowed; }
+fieldset:disabled .btn { cursor: not-allowed; }
 :focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
 
 .card { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: var(--space); margin: 0 0 var(--space); }

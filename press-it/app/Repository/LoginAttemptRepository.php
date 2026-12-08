@@ -4,18 +4,23 @@ declare(strict_types=1);
 
 namespace App\Repository;
 
-/** Après 5 échecs en 15 minutes, un e-mail est bloqué pour l'adresse IP qui essaie. */
+/** Après 5 échecs en 3 minutes, un e-mail est bloqué pour l'adresse IP qui essaie. */
 class LoginAttemptRepository extends Repository
 {
     private const MAX_FAILURES = 5;
-    private const WINDOW = 900; // secondes
+    private const WINDOW = 180; // secondes
 
-    public function isBlocked(string $email, string $ip): bool
+    /** Secondes à attendre avant de pouvoir réessayer ; 0 si rien n'est bloqué. */
+    public function secondsBlocked(string $email, string $ip): int
     {
-        return $this->scalar(
-            'SELECT COUNT(*) FROM login_attempts WHERE email = ? AND ip = ? AND attempted_at > ?',
+        // Le blocage dure tant que le 5e échec le plus récent reste dans la fenêtre.
+        $row = $this->one(
+            'SELECT attempted_at FROM login_attempts WHERE email = ? AND ip = ? AND attempted_at > ?
+             ORDER BY attempted_at DESC LIMIT 1 OFFSET ' . (self::MAX_FAILURES - 1),
             [$email, $ip, $this->windowStart()]
-        ) >= self::MAX_FAILURES;
+        );
+
+        return $row === null ? 0 : max(1, (int) strtotime($row['attempted_at']) + self::WINDOW - time());
     }
 
     public function recordFailure(string $email, string $ip): void
