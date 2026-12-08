@@ -6,7 +6,7 @@
 <section class="card">
     <h1>Dépôt n° {{ order.id }} <span class="badge">{{ status_labels[order.status] }}</span></h1>
     <dl>
-        <dt>Client</dt><dd><a href="{{ base_url }}customers/{{ order.customer_id }}">{{ order.customer_name }}</a> ({{ order.customer_phone }})</dd>
+        <dt>Client</dt><dd>{% if order.customer_deleted_at %}{{ order.customer_name }} (client supprimé){% else %}<a href="{{ base_url }}customers/{{ order.customer_id }}">{{ order.customer_name }}</a>{% endif %} ({{ order.customer_phone }})</dd>
         <dt>Saisi par</dt><dd>{{ order.user_name }}</dd>
         <dt>Déposé le</dt><dd>{{ order.created_at|day }}</dd>
         <dt>Retrait prévu</dt><dd>{{ order.pickup_date|day }}</dd>

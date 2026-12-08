@@ -176,6 +176,8 @@ try:
 
     # Suppression logique, corbeille
     check('suppression client', 'corbeille' in boss.post(f'/customers/{cid}', f'/customers/{cid}/delete', {})[1], boss.last)
+    html = boss.get(f'/orders/{oid}')[1]
+    check('pas de lien vers un client supprimé', 'client supprimé' in html and f'customers/{cid}"' not in html, html)
     check('absent de la liste', 'Aucun client' in boss.get('/customers?q=Démo'.replace('é', '%C3%A9'))[1], boss.last)
     check('corbeille', 'Démo Client 2' in boss.get('/trash')[1], boss.last)
     check('gestionnaire ne purge pas', boss.get(f'/trash/customers/{cid}/purge')[0] == 403)

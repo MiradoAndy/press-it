@@ -71,7 +71,8 @@ class OrderRepository extends SoftDeletableRepository
     public function find(int $id): ?array
     {
         return $this->one(
-            'SELECT o.*, c.name AS customer_name, c.phone AS customer_phone, u.name AS user_name '
+            'SELECT o.*, c.name AS customer_name, c.phone AS customer_phone, c.deleted_at AS customer_deleted_at, '
+            . 'u.name AS user_name '
             . self::FROM . ' JOIN users u ON u.id = o.user_id WHERE o.id = ? AND o.deleted_at IS NULL',
             [$id]
         );
