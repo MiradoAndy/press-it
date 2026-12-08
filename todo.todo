@@ -21,7 +21,7 @@ Organisation et environnement:
   ✔ Squelette Flight installé et commité @mirado
   ✔ .gitignore en place @mirado
   ✔ README d'installation @mirado
-  ☐ Pousser tous les commits sur GitHub @mirado
+  ✔ Pousser tous les commits sur GitHub @mirado
   ☐ Cloner et installer en suivant le README, signaler ce qui bloque @kanty
   ☐ Vérifier PHP 8.2+, Composer et pdo_sqlite (php -m) @kanty
   ☐ Valider les règles de branches et de commits du README @deux
@@ -97,8 +97,8 @@ Niveau 1 : socle:
   Validation du niveau 1:
     ☐ Inscription, connexion, déconnexion, rôles et clients testés par l'autre membre @deux
     ☐ Remplir Avancement/Flightphp-Avancement-20260712.md @deux
-    ☐ Corriger les statuts : étapes 3 et 4 marquées « Terminé » alors que des cases sont vides @mirado
-    ☐ Noter l'adresse du dernier commit @mirado
+    ✔ Corriger les statuts : étapes 3 et 4 marquées « Terminé » alors que des cases sont vides @mirado
+    ✔ Noter l'adresse du dernier commit @mirado
 
 
 Niveau 2 : complet:
@@ -136,7 +136,7 @@ Niveau 2 : complet:
     ✔ Saisie conservée après erreur @deux
     ✔ Protection contre le double envoi (jeton ou bouton désactivé) @mirado
     ✔ Validation serveur au moins aussi stricte que côté client @deux
-    ☐ Tableau des règles de validation dans le suivi @deux
+    ✔ Tableau des règles de validation dans le suivi @deux
 
   Suppression:
     ✔ deleted_at sur les entités concernées, ignoré par les listes et recherches @deux
@@ -178,7 +178,7 @@ Niveau 2 : complet:
 
 
 Niveau 3 : avancé (seulement si le niveau 2 est validé):
-  ☐ Mot de passe oublié par e-mail : jeton à usage unique et expirant @mirado
+  ☐ Mot de passe oublié par e-mail : jeton à usage unique et expirant @mirado (fait sauf l'envoi SMTP réel : le lien est écrit dans app/log/mails.log)
   ✔ Historique des changements de statut @mirado
   ✔ Corbeille avec restauration @kanty
   ✔ Journal des actions (AuditLog : qui, quoi, quand) @mirado
@@ -233,32 +233,32 @@ Rendu final:
 Textes à rédiger dans les suivis:
 
   Suivi niveau 1 (Flightphp-Avancement-20260712.md):
-    ☐ Versions de PHP et Composer, case pdo_sqlite @deux
-    ☐ Connexion PDO fonctionnelle (à vérifier et cocher) @mirado
-    ☐ Recopier le tableau des droits et les pistes de recherche traitées @deux
-    ☐ Entités retenues et choix (clés, contraintes, suppression logique) @mirado
-    ☐ Choix techniques justifiés (organisation, erreurs, validation) @deux
-    ☐ Résultat du test de sécurité (changer l'identifiant dans l'adresse) @mirado
-    ☐ Décisions de design (couleurs, polices, composants) @kanty
+    ✔ Versions de PHP et Composer, case pdo_sqlite @deux
+    ✔ Connexion PDO fonctionnelle (à vérifier et cocher) @mirado
+    ✔ Recopier le tableau des droits et les pistes de recherche traitées @deux
+    ✔ Entités retenues et choix (clés, contraintes, suppression logique) @mirado
+    ✔ Choix techniques justifiés (organisation, erreurs, validation) @deux
+    ✔ Résultat du test de sécurité (changer l'identifiant dans l'adresse) @mirado
+    ✔ Décisions de design (couleurs, polices, composants) @kanty
     ☐ Difficultés, répartition, dates, dernier commit, bilan @deux
 
   Suivi niveau 2 (Flightphp-Avancement-20261208.md):
-    ☐ Prérequis : cocher les 5 points du niveau 1 @deux
-    ☐ Prérequis : noter les points du niveau 1 encore fragiles @deux
-    ☐ Étape 1 : justifier les clés étrangères et contraintes sur le prix et le stock @kanty
-    ☐ Étape 2 : expliquer en 3 lignes le calcul du total et la copie du prix unitaire @mirado
-    ☐ Étape 2 : résultat du test des droits sur les commandes @kanty
-    ☐ Étape 3 : expliquer en 3 lignes le chemin d'un filtre jusqu'à la requête SQL @mirado
-    ☐ Étape 3 : nombre de lignes testées et temps constaté @mirado
-    ☐ Étape 4 : règles et messages d'erreur de chaque formulaire @deux
-    ☐ Étape 5 : règle pour les données liées et justification @deux
-    ☐ Étape 6 : type de graphique et justification @kanty
-    ☐ Étape 6 : coller la requête SQL principale du tableau de bord @mirado
-    ☐ Étape 7 : résultat du test de modification du rôle @mirado
-    ☐ Étape 8 : liste des écrans testés avec retour et rafraîchissement @kanty
+    ✔ Prérequis : cocher les 5 points du niveau 1 @deux
+    ✔ Prérequis : noter les points du niveau 1 encore fragiles @deux
+    ✔ Étape 1 : justifier les clés étrangères et contraintes sur le prix et le stock @kanty
+    ✔ Étape 2 : expliquer en 3 lignes le calcul du total et la copie du prix unitaire @mirado
+    ✔ Étape 2 : résultat du test des droits sur les commandes @kanty
+    ✔ Étape 3 : expliquer en 3 lignes le chemin d'un filtre jusqu'à la requête SQL @mirado
+    ✔ Étape 3 : nombre de lignes testées et temps constaté @mirado
+    ✔ Étape 4 : règles et messages d'erreur de chaque formulaire @deux
+    ✔ Étape 5 : règle pour les données liées et justification @deux
+    ✔ Étape 6 : type de graphique et justification @kanty
+    ✔ Étape 6 : coller la requête SQL principale du tableau de bord @mirado
+    ✔ Étape 7 : résultat du test de modification du rôle @mirado
+    ☐ Étape 8 : liste des écrans testés avec retour et rafraîchissement @kanty (à tester à la main)
     ☐ Étape 9 : valeur du contraste mesuré, remarques du testeur et corrections @kanty
-    ☐ Vue d'ensemble : statut et date de fin de chaque étape, au fur et à mesure @deux
-    ☐ Colonnes « Date » et « Réalisé par » des tableaux @deux
+    ✔ Vue d'ensemble : statut et date de fin de chaque étape, au fur et à mesure @deux
+    ✔ Colonnes « Date » et « Réalisé par » des tableaux @deux
     ☐ Dernier commit, répartition globale et bilan @deux
 
 
