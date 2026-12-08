@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Repository\LoginAttemptRepository;
 use App\Repository\UserRepository;
 use App\Support\Validator;
 use App\Support\Web;
@@ -11,7 +12,7 @@ use App\Support\Web;
 /** Inscription, connexion et déconnexion. */
 class AuthController extends Controller
 {
-    public function __construct(Web $web, private UserRepository $users)
+    public function __construct(Web $web, private UserRepository $users, private LoginAttemptRepository $attempts)
     {
         parent::__construct($web);
     }
@@ -25,10 +26,19 @@ class AuthController extends Controller
     {
         $input = new Validator($this->input());
         $email = mb_strtolower($input->value('email'));
+        $ip = (string) $this->web->app->request()->ip;
+        // Même réponse que le compte existe ou non, et mot de passe non vérifié pendant le blocage.
+        if ($this->attempts->isBlocked($email, $ip)) {
+            $error = "Trop d'essais. Réessayez dans 15 minutes.";
+            $this->render('auth/login', ['error' => $error, 'old' => ['email' => $email]], 429);
+
+            return;
+        }
         $user = $this->users->findByEmail($email);
 
         $error = null;
         if ($user === null || !password_verify($input->value('password'), $user['password_hash'])) {
+            $this->attempts->recordFailure($email, $ip);
             $error = 'E-mail ou mot de passe incorrect.';
         } elseif ($user['status'] === 'pending') {
             $error = "Votre compte attend la validation d'un administrateur.";
@@ -41,6 +51,7 @@ class AuthController extends Controller
             return;
         }
 
+        $this->attempts->clear($email, $ip);
         $this->web->auth->login((int) $user['id']);
         $this->log('connexion', 'compte', (int) $user['id']);
         $this->redirect('/orders', 'Bienvenue ' . $user['name'] . '.');

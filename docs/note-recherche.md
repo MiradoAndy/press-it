@@ -122,7 +122,8 @@ seul) ; lien de réinitialisation valable 1 heure et à usage unique
 ## Points ouverts
 
 - Les e-mails sont écrits dans `app/log/mails.log` ; aucun envoi SMTP réel.
-- Pas de limitation du nombre d'essais de connexion.
+- La limite d'essais de connexion (5 en 15 minutes) porte sur le couple e-mail + adresse IP :
+  elle ne freine pas une attaque répartie sur plusieurs adresses ou plusieurs comptes.
 - Longueur minimale du mot de passe inférieure à la recommandation NIST actuelle.
 - Statuts et stock : choix à confirmer avec l'enseignant.
 - Affichage testé en fenêtre de 500 px, pas sur un téléphone réel.

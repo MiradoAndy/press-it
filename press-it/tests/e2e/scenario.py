@@ -208,6 +208,14 @@ try:
     # Déconnexion
     check('déconnexion', 'déconnecté' in emp.post('/orders', '/logout', {})[1] and emp.get('/orders')[2] == '/login', emp.last)
 
+    # Limite d'essais de connexion
+    intruder = Client()
+    for _ in range(5):
+        intruder.login('gestionnaire@press-it.test', 'faux')
+    code, html, _ = intruder.login('gestionnaire@press-it.test')
+    check('blocage après 5 échecs', code == 429 and 'Trop' in html, html)
+    check('autres comptes non bloqués', Client().login('admin@press-it.test')[2] == '/orders')
+
     # Mot de passe oublié (e-mail écrit dans le journal local)
     visitor.post('/password/forgot', '/password/forgot', {'email': 'employe@press-it.test'})
     mails = open('app/log/mails.log', encoding='utf-8').read()

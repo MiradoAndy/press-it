@@ -28,7 +28,7 @@
 - [x] La base SQLite se recrée à partir de `schema.sql` et `seed.sql`
 - [x] Le `README` permet de lancer le projet
 
-**Points du niveau 1 encore fragiles à corriger avant de continuer :** pas de limite d'essais de connexion ; mot de passe oublié sans envoi d'e-mail réel ; code à relire et comprendre par les deux membres.
+**Points du niveau 1 encore fragiles à corriger avant de continuer :** mot de passe oublié sans envoi d'e-mail réel ; code à relire et comprendre par les deux membres.
 
 ---
 

@@ -24,6 +24,7 @@ erDiagram
     order_lines { int id PK; int order_id FK; int product_id FK; int quantity; int unit_price }
     order_status_history { int id PK; int order_id FK; int user_id FK; string status; string created_at }
     password_resets { int id PK; int user_id FK; string token_hash UK; string expires_at }
+    login_attempts { int id PK; string email; string ip; string attempted_at }
     audit_logs { int id PK; int user_id FK; string action; string entity; int entity_id; string created_at }
 ```
 

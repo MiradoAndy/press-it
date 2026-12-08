@@ -2,6 +2,7 @@
 PRAGMA foreign_keys = OFF;
 DROP TABLE IF EXISTS audit_logs;
 DROP TABLE IF EXISTS password_resets;
+DROP TABLE IF EXISTS login_attempts;
 DROP TABLE IF EXISTS order_status_history;
 DROP TABLE IF EXISTS order_lines;
 DROP TABLE IF EXISTS orders;
@@ -83,6 +84,14 @@ CREATE TABLE password_resets (
     expires_at TEXT NOT NULL
 );
 
+-- Échecs de connexion récents, pour limiter les essais de mots de passe.
+CREATE TABLE login_attempts (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    email        TEXT NOT NULL,
+    ip           TEXT NOT NULL,
+    attempted_at TEXT NOT NULL
+);
+
 CREATE TABLE audit_logs (
     id         INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id    INTEGER REFERENCES users (id) ON DELETE SET NULL,
@@ -99,3 +108,4 @@ CREATE INDEX idx_orders_customer ON orders (customer_id);
 CREATE INDEX idx_orders_status ON orders (status);
 CREATE INDEX idx_orders_created ON orders (created_at);
 CREATE INDEX idx_lines_order ON order_lines (order_id);
+CREATE INDEX idx_attempts ON login_attempts (email, ip);
