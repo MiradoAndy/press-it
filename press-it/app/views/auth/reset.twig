@@ -1,0 +1,13 @@
+{% extends 'layout.twig' %}
+{% import 'partials/macros.twig' as ui %}
+{% block title %}Nouveau mot de passe{% endblock %}
+{% block body %}
+<section class="card narrow">
+    <h1>Nouveau mot de passe</h1>
+    <form method="post" action="{{ base_url }}password/reset/{{ token }}">
+        {% include 'partials/csrf.twig' %}
+        {{ ui.field('password', 'Nouveau mot de passe', '', errors|default([]), 'password', 'required minlength="8"') }}
+        <button class="btn btn-primary">Enregistrer</button>
+    </form>
+</section>
+{% endblock %}

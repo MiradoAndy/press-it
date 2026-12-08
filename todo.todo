@@ -179,9 +179,9 @@ Niveau 2 : complet:
 
 Niveau 3 : avancé (seulement si le niveau 2 est validé):
   ☐ Mot de passe oublié par e-mail : jeton à usage unique et expirant @mirado
-  ☐ Historique des changements de statut @mirado
+  ✔ Historique des changements de statut @mirado
   ☐ Corbeille avec restauration @kanty
-  ☐ Journal des actions (AuditLog : qui, quoi, quand) @mirado
+  ✔ Journal des actions (AuditLog : qui, quoi, quand) @mirado
 
 
 Note de recherche (3 à 5 lignes par question, au moins une source fiable):

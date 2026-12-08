@@ -1,0 +1,13 @@
+{% extends 'layout.twig' %}
+{% import 'partials/macros.twig' as ui %}
+{% block title %}Mot de passe oublié{% endblock %}
+{% block body %}
+<section class="card narrow">
+    <h1>Mot de passe oublié</h1>
+    <form method="post" action="{{ base_url }}password/forgot">
+        {% include 'partials/csrf.twig' %}
+        {{ ui.field('email', 'E-mail du compte', '', [], 'email', 'required') }}
+        <button class="btn btn-primary">Recevoir un lien</button>
+    </form>
+</section>
+{% endblock %}
