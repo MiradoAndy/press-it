@@ -28,6 +28,13 @@ if (countdown) {
     }, 1000);
 }
 
+// Accueil : le menu sans fond change de couleur après la photo
+const hero = document.querySelector('.hero');
+if (hero) {
+    const topbar = document.querySelector('.topbar');
+    const paint = () => topbar.classList.toggle('past-hero', window.scrollY > hero.offsetHeight - topbar.offsetHeight);
+}
+
 // Recherche et filtres : envoi après 400 ms sans saisie
 document.querySelectorAll('form[data-live]').forEach((form) => {
     let timer;

@@ -12,3 +12,6 @@ Desktop.ini
 
 # Réglages locaux des outils IA
 .claude/settings.local.json
+
+# Image de banque d'images avec filigrane : ne pas publier sans licence
+press-it/public/assets/noel/main.png

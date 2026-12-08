@@ -1,17 +1,105 @@
 {% extends 'layout.twig' %}
+{% block body_class %}page-home{% endblock %}
+
+{% block styles %}<link rel="stylesheet" href="{{ base_url }}assets/neige.css">{% endblock %}
+
+{% block header %}
+{% set user = current_user() %}
+<header class="topbar xmas-bar">
+    <a class="brand" href="{{ base_url }}">press-it</a>
+    <div class="xmas-account">
+        {% if user %}
+            <a class="xmas-btn" href="{{ base_url }}orders">Mon espace</a>
+        {% else %}
+            <a href="{{ base_url }}login">Connexion</a>
+            <a class="xmas-btn" href="{{ base_url }}register">Inscription</a>
+        {% endif %}
+    </div>
+</header>
+{% endblock %}
+
 {% block body %}
-<h1>Pressing et laverie</h1>
-<p>Déposez votre linge, nous le rendons propre et repassé. Voici nos tarifs.</p>
-{% if products is empty %}
-    <p class="empty">Les tarifs seront bientôt affichés.</p>
-{% else %}
-    <div class="table-wrap"><table>
-        <thead><tr><th>Catégorie</th><th>Service</th><th class="num">Prix</th><th class="num">Délai</th></tr></thead>
-        <tbody>
-        {% for product in products %}
-            <tr><td>{{ product.category_name }}</td><td>{{ product.name }}</td><td class="num">{{ product.price|money }}</td><td class="num">{{ product.delay_days }} j</td></tr>
+<div class="neige" aria-hidden="true">{% for flocon in 1..90 %}<i></i>{% endfor %}</div>
+
+<section class="hero">
+    <div class="hero-title">
+        <p>Des tenues impeccables pour</p>
+        <h1 class="script">Noël</h1>
+    </div>
+    <a class="santa" href="#tarifs">
+        <img src="{{ base_url }}assets/noel/main.png" alt="">
+        <span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg>
+            <small>Voir les</small>
+            <strong>Tarifs</strong>
+        </span>
+        <img class="pouce" src="{{ base_url }}assets/noel/main.png" alt="">
+    </a>
+    <img class="hero-art" src="{{ base_url }}assets/noel/sapin.png" alt="">
+</section>
+
+<section class="feature">
+    <img class="spiral s1" src="{{ base_url }}assets/noel/spirale.svg" alt="">
+    <img class="spiral s2" src="{{ base_url }}assets/noel/spirale.svg" alt="">
+    <div class="feature-text">
+        <h2>Découvrez nos services de fête</h2>
+        <p>HO HO HO ! La période la plus joyeuse de l'année est là. Confiez-nous chemises, costumes, draps et tenues traditionnelles, et profitez des préparatifs.</p>
+        <a class="pill" href="#tarifs">Voir les services</a>
+    </div>
+    <div class="panel"><img src="{{ base_url }}assets/noel/hotte.svg" alt="Hotte remplie de cadeaux"></div>
+    <img class="sleigh" src="{{ base_url }}assets/noel/traineau.svg" alt="">
+</section>
+
+<section class="checklist" id="tarifs">
+    <h2>Terminez votre <em>liste</em> de fête</h2>
+    <p class="sub">Pour éviter la course de dernière minute, voici nos tarifs et nos délais.</p>
+    {% set icons = {'Chemises': 'chemises', 'Costumes': 'costumes', 'Pantalons': 'pantalons', 'Literie': 'literie', 'Linge traditionnel': 'traditionnel'} %}
+    <ul class="cards">
+        {% for service in services %}
+            <li>
+                <strong>{{ service.price|money }}</strong>
+                <img src="{{ base_url }}assets/noel/{{ icons[service.category_name]|default('autre') }}.svg" alt="">
+                <span>{{ service.name }}<small>Prêt en {{ service.delay_days }} j</small></span>
+            </li>
+        {% else %}
+            <li class="none">Les tarifs seront bientôt affichés.</li>
         {% endfor %}
-        </tbody>
-    </table></div>
-{% endif %}
+    </ul>
+</section>
+
+<section class="feature reverse" id="etapes">
+    <img class="spiral s3" src="{{ base_url }}assets/noel/spirale.svg" alt="">
+    <div class="art"><img src="{{ base_url }}assets/noel/couronne.svg" alt="Couronne de Noël"></div>
+    <div class="feature-text">
+        <h2>Comment préparer votre linge de fête</h2>
+        <ol>
+            <li>Déposez votre linge au comptoir : chaque article et la date de retrait sont notés.</li>
+            <li>Nous lavons, nettoyons à sec ou repassons selon le service choisi.</li>
+            <li>Retirez votre linge à la date prévue et réglez le solde.</li>
+        </ol>
+        <a class="pill" href="#tarifs">Choisir un service</a>
+    </div>
+</section>
+
+<section class="news" id="nouvelles">
+    <h2>Recevez nos nouvelles de saison</h2>
+    <form method="post" action="{{ base_url }}newsletter">
+        {% include 'partials/csrf.twig' %}
+        <input type="email" name="email" required maxlength="150" placeholder="Votre adresse e-mail" aria-label="Votre adresse e-mail">
+        <button aria-label="S'inscrire aux nouvelles">→</button>
+    </form>
+</section>
+
+<footer class="xmas-footer">
+    <div>
+        <p class="script">press-it</p>
+        <p>Pressing et laverie, pour des fêtes sans faux pli.</p>
+    </div>
+    <nav aria-label="Pied de page">
+        <a href="{{ base_url }}">Accueil</a><a href="#etapes">Comment ça marche</a><a href="#tarifs">Tarifs</a>
+        <a href="{{ base_url }}login">Connexion</a><a href="{{ base_url }}register">Inscription</a>
+    </nav>
+    <div class="socials" aria-hidden="true"><span>f</span><span>◎</span><span>t</span><span>in</span></div>
+    <p class="legal">© {{ 'now'|date('Y') }} press-it · Projet ITUniversity</p>
+</footer>
 {% endblock %}

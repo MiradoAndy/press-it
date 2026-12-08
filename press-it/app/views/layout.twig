@@ -7,8 +7,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}Accueil{% endblock %} · press-it</title>
     <link rel="stylesheet" href="{{ base_url }}assets/app.css">
+    {% block styles %}{% endblock %}
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
+{% block header %}
 <header class="topbar">
     <a class="brand" href="{{ base_url }}">🧺 press-it</a>
     <nav>
@@ -32,6 +34,7 @@
         {% endif %}
     </div>
 </header>
+{% endblock %}
 <main>
     {% block breadcrumb %}{% endblock %}
     {% set message = flash() %}

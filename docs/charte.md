@@ -21,3 +21,14 @@
 | Lien sur fond | 6,41 : 1 | 4,5 : 1 |
 
 Source du seuil : <https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html>
+
+## Page d'accueil (thème de Noël)
+
+- **Couleurs :** rouge `#cb272e`, fond blanc, texte `#171717`.
+- **Polices :** Mr Dafoe (titres manuscrits) et Young Serif, licence SIL OFL, fournies dans
+  `press-it/public/assets/fonts/` (source : <https://github.com/google/fonts>).
+- **Illustrations :** SVG créés pour le projet, dans `press-it/public/assets/noel/`.
+- **Photo du sapin :** `noel/sapin.png`, fournie par le binôme ; origine et licence à vérifier.
+- **Forêt en fond :** `noel/pins.png`, silhouettes tirées d'une peinture de sapin fournie par le
+  binôme ; origine et licence à vérifier.
+- **Mise en page :** inspirée d'une maquette de boutique de Noël, adaptée au pressing.
