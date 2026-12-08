@@ -129,7 +129,7 @@ Niveau 2 : complet:
     ✔ Filtres statut, catégorie, période @mirado
     ✔ Paramètres conservés dans l'adresse @kanty
     ✔ Message clair si aucun résultat @kanty
-    ☐ Test avec beaucoup de lignes : noter le nombre et le temps @mirado
+    ✔ Test avec beaucoup de lignes : noter le nombre et le temps @mirado
 
   Formulaires complets:
     ✔ Erreur affichée près du champ @deux
@@ -227,7 +227,7 @@ Rendu final:
   ☐ Comprendre, tester et savoir expliquer tout code généré par IA @deux
   ☐ Journal de séance après chaque séance @deux
   ☐ Répartition du travail et bilan @deux
-  ☐ composer test et composer analyse sans erreur @deux
+  ✔ composer test et composer analyse sans erreur @deux
 
 
 Textes à rédiger dans les suivis:
