@@ -90,9 +90,9 @@ Niveau 1 : socle:
     ✔ État vide « aucun client » @kanty
 
   Maquettes (à faire avant les écrans):
-    ☐ Personas et parcours « prendre une commande » @deux
-    ☐ Maquettes : accueil, connexion, listes, détail, formulaire, commande, tableau de bord @kanty
-    ☐ Ajouter les maquettes au dépôt @kanty
+    ✔ Personas et parcours « prendre une commande » @deux
+    ✔ Maquettes : accueil, connexion, listes, détail, formulaire, commande, tableau de bord @kanty
+    ✔ Ajouter les maquettes au dépôt @kanty
 
   Validation du niveau 1:
     ☐ Inscription, connexion, déconnexion, rôles et clients testés par l'autre membre @deux
@@ -170,9 +170,9 @@ Niveau 2 : complet:
     ✔ Messages avec texte ou icône, pas seulement la couleur @kanty
 
   Design:
-    ☐ Charte d'une page (logo, couleurs, ton des messages) @kanty
-    ☐ Trois niveaux de boutons au maximum, champs et tableaux homogènes @kanty
-    ☐ Mesurer le contraste avec un outil @kanty
+    ✔ Charte d'une page (logo, couleurs, ton des messages) @kanty
+    ✔ Trois niveaux de boutons au maximum, champs et tableaux homogènes @kanty
+    ✔ Mesurer le contraste avec un outil @kanty
     ☐ Affichage correct sur téléphone @deux
     ☐ Test du parcours « prendre une commande » avec une personne extérieure, puis corrections @deux
 
