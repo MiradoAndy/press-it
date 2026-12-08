@@ -1,0 +1,29 @@
+{% extends 'layout.twig' %}
+{% import 'partials/macros.twig' as ui %}
+{% block title %}Services{% endblock %}
+{% block body %}
+<div class="heading"><h1>Services et tarifs</h1>{% if current_user().role != 'employee' %}<a class="btn btn-primary" href="{{ base_url }}products/create">Nouveau service</a>{% endif %}</div>
+<form method="get" class="filters" data-live>
+    <label>Recherche <input type="search" name="q" value="{{ query.search }}" placeholder="Nom du service"></label>
+    <label>Catégorie
+        <select name="category">
+            <option value="">Toutes</option>
+            {% for category in categories %}<option value="{{ category.id }}" {{ query.get('category') == category.id ? 'selected' }}>{{ category.name }}</option>{% endfor %}
+        </select>
+    </label>
+    <button class="btn">Filtrer</button>
+</form>
+{% if result.rows is empty %}
+    <p class="empty">Aucun service ne correspond. Modifiez la recherche ou les filtres.</p>
+{% else %}
+    <div class="table-wrap"><table>
+        <thead><tr><th>{{ ui.sort(query, 'name', 'Service') }}</th><th>{{ ui.sort(query, 'category', 'Catégorie') }}</th><th class="num">{{ ui.sort(query, 'price', 'Prix') }}</th><th class="num">{{ ui.sort(query, 'delay', 'Délai') }}</th></tr></thead>
+        <tbody>
+        {% for product in result.rows %}
+            <tr><td><a href="{{ base_url }}products/{{ product.id }}">{{ product.name }}</a></td><td>{{ product.category_name }}</td><td class="num">{{ product.price|money }}</td><td class="num">{{ product.delay_days }} j</td></tr>
+        {% endfor %}
+        </tbody>
+    </table></div>
+    {{ ui.pages(query, result) }}
+{% endif %}
+{% endblock %}

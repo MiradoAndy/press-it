@@ -1,0 +1,14 @@
+{% extends 'layout.twig' %}
+{% import 'partials/macros.twig' as ui %}
+{% block title %}{{ category.name }}{% endblock %}
+{% block breadcrumb %}{{ ui.crumbs(base_url, [['Catégories', 'categories'], [category.name]]) }}{% endblock %}
+{% block body %}
+<h1>{{ category.name }}</h1>
+<ul>
+{% for product in products %}
+    <li><a href="{{ base_url }}products/{{ product.id }}">{{ product.name }}</a> : {{ product.price|money }}</li>
+{% else %}
+    <li class="empty">Aucun service dans cette catégorie.</li>
+{% endfor %}
+</ul>
+{% endblock %}

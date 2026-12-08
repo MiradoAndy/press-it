@@ -1,0 +1,18 @@
+{% extends 'layout.twig' %}
+{% import 'partials/macros.twig' as ui %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block breadcrumb %}{{ ui.crumbs(base_url, [['Services', 'products'], [product.name]]) }}{% endblock %}
+{% block body %}
+<section class="card">
+    <h1>{{ product.name }}</h1>
+    <dl>
+        <dt>Catégorie</dt><dd>{{ product.category_name }}</dd>
+        <dt>Prix</dt><dd>{{ product.price|money }}</dd>
+        <dt>Délai standard</dt><dd>{{ product.delay_days }} jour(s)</dd>
+        <dt>Stock</dt><dd>{{ product.stock is null ? 'Sans objet (service)' : product.stock }}</dd>
+    </dl>
+    {% if current_user().role != 'employee' %}
+        <div class="actions"><a class="btn" href="{{ base_url }}products/{{ product.id }}/edit">Modifier</a><a class="btn btn-danger" href="{{ base_url }}products/{{ product.id }}/delete">Supprimer</a></div>
+    {% endif %}
+</section>
+{% endblock %}

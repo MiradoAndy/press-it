@@ -1,0 +1,15 @@
+{% extends 'layout.twig' %}
+{% import 'partials/macros.twig' as ui %}
+{% set title = category ? 'Modifier la catégorie' : 'Nouvelle catégorie' %}
+{% block title %}{{ title }}{% endblock %}
+{% block breadcrumb %}{{ ui.crumbs(base_url, [['Catégories', 'categories'], [title]]) }}{% endblock %}
+{% block body %}
+<section class="card narrow">
+    <h1>{{ title }}</h1>
+    <form method="post" action="{{ base_url }}categories{{ category ? '/' ~ category.id }}">
+        {% include 'partials/csrf.twig' %}
+        {{ ui.field('name', 'Nom', old.name|default(''), errors, 'text', 'required maxlength="60"') }}
+        <button class="btn btn-primary">Enregistrer</button>
+    </form>
+</section>
+{% endblock %}

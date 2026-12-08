@@ -1,0 +1,26 @@
+{% extends 'layout.twig' %}
+{% import 'partials/macros.twig' as ui %}
+{% set title = product ? 'Modifier le service' : 'Nouveau service' %}
+{% block title %}{{ title }}{% endblock %}
+{% block breadcrumb %}{{ ui.crumbs(base_url, [['Services', 'products'], [title]]) }}{% endblock %}
+{% block body %}
+<section class="card narrow">
+    <h1>{{ title }}</h1>
+    <form method="post" action="{{ base_url }}products{{ product ? '/' ~ product.id }}">
+        {% include 'partials/csrf.twig' %}
+        <div class="field">
+            <label for="category_id">Catégorie</label>
+            <select id="category_id" name="category_id" required>
+                <option value="">Choisir…</option>
+                {% for category in categories %}<option value="{{ category.id }}" {{ old.category_id|default('') == category.id ? 'selected' }}>{{ category.name }}</option>{% endfor %}
+            </select>
+            {% if errors.category_id is defined %}<span class="error">⚠ {{ errors.category_id }}</span>{% endif %}
+        </div>
+        {{ ui.field('name', 'Nom', old.name|default(''), errors, 'text', 'required maxlength="100"') }}
+        {{ ui.field('price', 'Prix (Ar)', old.price|default(''), errors, 'number', 'required min="0" step="1"') }}
+        {{ ui.field('delay_days', 'Délai (jours)', old.delay_days|default(2), errors, 'number', 'required min="0" max="60"') }}
+        {{ ui.field('stock', 'Stock (laisser vide pour un service)', old.stock|default(''), errors, 'number', 'min="0"') }}
+        <button class="btn btn-primary">Enregistrer</button>
+    </form>
+</section>
+{% endblock %}

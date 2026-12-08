@@ -104,10 +104,10 @@ Niveau 1 : socle:
 Niveau 2 : complet:
 
   Catégories et produits:
-    ☐ Catégories : liste, détail, création, modification, suppression avec confirmation @kanty
-    ☐ Produits : liste avec catégorie (une seule requête, pas de N+1) @kanty
-    ☐ Produits : détail, création, modification, suppression avec confirmation @kanty
-    ☐ Droits : lecture pour l'employé, écriture pour le gestionnaire @kanty
+    ✔ Catégories : liste, détail, création, modification, suppression avec confirmation @kanty
+    ✔ Produits : liste avec catégorie (une seule requête, pas de N+1) @kanty
+    ✔ Produits : détail, création, modification, suppression avec confirmation @kanty
+    ✔ Droits : lecture pour l'employé, écriture pour le gestionnaire @kanty
 
   Commandes (dépôts):
     ☐ Création : client, plusieurs lignes (service + quantité), acompte, date de retrait prévue @mirado

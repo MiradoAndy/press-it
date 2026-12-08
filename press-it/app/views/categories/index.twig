@@ -1,0 +1,22 @@
+{% extends 'layout.twig' %}
+{% block title %}Catégories{% endblock %}
+{% block body %}
+{% set manage = current_user().role != 'employee' %}
+<div class="heading"><h1>Catégories de linge</h1>{% if manage %}<a class="btn btn-primary" href="{{ base_url }}categories/create">Nouvelle catégorie</a>{% endif %}</div>
+{% if categories is empty %}
+    <p class="empty">Aucune catégorie pour le moment.</p>
+{% else %}
+    <div class="table-wrap"><table>
+        <thead><tr><th>Nom</th><th class="num">Services</th>{% if manage %}<th>Actions</th>{% endif %}</tr></thead>
+        <tbody>
+        {% for category in categories %}
+            <tr>
+                <td><a href="{{ base_url }}categories/{{ category.id }}">{{ category.name }}</a></td>
+                <td class="num">{{ category.product_count }}</td>
+                {% if manage %}<td class="actions"><a class="btn" href="{{ base_url }}categories/{{ category.id }}/edit">Modifier</a><a class="btn btn-danger" href="{{ base_url }}categories/{{ category.id }}/delete">Supprimer</a></td>{% endif %}
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table></div>
+{% endif %}
+{% endblock %}
