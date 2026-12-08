@@ -48,6 +48,7 @@ class UserController extends Controller
 
     public function journal(): void
     {
-        $this->render('audit/index', ['entries' => $this->audit->latest()]);
+        $query = $this->listQuery(AuditRepository::SORTABLE, 'date', 'desc');
+        $this->render('audit/index', ['query' => $query, 'result' => $this->audit->search($query)]);
     }
 }

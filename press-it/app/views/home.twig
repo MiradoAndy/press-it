@@ -1,22 +1,9 @@
 {% extends 'layout.twig' %}
-{% block body_class %}page-home{% endblock %}
+{% block body_class %}page-noel{% endblock %}
 
 {% block styles %}<link rel="stylesheet" href="{{ base_url }}assets/neige.css">{% endblock %}
 
-{% block header %}
-{% set user = current_user() %}
-<header class="topbar xmas-bar">
-    <a class="brand" href="{{ base_url }}">press-it</a>
-    <div class="xmas-account">
-        {% if user %}
-            <a class="xmas-btn" href="{{ base_url }}orders">Mon espace</a>
-        {% else %}
-            <a href="{{ base_url }}login">Connexion</a>
-            <a class="xmas-btn" href="{{ base_url }}register">Inscription</a>
-        {% endif %}
-    </div>
-</header>
-{% endblock %}
+{% block header %}{% include 'partials/menu_noel.twig' %}{% endblock %}
 
 {% block body %}
 <div class="neige" aria-hidden="true">{% for flocon in 1..90 %}<i></i>{% endfor %}</div>

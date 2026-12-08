@@ -18,7 +18,7 @@
                         {% include 'partials/csrf.twig' %}
                         <select name="role" aria-label="Rôle">{% for key, label in role_labels %}<option value="{{ key }}" {{ account.role == key ? 'selected' }}>{{ label }}</option>{% endfor %}</select>
                         <select name="status" aria-label="Statut">{% for key, label in statuses %}<option value="{{ key }}" {{ account.status == key ? 'selected' }}>{{ label }}</option>{% endfor %}</select>
-                        <button class="btn">Appliquer</button>
+                        <button class="btn btn-primary">Appliquer</button>
                     </form>
                 {% endif %}
             </td>

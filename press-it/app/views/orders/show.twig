@@ -4,7 +4,7 @@
 {% block breadcrumb %}{{ ui.crumbs(base_url, [['Dépôts', 'orders'], ['N° ' ~ order.id]]) }}{% endblock %}
 {% block body %}
 <section class="card">
-    <h1>Dépôt n° {{ order.id }} <span class="badge">{{ status_labels[order.status] }}</span></h1>
+    <h1>Dépôt n° {{ order.id }} <span class="badge badge-{{ order.status }}">{{ status_labels[order.status] }}</span></h1>
     <dl>
         <dt>Client</dt><dd>{% if order.customer_deleted_at %}{{ order.customer_name }} (client supprimé){% else %}<a href="{{ base_url }}customers/{{ order.customer_id }}">{{ order.customer_name }}</a>{% endif %} ({{ order.customer_phone }})</dd>
         <dt>Saisi par</dt><dd>{{ order.user_name }}</dd>

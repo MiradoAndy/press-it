@@ -50,7 +50,7 @@ class DashboardController extends Controller
     /**
      * Chiffre d'affaires par jour, jours sans dépôt compris.
      *
-     * @return array{max:int, days:list<array{day:string,amount:int}>}
+     * @return array{max:int, top:int, days:list<array{day:string,amount:int}>}
      */
     private function chart(string $from, string $to): array
     {
@@ -60,6 +60,21 @@ class DashboardController extends Controller
             $days[] = ['day' => $day, 'amount' => (int) ($amounts[$day] ?? 0)];
         }
 
-        return ['max' => max([1, ...array_column($days, 'amount')]), 'days' => $days];
+        $max = max([1, ...array_column($days, 'amount')]);
+
+        return ['max' => $max, 'top' => 4 * $this->roundStep($max / 4), 'days' => $days];
+    }
+
+    /** Pas « rond » de l'axe (1, 2, 2,5 ou 5 fois une puissance de dix), au moins égal à la valeur. */
+    private function roundStep(float $value): int
+    {
+        $unit = 10 ** floor(log10(max(1, $value)));
+        foreach ([1, 2, 2.5, 5] as $factor) {
+            if ($factor * $unit >= $value) {
+                return (int) ceil($factor * $unit);
+            }
+        }
+
+        return (int) (10 * $unit);
     }
 }

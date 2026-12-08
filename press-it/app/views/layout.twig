@@ -6,13 +6,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}Accueil{% endblock %} · press-it</title>
+    <link rel="preload" href="{{ base_url }}assets/fonts/MrDafoe-Regular.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="stylesheet" href="{{ base_url }}assets/app.css">
     {% block styles %}{% endblock %}
 </head>
-<body class="{% block body_class %}{% endblock %}">
+<body class="{% block body_class %}page-app{% endblock %}">
 {% block header %}
-<header class="topbar">
-    <a class="brand" href="{{ base_url }}">🧺 press-it</a>
+<header class="topbar app-bar">
+    <a class="brand" href="{{ base_url }}">press-it</a>
     <nav>
         {% set links = [] %}
         {% if user %}
@@ -26,7 +27,11 @@
     </nav>
     <div class="account">
         {% if user %}
-            <a href="{{ base_url }}profile">{{ user.name }} ({{ role_labels[user.role] }})</a>
+            <a class="profil" href="{{ base_url }}profile" title="Voir mon profil" {% if path starts with base_url ~ 'profile' %}aria-current="page"{% endif %}>
+                <span class="avatar" aria-hidden="true">{{ user.name|first|upper }}</span>
+                <span>{{ user.name }}<small>{{ role_labels[user.role] }} · Mon profil</small></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </a>
             <form method="post" action="{{ base_url }}logout">{% include 'partials/csrf.twig' %}<button class="btn">Déconnexion</button></form>
         {% else %}
             <a href="{{ base_url }}login">Connexion</a>

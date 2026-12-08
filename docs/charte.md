@@ -24,7 +24,7 @@ Source du seuil : <https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.
 
 ## Page d'accueil (thème de Noël)
 
-- **Couleurs :** rouge `#cb272e`, fond blanc, texte `#171717`.
+- **Couleurs :** rouge `#cb272e`, vert sapin `#175c37` (connexion et inscription), fond blanc, texte `#171717`.
 - **Polices :** Mr Dafoe (titres manuscrits) et Young Serif, licence SIL OFL, fournies dans
   `press-it/public/assets/fonts/` (source : <https://github.com/google/fonts>).
 - **Photos des services :** `press-it/public/assets/photos/`, Wikimedia Commons (CC BY-SA ou domaine

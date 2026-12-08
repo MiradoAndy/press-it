@@ -76,3 +76,22 @@ if (lines) {
     lines.addEventListener('input', refresh);
     refresh();
 }
+
+// Mots de passe : bouton en forme d'œil pour afficher ou masquer la saisie
+const eye = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="barre" d="M4 4l16 16"/></svg>';
+document.querySelectorAll('input[type="password"]').forEach((input) => {
+    const box = document.createElement('span');
+    box.className = 'password';
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.innerHTML = eye;
+    toggle.setAttribute('aria-label', 'Afficher le mot de passe');
+    toggle.setAttribute('aria-pressed', 'false');
+    input.before(box);
+    box.append(input, toggle);
+    toggle.addEventListener('click', () => {
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        toggle.setAttribute('aria-pressed', String(show));
+    });
+});

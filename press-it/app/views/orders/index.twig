@@ -32,7 +32,7 @@
         </tr></thead>
         <tbody>
         {% for order in result.rows %}
-            <tr><td><a href="{{ base_url }}orders/{{ order.id }}">#{{ order.id }}</a></td><td>{{ order.customer_name }}</td><td>{{ order.created_at|day }}</td><td>{{ order.pickup_date|day }}</td><td><span class="badge">{{ status_labels[order.status] }}</span></td><td class="num">{{ order.total|money }}</td></tr>
+            <tr><td><a href="{{ base_url }}orders/{{ order.id }}">#{{ order.id }}</a></td><td>{{ order.customer_name }}</td><td>{{ order.created_at|day }}</td><td>{{ order.pickup_date|day }}</td><td><span class="badge badge-{{ order.status }}">{{ status_labels[order.status] }}</span></td><td class="num">{{ order.total|money }}</td></tr>
         {% endfor %}
         </tbody>
     </table></div>

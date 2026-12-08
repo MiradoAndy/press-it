@@ -1,0 +1,12 @@
+{% set user = current_user() %}
+<header class="topbar xmas-bar">
+    <a class="brand" href="{{ base_url }}">press-it</a>
+    <div class="xmas-account">
+        {% if user %}
+            <a class="xmas-btn" href="{{ base_url }}orders">Mon espace</a>
+        {% else %}
+            <a href="{{ base_url }}login">Connexion</a>
+            <a class="xmas-btn" href="{{ base_url }}register">Inscription</a>
+        {% endif %}
+    </div>
+</header>

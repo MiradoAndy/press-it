@@ -8,24 +8,62 @@
     <button class="btn">Afficher</button>
 </form>
 <div class="stats">
-    <a class="card stat" href="{{ base_url }}orders?from={{ today }}&to={{ today }}&status=not_cancelled"><span>Dépôts du jour (hors annulés)</span><strong id="today">{{ todayCount }}</strong></a>
-    <a class="card stat" href="{{ base_url }}orders?from={{ from }}&to={{ to }}"><span>Chiffre d'affaires de la période</span><strong id="revenue">{{ revenue|money }}</strong></a>
-    <a class="card stat" href="{{ base_url }}orders?status=pending"><span>Commandes en attente</span><strong id="pending">{{ pending }}</strong></a>
-    <a class="card stat" href="{{ base_url }}orders?status=ready"><span>Prêt mais non retiré</span><strong id="ready">{{ ready }}</strong></a>
+    <a class="card stat stat-today" href="{{ base_url }}orders?from={{ today }}&to={{ today }}&status=not_cancelled"><span>Dépôts du jour (hors annulés)</span><strong id="today">{{ todayCount }}</strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1.5 12h-13zM9 8V6a3 3 0 0 1 6 0v2"/></svg></a>
+    <a class="card stat stat-revenue" href="{{ base_url }}orders?from={{ from }}&to={{ to }}"><span>Chiffre d'affaires de la période</span><strong id="revenue">{{ revenue|money }}</strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M7 15l4-4 3 3 5-6"/></svg></a>
+    <a class="card stat stat-pending" href="{{ base_url }}orders?status=pending"><span>Commandes en attente</span><strong id="pending">{{ pending }}</strong><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></a>
+    <a class="card stat stat-ready" href="{{ base_url }}orders?status=ready"><span>Prêt mais non retiré</span><strong id="ready">{{ ready }}</strong><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></a>
 </div>
-<h2>Chiffre d'affaires par jour</h2>
+<section class="graph" aria-labelledby="graph-title">
+    <header>
+        <h2 id="graph-title">Chiffre d'affaires par jour</h2>
+        <p>Du {{ from|day }} au {{ to|day }}</p>
+    </header>
 {% if revenue == 0 %}
     <p class="empty">Aucun dépôt sur cette période. Choisissez d'autres dates.</p>
 {% else %}
     {% set count = chart.days|length %}
-    <figure class="card">
-        <svg viewBox="0 0 {{ count * 12 }} 130" class="chart" role="img" aria-label="Chiffre d'affaires par jour du {{ from|day }} au {{ to|day }}" preserveAspectRatio="none">
+    {% set best = chart.days|filter(item => item.amount == chart.max)|first %}
+    <dl class="resume">
+        <div><dt>Total</dt><dd>{{ revenue|money }}</dd></div>
+        <div><dt>Moyenne par jour</dt><dd>{{ (revenue / count)|round|money }}</dd></div>
+        <div><dt>Meilleure journée</dt><dd>{{ best.day|day }}</dd></div>
+    </dl>
+    {# Repères du dessin : zone de tracé de x=90 à 990, ligne de base à y=260, hauteur utile 220. #}
+    {% set step = 900 / count %}
+    {% set width = min(36, step * 0.65) %}
+    <div class="graph-scroll">
+        <svg viewBox="0 0 1000 295" class="chart" role="img" aria-label="Chiffre d'affaires par jour du {{ from|day }} au {{ to|day }}">
+            {% for line in 0..4 %}
+                <line x1="90" x2="990" y1="{{ 260 - line * 55 }}" y2="{{ 260 - line * 55 }}"/>
+                <text class="axe-y" x="80" y="{{ 264 - line * 55 }}">{{ (chart.top * line / 4)|money }}</text>
+            {% endfor %}
             {% for item in chart.days %}
-                {% set height = item.amount * 120 / chart.max %}
-                <rect x="{{ loop.index0 * 12 + 2 }}" y="{{ 125 - height }}" width="8" height="{{ height }}" fill="#1d4ed8"><title>{{ item.day|day }} : {{ item.amount|money }}</title></rect>
+                {% set height = item.amount * 220 / chart.top %}
+                {% set left = 90 + loop.index0 * step + (step - width) / 2 %}
+                {% set centre = left + width / 2 %}
+                {% set top = 260 - height %}
+                {% set round = min(4, height, width / 2) %}
+                <g class="{{ item.day == best.day ? 'jour best' : 'jour' }}">
+                    <rect class="zone" x="{{ 90 + loop.index0 * step }}" y="40" width="{{ step }}" height="220"/>
+                    {% if item.amount > 0 %}
+                        <path d="M{{ left }} 260V{{ top + round }}Q{{ left }} {{ top }} {{ left + round }} {{ top }}H{{ left + width - round }}Q{{ left + width }} {{ top }} {{ left + width }} {{ top + round }}V260Z"/>
+                    {% endif %}
+                    <text class="valeur" x="{{ max(135, min(945, centre)) }}" y="{{ top - 8 }}">{{ item.day|date('d/m') }} : {{ item.amount|money }}</text>
+                    <title>{{ item.day|day }} : {{ item.amount|money }}</title>
+                </g>
+                {% if loop.index0 % (count / 12)|round(0, 'ceil') == 0 %}
+                    <text class="axe-x" x="{{ centre }}" y="282">{{ item.day|date('d/m') }}</text>
+                {% endif %}
             {% endfor %}
         </svg>
-        <figcaption>{{ from|day }} → {{ to|day }} · maximum journalier : {{ chart.max|money }}</figcaption>
-    </figure>
+    </div>
+    <details>
+        <summary>Voir les chiffres en tableau</summary>
+        <div class="table-wrap"><table>
+            <thead><tr><th>Jour</th><th class="num">Chiffre d'affaires</th></tr></thead>
+            <tbody>{% for item in chart.days|filter(item => item.amount > 0) %}<tr><td>{{ item.day|day }}</td><td class="num">{{ item.amount|money }}</td></tr>{% endfor %}</tbody>
+        </table></div>
+    </details>
 {% endif %}
+</section>
 {% endblock %}

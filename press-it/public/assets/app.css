@@ -68,7 +68,6 @@ dd { margin: 0; }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space); }
 .stat { color: var(--text); text-decoration: none; margin: 0; }
 .stat strong { display: block; font-size: 1.6rem; }
-.chart { width: 100%; height: 200px; }
 figure { margin-left: 0; margin-right: 0; }
 
 @media (max-width: 600px) {
@@ -76,19 +75,19 @@ figure { margin-left: 0; margin-right: 0; }
     .account { width: 100%; justify-content: space-between; }
 }
 
-/* Page d'accueil : vitrine de Noël */
+/* Thème de Noël : accueil, connexion et inscription */
 @font-face { font-family: 'Dafoe'; src: url('fonts/MrDafoe-Regular.ttf'); font-display: swap; }
 @font-face { font-family: 'Young'; src: url('fonts/YoungSerif-Regular.ttf'); font-display: swap; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-.page-home { --primary: #cb272e; --ink: #171717; background: #fff; overflow-x: hidden; }
-.page-home main { max-width: none; padding: 0; }
-.page-home main > .alert { position: fixed; top: 5.5rem; left: 50%; transform: translateX(-50%); z-index: 20; }
-.page-home h2, .serif { font-family: 'Young', Georgia, serif; font-weight: 400; color: var(--ink); line-height: 1.2; }
-.script, .page-home .brand { font-family: 'Dafoe', cursive; font-weight: 400; }
+.page-noel { --primary: #cb272e; --ink: #171717; background: #fff; overflow-x: hidden; }
+.page-noel main { max-width: none; padding: 0; }
+.page-noel main > .alert { position: fixed; top: 5.5rem; left: 50%; transform: translateX(-50%); z-index: 20; }
+.page-noel h2, .serif { font-family: 'Young', Georgia, serif; font-weight: 400; color: var(--ink); line-height: 1.2; }
+.script, .page-noel .brand { font-family: 'Dafoe', cursive; font-weight: 400; }
 
 .xmas-bar { position: fixed; inset: 0 0 auto; z-index: 10; background: transparent; border: 0; flex-wrap: nowrap; padding: 1.8rem clamp(1.5rem, 4vw, 4rem); }
-.page-home .brand { font-size: 2.2rem; color: #fff; white-space: nowrap; line-height: 1; }
+.page-noel .brand { font-size: 2.2rem; color: #fff; white-space: nowrap; line-height: 1; }
 .xmas-account { display: flex; align-items: center; gap: 1.5rem; margin-left: auto; }
 .xmas-account a { color: #fff; text-decoration: none; font-weight: 600; white-space: nowrap; }
 .xmas-account .xmas-btn { padding: .65rem 1.5rem; border-radius: 99px; background: #fff; color: var(--primary); }
@@ -149,3 +148,144 @@ html { scroll-behavior: smooth; }
     .cards { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 3rem 2.4rem; }
     .cards .bonnet { margin-top: -11.5%; right: -17%; width: 36%; }
 }
+
+/* Connexion et inscription : formulaire posé directement sur le rouge, avec la forêt en ombres */
+.page-auth { --vert: #175c37; }
+.auth { display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 7rem 1.5rem 3rem; color: #fff; background: url('noel/pins.png') bottom center / max(100%, 900px) auto no-repeat var(--primary); }
+.auth-card { width: min(420px, 100%); }
+.auth-card h1 { margin: 0 0 1.2rem; font: 400 2.2rem/1.2 'Young', Georgia, serif; text-align: center; }
+.auth-card a:not(.btn) { color: #fff; }
+.auth-card .field input { max-width: none; border-color: #fff; border-radius: 99px; padding-inline: 1.2rem; }
+.auth-card .btn { justify-content: center; border-color: #fff; border-radius: 99px; padding-inline: 1.6rem; background: transparent; color: #fff; }
+.auth-card .btn-primary { background: var(--vert); border-color: #fff; border-width: 2px; color: #fff; font-weight: 700; }
+.auth-card .field input:focus { border-color: var(--vert); border-width: 3px; }
+.auth-card fieldset > .btn { width: 100%; }
+.auth-card fieldset:disabled input { background: #f3dcdd; }
+.auth-card :focus-visible { outline-color: #ffd76a; }
+.auth-card [aria-invalid="true"] { border-color: #ffd76a; border-width: 3px; }
+.auth-card .error { color: #fff; font-weight: 700; }
+
+/* Inscription : les trois étapes du compte ; des points avancent d'une étape à la suivante. */
+.etapes { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0 0 1.8rem; padding: 0; list-style: none; counter-reset: etape; text-align: center; }
+.etapes li { position: relative; display: flex; flex-direction: column; align-items: center; gap: .5rem; padding: 0 .3rem; font-size: .82rem; line-height: 1.3; counter-increment: etape; animation: apparition .5s ease-out backwards; }
+.etapes li:nth-child(2) { animation-delay: .2s; }
+.etapes li:nth-child(3) { animation-delay: .4s; }
+.etapes li::before { content: counter(etape); display: grid; place-items: center; width: 40px; height: 40px; border: 2px solid #fff; border-radius: 50%; font: 1.1rem 'Young', Georgia, serif; }
+.etapes li[aria-current]::before { background: var(--vert); animation: pouls 1.8s ease-out infinite; }
+.etapes li:not(:last-child)::after { content: ""; position: absolute; top: 18px; left: calc(50% + 28px); width: calc(100% - 56px); height: 4px; background: radial-gradient(circle, #fff 2px, #fff0 2.5px) 0 0 / 12px 4px repeat-x; animation: avance 1s linear infinite; }
+@keyframes apparition { from { opacity: 0; transform: translateY(10px); } }
+@keyframes pouls { from { box-shadow: 0 0 0 0 rgb(255 255 255 / 70%); } to { box-shadow: 0 0 0 14px rgb(255 255 255 / 0%); } }
+@keyframes avance { to { background-position: 12px 0; } }
+@media (prefers-reduced-motion: reduce) { .etapes li, .etapes li::before, .etapes li::after { animation: none !important; } }
+
+/* Bouton « œil » des mots de passe (ajouté par app.js) ; l'œil est barré quand le texte est visible. */
+.password { position: relative; display: block; width: 100%; max-width: 420px; }
+.field .password input { max-width: none; padding-right: 3.2rem; }
+.password button { position: absolute; top: 0; right: .25rem; display: grid; place-items: center; width: 44px; height: 100%; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; }
+.password svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.password .barre { display: none; }
+.password [aria-pressed="true"] .barre { display: inline; }
+.auth-card .password { max-width: none; }
+.auth-card .password :focus-visible { outline-color: var(--vert); }
+.auth-card .actions .btn { flex: 1; }
+
+/* Menu des pages internes (tous les rôles) : rouge, fixé en haut ; la page active est en blanc. */
+.app-bar { --rouge: #cb272e; position: sticky; top: 0; z-index: 10; padding: .6rem clamp(1rem, 3vw, 2.5rem); border: 0; background: var(--rouge); color: #fff; box-shadow: 0 4px 16px rgb(80 0 5 / 25%); }
+.app-bar a { color: #fff; }
+.app-bar .brand { margin-right: .5rem; font: 400 2rem/1 'Dafoe', cursive; }
+.app-bar nav a, .app-bar .account a { padding: .55rem 1rem; border-radius: 99px; text-decoration: none; font-weight: 600; }
+.app-bar nav a:hover, .app-bar .account a:hover { background: rgb(255 255 255 / 18%); }
+.app-bar nav a[aria-current] { border: 0; background: #fff; color: var(--rouge); }
+.app-bar .btn { border-color: #fff; border-radius: 99px; background: #fff; color: var(--rouge); font-weight: 700; }
+.app-bar :focus-visible { outline-color: #ffd76a; }
+@media (max-width: 600px) {
+    .app-bar { gap: .4rem; }
+    .app-bar nav { order: 3; flex: 0 0 100%; flex-wrap: nowrap; overflow-x: auto; }
+    .app-bar nav a { white-space: nowrap; }
+}
+
+/* Menu immobile d'une page à l'autre : pendant la transition entre pages, il ne bouge pas. */
+.app-bar, .xmas-bar { view-transition-name: menu; }
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+
+/* Pages internes : fond blanc, forêt en ombres légères en arrière-plan, actions en vert. */
+.page-app { --primary: #175c37; min-height: 100vh; background: #fff; }
+.page-app::before { content: ""; position: fixed; inset: 0; z-index: -1; opacity: .14; background: url('noel/pins.png') bottom center / max(100%, 900px) auto no-repeat; }
+.page-app h1 { font: 400 2rem/1.2 'Young', Georgia, serif; }
+
+/* Accès au profil : pastille avec l'initiale, pour qu'on voie qu'elle se clique. */
+.app-bar .account a.profil { display: flex; align-items: center; gap: .6rem; padding: .3rem .9rem .3rem .35rem; border: 1px solid rgb(255 255 255 / 55%); line-height: 1.15; }
+.profil .avatar { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #175c37; border: 2px solid #fff; font: 1.05rem 'Young', Georgia, serif; }
+.profil small { display: block; font-size: .72rem; font-weight: 400; }
+.profil svg { width: 16px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+.profil:hover svg { transform: translateX(3px); }
+.app-bar .account a.profil[aria-current] { background: #fff; color: var(--rouge); }
+.profil[aria-current] .avatar { color: #fff; }
+
+/* Listes (dépôts, clients, services, comptes, journal, corbeille) : titre, filtres, tableau et pages. */
+.page-app main { max-width: 1200px; padding: 1.5rem 1.5rem 3rem; }
+.page-app .heading { margin-bottom: 1.2rem; padding-bottom: .8rem; border-bottom: 3px solid var(--primary); }
+.page-app .heading h1 { margin: 0; }
+.page-app main .btn { border-radius: 10px; }
+.page-app .filters, .page-app .table-wrap { border: 1px solid #e5e7eb; border-radius: 14px; background: #fff; box-shadow: 0 6px 20px rgb(20 40 30 / 7%); }
+.page-app .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); align-items: end; gap: .9rem; padding: 1rem 1.2rem; }
+.page-app .filters label { gap: .3rem; font-size: .8rem; font-weight: 600; color: var(--muted); }
+.page-app .filters input, .page-app .filters select { width: 100%; font-size: 1rem; font-weight: 400; }
+.page-app .filters .btn { justify-content: center; background: var(--primary); border-color: var(--primary); color: #fff; }
+.page-app .filters > a { align-self: center; justify-self: start; }
+.page-app .table-wrap { margin-bottom: 1rem; }
+.page-app .table-wrap table { background: none; }
+.page-app th { padding: .85rem 1rem; background: #eef5f0; border-bottom: 2px solid #cfe0d5; font-size: .85rem; white-space: nowrap; }
+.page-app th a { text-decoration: none; }
+.page-app td { padding: .7rem 1rem; }
+.page-app tbody tr:nth-child(even) { background: #fafbfa; }
+.page-app tbody tr:hover { background: #f0f7f2; }
+.page-app tbody tr:last-child td { border-bottom: 0; }
+.page-app .pagination { justify-content: center; }
+.page-app .badge { padding: .2rem .7rem; border-color: transparent; background: #eef0f3; font-weight: 600; white-space: nowrap; }
+.page-app .badge-deposited { background: #e0ecff; color: #1e429f; }
+.page-app .badge-processing { background: #fff1d6; color: #8a4b00; }
+.page-app .badge-ready { background: #dcf2e3; color: #14532d; }
+.page-app .badge-collected { background: #eef0f3; color: #374151; }
+.page-app .badge-cancelled { background: #fde4e4; color: #991b1b; }
+.page-app .filters label:has(input[type="search"]) { grid-column: span 2; }
+.page-app .empty { background: #fff; }
+@media (max-width: 600px) { .page-app .filters label:has(input[type="search"]) { grid-column: 1 / -1; } }
+
+/* Mon profil : colonne centrée, sans cadres ; un trait sépare les deux formulaires. */
+.profile-page { max-width: 420px; margin: 0 auto; }
+.profile-page h1 { text-align: center; }
+.profile-page section + section { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+.profile-page .actions .btn { flex: 1; justify-content: center; }
+
+/* Tableau de bord : chiffres clés avec icône, puis le graphique du chiffre d'affaires. */
+.page-app .stats { margin-bottom: 1.5rem; }
+.page-app .stat { position: relative; padding: 1.1rem 1.2rem; border: 1px solid #e5e7eb; border-radius: 14px; box-shadow: 0 6px 20px rgb(20 40 30 / 7%); transition: transform .2s; }
+.page-app .stat:hover { transform: translateY(-3px); }
+.page-app .stat span { display: block; max-width: calc(100% - 52px); min-height: 3em; color: var(--muted); font-size: .9rem; }
+.page-app .stat svg { position: absolute; top: 1rem; right: 1rem; width: 42px; padding: 9px; border-radius: 12px; background: #f3f6f4; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.stat-today { --accent: #1e429f; }
+.stat-revenue { --accent: #175c37; }
+.stat-pending { --accent: #b45309; }
+.stat-ready { --accent: #cb272e; }
+.graph { padding: 1.4rem 1.5rem; border: 1px solid #e5e7eb; border-radius: 14px; background: #fff; box-shadow: 0 6px 20px rgb(20 40 30 / 7%); }
+.graph header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem; }
+.graph h2, .graph header p { margin: 0; }
+.graph header p { color: var(--muted); }
+.graph dl.resume { display: flex; flex-wrap: wrap; gap: 2.5rem; margin: 1rem 0 1.2rem; padding: .8rem 0; border-block: 1px solid #e5e7eb; }
+.resume dt { font-size: .8rem; }
+.resume dd { font-size: 1.35rem; font-weight: 700; }
+.graph-scroll { overflow-x: auto; }
+.chart { display: block; width: 100%; min-width: 640px; }
+.chart line { stroke: #e8ebe9; }
+.chart text { fill: var(--muted); font-size: 12px; }
+.chart .axe-y { text-anchor: end; }
+.chart .axe-x { text-anchor: middle; }
+.chart path { fill: #4f8a68; transition: fill .15s; }
+.chart .best path, .chart .jour:hover path { fill: #175c37; }
+.chart .zone { fill: transparent; }
+.chart .jour:hover .zone { fill: rgb(23 92 55 / 6%); }
+.chart .valeur { fill: var(--text); font-weight: 700; text-anchor: middle; opacity: 0; pointer-events: none; }
+.chart .best .valeur, .chart .jour:hover .valeur { opacity: 1; }
+.chart:hover .best:not(:hover) .valeur { opacity: 0; }
+.graph summary { margin-top: .8rem; cursor: pointer; color: var(--primary); }

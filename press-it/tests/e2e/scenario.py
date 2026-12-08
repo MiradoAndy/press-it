@@ -194,7 +194,7 @@ try:
 
     # Profil
     code, html, _ = new.post('/profile', '/profile', {'name': 'Testeur B', 'email': 'test@press-it.test', 'role': 'admin'})
-    check('profil modifié, rôle ignoré', 'Testeur B (Employé)' in html and new.get('/users')[0] == 403, html)
+    check('profil modifié, rôle ignoré', 'Testeur B<small>Employé ·' in html and new.get('/users')[0] == 403, html)
     check('e-mail sans mot de passe refusé', new.post('/profile', '/profile', {'name': 'T', 'email': 'b@press-it.test'})[0] == 422)
     check('ancien mot de passe faux', new.post('/profile', '/profile/password', {'old_password': 'x', 'password': 'NouveauPasse1'})[0] == 422)
     check('mot de passe changé', 'Mot de passe modifié' in new.post('/profile', '/profile/password', {'old_password': 'MotDePasse1', 'password': 'NouveauPasse1'})[1], new.last)

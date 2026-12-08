@@ -4,8 +4,12 @@ declare(strict_types=1);
 
 namespace App\Repository;
 
+use App\Support\ListQuery;
+
 class AuditRepository extends Repository
 {
+    public const SORTABLE = ['date' => 'a.id'];
+
     public function record(?int $userId, string $action, string $entity, ?int $entityId = null): void
     {
         $this->run(
@@ -14,12 +18,15 @@ class AuditRepository extends Repository
         );
     }
 
-    /** @return list<array<string,mixed>> */
-    public function latest(int $limit = 200): array
+    /** @return array{rows: list<array<string,mixed>>, total: int, pages: int} */
+    public function search(ListQuery $query): array
     {
-        return $this->all(
-            'SELECT a.*, u.name AS user_name FROM audit_logs a
-             LEFT JOIN users u ON u.id = a.user_id ORDER BY a.id DESC LIMIT ' . $limit
+        return $this->paginate(
+            'a.*, u.name AS user_name',
+            'FROM audit_logs a LEFT JOIN users u ON u.id = a.user_id',
+            [],
+            [],
+            $query
         );
     }
 }

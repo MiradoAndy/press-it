@@ -1,17 +1,19 @@
 {% extends 'layout.twig' %}
+{% import 'partials/macros.twig' as ui %}
 {% block title %}Journal{% endblock %}
 {% block body %}
 <h1>Journal des actions</h1>
-{% if entries is empty %}
+{% if result.rows is empty %}
     <p class="empty">Aucune action enregistrée.</p>
 {% else %}
     <div class="table-wrap"><table>
         <thead><tr><th>Quand</th><th>Qui</th><th>Action</th><th>Élément</th></tr></thead>
         <tbody>
-        {% for entry in entries %}
+        {% for entry in result.rows %}
             <tr><td>{{ entry.created_at|date('d/m/Y H:i') }}</td><td>{{ entry.user_name ?: '—' }}</td><td>{{ entry.action }}</td><td>{{ entry.entity }} {{ entry.entity_id }}</td></tr>
         {% endfor %}
         </tbody>
     </table></div>
+    {{ ui.pages(query, result) }}
 {% endif %}
 {% endblock %}

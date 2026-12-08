@@ -24,7 +24,7 @@
         <thead><tr><th>N°</th><th>Date</th><th>Statut</th><th class="num">Total</th></tr></thead>
         <tbody>
         {% for order in orders %}
-            <tr><td><a href="{{ base_url }}orders/{{ order.id }}">#{{ order.id }}</a></td><td>{{ order.created_at|day }}</td><td><span class="badge">{{ status_labels[order.status] }}</span></td><td class="num">{{ order.total|money }}</td></tr>
+            <tr><td><a href="{{ base_url }}orders/{{ order.id }}">#{{ order.id }}</a></td><td>{{ order.created_at|day }}</td><td><span class="badge badge-{{ order.status }}">{{ status_labels[order.status] }}</span></td><td class="num">{{ order.total|money }}</td></tr>
         {% endfor %}
         </tbody>
     </table></div>

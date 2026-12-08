@@ -1,0 +1,11 @@
+{# Fond rouge et forêt communs à la connexion et à l'inscription. La page fournit le bloc « form ». #}
+{% extends 'layout.twig' %}
+{% block body_class %}page-noel page-auth{% endblock %}
+{% block header %}{% include 'partials/menu_noel.twig' %}{% endblock %}
+{% block body %}
+<section class="auth">
+    <div class="auth-card">
+        {% block form %}{% endblock %}
+    </div>
+</section>
+{% endblock %}

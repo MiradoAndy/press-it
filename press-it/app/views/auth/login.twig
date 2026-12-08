@@ -1,8 +1,7 @@
-{% extends 'layout.twig' %}
+{% extends 'auth/noel.twig' %}
 {% import 'partials/macros.twig' as ui %}
 {% block title %}Connexion{% endblock %}
-{% block body %}
-<section class="card narrow">
+{% block form %}
     <h1>Connexion</h1>
     {% if error is defined %}<p class="alert alert-error" role="alert">⚠ {{ error }}</p>{% endif %}
     {% if locked is defined %}
@@ -17,5 +16,4 @@
         </fieldset>
     </form>
     <p><a href="{{ base_url }}password/forgot">Mot de passe oublié ?</a></p>
-</section>
 {% endblock %}

@@ -2,8 +2,9 @@
 {% import 'partials/macros.twig' as ui %}
 {% block title %}Mon profil{% endblock %}
 {% block body %}
+<div class="profile-page">
 <h1>Mon profil</h1>
-<section class="card narrow">
+<section>
     <h2>Informations</h2>
     <form method="post" action="{{ base_url }}profile">
         {% include 'partials/csrf.twig' %}
@@ -16,7 +17,7 @@
         </div>
     </form>
 </section>
-<section class="card narrow">
+<section>
     <h2>Mot de passe</h2>
     <form method="post" action="{{ base_url }}profile/password">
         {% include 'partials/csrf.twig' %}
@@ -28,4 +29,5 @@
         </div>
     </form>
 </section>
+</div>
 {% endblock %}
