@@ -22,7 +22,7 @@ cd press-it/press-it
 composer install
 cp app/config/config_sample.php app/config/config.php
 cp .env.example .env
-php runway migrate
+composer db
 ```
 
 Le code de l'application est dans le sous-dossier `press-it/` du dépôt. **Toutes les commandes `composer` et `php` se lancent depuis ce sous-dossier.**
@@ -35,8 +35,21 @@ Le code de l'application est dans le sous-dossier `press-it/` du dépôt. **Tout
 composer start
 ```
 
-- Accueil : http://localhost:8000
-- Exemple fourni par le squelette : http://localhost:8000/posts
+- Accueil : <http://localhost:8000>
+
+### Comptes de démonstration
+
+Mot de passe commun : `Pressing2026!`
+
+| E-mail | Rôle |
+|---|---|
+| `admin@press-it.test` | Administrateur |
+| `gestionnaire@press-it.test` | Gestionnaire |
+| `employe@press-it.test` | Employé |
+| `employe2@press-it.test` | Employé |
+| `attente@press-it.test` | En attente de validation |
+
+Le lien « mot de passe oublié » est écrit dans `app/log/mails.log` (aucun e-mail réel).
 
 `Ctrl + C` arrête le serveur.
 
@@ -44,30 +57,34 @@ composer start
 
 ```bash
 composer install     # si composer.lock a changé
-php runway migrate   # si un fichier a été ajouté dans migrations/
+composer db          # si schema.sql ou seed.sql a changé (efface les données locales)
 ```
 
-Si `config_sample.php` ou `.env.example` a changé, reporter les nouveautés dans votre `config.php` ou `.env`.
+Si `config_sample.php` ou `.env.example` a changé, reporter les nouveautés dans votre `config.php` ou `.env`
+(en particulier `timezone` et `public_url`).
 
 ## 5. Organisation du code (dans `press-it/`)
 
 | Emplacement | Contenu |
 |---|---|
-| `public/index.php` | Point d'entrée web |
-| `app/config/routes.php` | Routes |
-| `app/config/services.php` | Services (base de données, vues…) |
-| `app/Controller/` | Contrôleurs |
-| `app/Model/` | Modèles |
-| `app/Middleware/` | Contrôles exécutés autour des routes |
+| `app/config/routes/` | Un fichier de routes par fonctionnalité, avec les droits |
+| `app/Controller/` | Reçoit la requête, valide, choisit la vue |
+| `app/Repository/` | Tout le SQL |
+| `app/Domain/` | Règles métier (rôles, statuts) |
+| `app/Support/` | Validation, session, CSRF, listes |
+| `app/Middleware/` | Droits, CSRF, en-têtes de sécurité |
 | `app/views/` | Vues Twig |
-| `migrations/` | Scripts SQL de la base |
+| `public/assets/` | CSS et JavaScript |
+| `database/` | `schema.sql` et `seed.sql` |
 | `tests/` | Tests PHPUnit |
 
-Le chemin d'une requête : navigateur → `public/index.php` → route → contrôleur → vue → réponse.
+Chemin d'une requête : navigateur → `public/index.php` → route et droits → contrôleur → repository → vue.
 
-Les `posts` sont un exemple du squelette : ils montrent comment faire une liste et un détail.
+Pour ajouter une fonctionnalité : une classe dans `Repository/`, un contrôleur, ses vues, un fichier dans
+`config/routes/`. Avant de commiter : `composer test` et `composer analyse`.
 
-Pour modifier la base, ajouter un nouveau fichier `migrations/AAAAMMJJHHMMSS_description.sql`. Ne pas modifier une migration déjà partagée : elle ne serait pas rejouée.
+Documents : [droits](docs/droits.md), [modèle de données](docs/modele.md), [charte](docs/charte.md),
+[maquettes](docs/maquettes.md), [note de recherche](docs/note-recherche.md).
 
 ## 6. L'application à construire
 
@@ -104,11 +121,4 @@ git push -u origin feature/ma-tache
 
 ## 8. Suivi à rendre
 
-Remplir `Flightphp-Avancement-20260712.md` au fil du projet : cases cochées, journal de séance et répartition du travail. Ce fichier est à rendre.
-
-Prochaines étapes d'après ce suivi :
-
-1. Première route « Hello »
-2. Modèle de données et base SQLite (`schema.sql`, `seed.sql`)
-3. Gestion des clients de bout en bout (liste, détail, formulaire, suppression)
-4. Authentification et rôles
+Les deux fichiers sont dans `Avancement/`. La liste des tâches restantes est dans `todo.todo`.

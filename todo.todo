@@ -25,7 +25,7 @@ Organisation et environnement:
   ☐ Cloner et installer en suivant le README, signaler ce qui bloque @kanty
   ☐ Vérifier PHP 8.2+, Composer et pdo_sqlite (php -m) @kanty
   ☐ Valider les règles de branches et de commits du README @deux
-  ☐ Mettre à jour dans le README le chemin du suivi (dossier Avancement/) @mirado
+  ✔ Mettre à jour dans le README le chemin du suivi (dossier Avancement/) @mirado
   ☐ Lire le cahier des charges en entier @deux
   ☐ Lancer composer start, migrate, test et analyse sans erreur @deux
 
@@ -217,10 +217,10 @@ Note de recherche (3 à 5 lignes par question, au moins une source fiable):
 
 
 Rendu final:
-  ☐ Dépôt propre avec un historique lisible @deux
-  ☐ README à jour avec les comptes de démonstration @mirado
-  ☐ schema.sql et seed.sql à jour @mirado
-  ☐ Maquettes et charte dans le dépôt @kanty
+  ✔ Dépôt propre avec un historique lisible @deux
+  ✔ README à jour avec les comptes de démonstration @mirado
+  ✔ schema.sql et seed.sql à jour @mirado
+  ✔ Maquettes et charte dans le dépôt @kanty
   ☐ Note de recherche complète @deux
   ☐ Remplir Avancement/Flightphp-Avancement-20261208.md (identité comprise) @deux
   ☐ Déclarer les usages de l'IA : tableau, un exemple de réponse fausse, une notion comprise @deux
