@@ -1,0 +1,55 @@
+// press-it : améliorations progressives. Tout fonctionne aussi sans JavaScript.
+
+// Retour visuel et protection contre le double envoi
+document.addEventListener('submit', (event) => {
+    if (event.target.method !== 'post') return;
+    const button = event.target.querySelector('button:not([type="button"])');
+    if (button) {
+        button.disabled = true;
+        button.textContent = 'Envoi en cours…';
+    }
+});
+// Retour arrière : réactive les boutons d'une page remise en mémoire
+window.addEventListener('pageshow', (event) => {
+    if (event.persisted) location.reload();
+});
+
+// Recherche et filtres : envoi après 400 ms sans saisie
+document.querySelectorAll('form[data-live]').forEach((form) => {
+    let timer;
+    form.addEventListener('input', (event) => {
+        clearTimeout(timer);
+        const delay = event.target.type === 'search' ? 400 : 0;
+        timer = setTimeout(() => form.requestSubmit(), delay);
+    });
+    const search = form.querySelector('input[type="search"]');
+    if (search && search.value) {
+        search.focus();
+        search.setSelectionRange(search.value.length, search.value.length);
+    }
+});
+
+// Saisie d'un dépôt : ajout de lignes et total estimé
+const lines = document.querySelector('[data-lines]');
+if (lines) {
+    const total = document.querySelector('[data-total]');
+    const refresh = () => {
+        let sum = 0;
+        lines.querySelectorAll('.line').forEach((line) => {
+            const option = line.querySelector('select').selectedOptions[0];
+            sum += Number(option.dataset.price || 0) * Number(line.querySelector('input').value || 0);
+        });
+        total.textContent = sum.toLocaleString('fr-FR') + ' Ar';
+    };
+    document.querySelector('[data-add-line]').addEventListener('click', () => {
+        const index = lines.children.length;
+        const copy = lines.lastElementChild.cloneNode(true);
+        copy.querySelectorAll('[name]').forEach((field) => {
+            field.name = field.name.replace(/\[\d+\]/, `[${index}]`);
+            field.value = field.tagName === 'SELECT' ? '' : 1;
+        });
+        lines.append(copy);
+    });
+    lines.addEventListener('input', refresh);
+    refresh();
+}

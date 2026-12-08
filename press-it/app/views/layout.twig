@@ -1,72 +1,45 @@
+{% set user = current_user() %}
+{% set path = current_path() %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}FlightPHP Skeleton{% endblock %}</title>
-    <style nonce="{{ csp_nonce }}">
-        :root {
-            --bg: #0f1419;
-            --panel: #1a2332;
-            --text: #e7ecf3;
-            --muted: #8b9bb4;
-            --accent: #3d8bfd;
-            --border: #2a3548;
-        }
-        * { box-sizing: border-box; }
-        body {
-            margin: 0;
-            font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.5;
-            min-height: 100vh;
-        }
-        a { color: var(--accent); text-decoration: none; }
-        a:hover { text-decoration: underline; }
-        header {
-            border-bottom: 1px solid var(--border);
-            padding: 1rem 1.5rem;
-            display: flex;
-            gap: 1.5rem;
-            align-items: center;
-            background: var(--panel);
-        }
-        header .brand { font-weight: 700; letter-spacing: 0.02em; }
-        header nav { display: flex; gap: 1rem; font-size: 0.95rem; }
-        main { max-width: 720px; margin: 2rem auto; padding: 0 1.5rem; }
-        .card {
-            background: var(--panel);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 1.5rem;
-            margin-bottom: 1rem;
-        }
-        h1 { margin-top: 0; font-size: 1.75rem; }
-        .muted { color: var(--muted); font-size: 0.9rem; }
-        ul.posts { list-style: none; padding: 0; margin: 0; }
-        ul.posts li { padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
-        ul.posts li:last-child { border-bottom: none; }
-        code {
-            background: #0b1018;
-            padding: 0.15rem 0.4rem;
-            border-radius: 4px;
-            font-size: 0.9em;
-        }
-    </style>
-    {% block head %}{% endblock %}
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Accueil{% endblock %} · press-it</title>
+    <link rel="stylesheet" href="{{ base_url }}assets/app.css">
 </head>
 <body>
-    <header>
-        <div class="brand">FlightPHP</div>
-        <nav>
-            <a href="{{ base_url }}">Home</a>
-            <a href="{{ base_url }}posts">Posts</a>
-            <a href="{{ base_url }}api/posts">API</a>
-        </nav>
-    </header>
-    <main>
-        {% block body %}{% endblock %}
-    </main>
+<header class="topbar">
+    <a class="brand" href="{{ base_url }}">🧺 press-it</a>
+    <nav>
+        {% set links = [] %}
+        {% if user %}
+            {% set links = [['orders', 'Dépôts'], ['customers', 'Clients'], ['products', 'Services'], ['categories', 'Catégories']] %}
+            {% if user.role != 'employee' %}{% set links = links|merge([['dashboard', 'Tableau de bord'], ['trash', 'Corbeille']]) %}{% endif %}
+            {% if user.role == 'admin' %}{% set links = links|merge([['users', 'Comptes'], ['journal', 'Journal']]) %}{% endif %}
+        {% endif %}
+        {% for link in links %}
+            <a href="{{ base_url }}{{ link[0] }}" {% if path starts with base_url ~ link[0] %}aria-current="page"{% endif %}>{{ link[1] }}</a>
+        {% endfor %}
+    </nav>
+    <div class="account">
+        {% if user %}
+            <a href="{{ base_url }}profile">{{ user.name }} ({{ role_labels[user.role] }})</a>
+            <form method="post" action="{{ base_url }}logout">{% include 'partials/csrf.twig' %}<button class="btn">Déconnexion</button></form>
+        {% else %}
+            <a href="{{ base_url }}login">Connexion</a>
+            <a class="btn btn-primary" href="{{ base_url }}register">Inscription</a>
+        {% endif %}
+    </div>
+</header>
+<main>
+    {% block breadcrumb %}{% endblock %}
+    {% set message = flash() %}
+    {% if message %}
+        <p class="alert alert-{{ message.type }}" role="status">{{ message.type == 'success' ? '✔' : '⚠' }} {{ message.message }}</p>
+    {% endif %}
+    {% block body %}{% endblock %}
+</main>
+<script src="{{ base_url }}assets/app.js" nonce="{{ csp_nonce }}" defer></script>
 </body>
 </html>

@@ -4,37 +4,25 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
-use App\Utils\Config;
-use flight\Engine;
+use App\Repository\ProductRepository;
+use App\Support\Web;
 
-/**
- * Welcome page controller — canonical controller example for the skeleton.
- *
- * No Flight:: facade. No $_ENV. Inject what you need.
- */
-class HomeController
+/** Page d'accueil publique avec les tarifs. */
+class HomeController extends Controller
 {
-    /** @var Engine<object> */
-    private $app;
-
-    /** @var Config */
-    private $config;
-
-    /**
-     * @param Engine<object> $app
-     */
-    public function __construct(Engine $app, Config $config)
+    public function __construct(Web $web, private ProductRepository $products)
     {
-        $this->app = $app;
-        $this->config = $config;
+        parent::__construct($web);
+    }
+
+    /** Première route d'essai : navigateur -> route -> contrôleur -> réponse. */
+    public function hello(): void
+    {
+        $this->web->app->response()->write('Hello, press-it !');
     }
 
     public function index(): void
     {
-        $this->app->render('welcome', [
-            'message' => 'You are gonna do great things!',
-            'env' => $this->config->env(),
-            'debug' => $this->config->isDebug(),
-        ]);
+        $this->render('home', ['products' => $this->products->priceList()]);
     }
 }

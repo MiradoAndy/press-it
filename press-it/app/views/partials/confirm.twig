@@ -1,0 +1,13 @@
+{% extends 'layout.twig' %}
+{% block title %}Confirmation{% endblock %}
+{% block body %}
+<section class="card">
+    <h1>Confirmer la suppression</h1>
+    <p>{{ message }}</p>
+    <form method="post" action="{{ base_url }}{{ action }}" class="actions">
+        {% include 'partials/csrf.twig' %}
+        <button class="btn btn-danger">Oui, supprimer</button>
+        <a class="btn" href="{{ base_url }}{{ cancel }}">Annuler</a>
+    </form>
+</section>
+{% endblock %}

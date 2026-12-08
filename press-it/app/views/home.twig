@@ -1,0 +1,17 @@
+{% extends 'layout.twig' %}
+{% block body %}
+<h1>Pressing et laverie</h1>
+<p>Déposez votre linge, nous le rendons propre et repassé. Voici nos tarifs.</p>
+{% if products is empty %}
+    <p class="empty">Les tarifs seront bientôt affichés.</p>
+{% else %}
+    <div class="table-wrap"><table>
+        <thead><tr><th>Catégorie</th><th>Service</th><th class="num">Prix</th><th class="num">Délai</th></tr></thead>
+        <tbody>
+        {% for product in products %}
+            <tr><td>{{ product.category_name }}</td><td>{{ product.name }}</td><td class="num">{{ product.price|money }}</td><td class="num">{{ product.delay_days }} j</td></tr>
+        {% endfor %}
+        </tbody>
+    </table></div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'layout.twig' %}
+{% set titles = {403: 'Accès refusé', 404: 'Page introuvable', 500: 'Erreur'} %}
+{% set texts = {403: "Votre rôle ne permet pas cette action.", 404: "Cette adresse ou cet élément n'existe pas.", 500: "Un problème est survenu. Réessayez dans un instant."} %}
+{% block title %}{{ titles[code] }}{% endblock %}
+{% block body %}
+<section class="card">
+    <h1>{{ titles[code] }} ({{ code }})</h1>
+    <p>{{ texts[code] }}</p>
+    <a class="btn btn-primary" href="{{ base_url }}">Retour à l'accueil</a>
+</section>
+{% endblock %}

@@ -1,0 +1,30 @@
+{# Champs, tri, pagination et fil d'Ariane partagés par tous les écrans. #}
+{% macro field(name, label, value, errors, type, attrs) %}
+    <div class="field">
+        <label for="{{ name }}">{{ label }}</label>
+        <input type="{{ type|default('text') }}" id="{{ name }}" name="{{ name }}" value="{{ value }}" {{ attrs|default('')|raw }}
+               {% if errors[name] is defined %}aria-invalid="true" aria-describedby="{{ name }}-error"{% endif %}>
+        {% if errors[name] is defined %}<span class="error" id="{{ name }}-error">⚠ {{ errors[name] }}</span>{% endif %}
+    </div>
+{% endmacro %}
+
+{% macro sort(query, column, label) %}
+    <a href="{{ query.sortUrl(column) }}">{{ label }}{% if query.sort == column %} {{ query.direction == 'asc' ? '▲' : '▼' }}{% endif %}</a>
+{% endmacro %}
+
+{% macro pages(query, result) %}
+    {% if result.pages > 1 %}
+        <nav class="pagination" aria-label="Pagination">
+            {% if query.page > 1 %}<a class="btn" href="{{ query.url({page: query.page - 1}) }}">← Précédent</a>{% endif %}
+            <span>Page {{ query.page }} / {{ result.pages }} ({{ result.total }} résultats)</span>
+            {% if query.page < result.pages %}<a class="btn" href="{{ query.url({page: query.page + 1}) }}">Suivant →</a>{% endif %}
+        </nav>
+    {% endif %}
+{% endmacro %}
+
+{% macro crumbs(base, items) %}
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <a href="{{ base }}">Accueil</a>
+        {% for item in items %} / {% if item[1] is defined %}<a href="{{ base }}{{ item[1] }}">{{ item[0] }}</a>{% else %}<span>{{ item[0] }}</span>{% endif %}{% endfor %}
+    </nav>
+{% endmacro %}
