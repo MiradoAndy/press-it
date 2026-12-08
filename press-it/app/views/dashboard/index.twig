@@ -10,8 +10,8 @@
 <div class="stats">
     <a class="card stat" href="{{ base_url }}orders?from={{ today }}&to={{ today }}"><span>Dépôts du jour (hors annulés)</span><strong>{{ todayCount }}</strong></a>
     <a class="card stat" href="{{ base_url }}orders?from={{ from }}&to={{ to }}"><span>Chiffre d'affaires de la période</span><strong id="revenue">{{ revenue|money }}</strong></a>
-    <a class="card stat" href="{{ base_url }}orders?status=deposited"><span>Commandes en attente</span><strong>{{ pending }}</strong></a>
-    <a class="card stat" href="{{ base_url }}orders?status=ready"><span>Prêt mais non retiré</span><strong>{{ ready }}</strong></a>
+    <a class="card stat" href="{{ base_url }}orders?status=pending"><span>Commandes en attente</span><strong id="pending">{{ pending }}</strong></a>
+    <a class="card stat" href="{{ base_url }}orders?status=ready"><span>Prêt mais non retiré</span><strong id="ready">{{ ready }}</strong></a>
 </div>
 <h2>Chiffre d'affaires par jour</h2>
 {% if revenue == 0 %}

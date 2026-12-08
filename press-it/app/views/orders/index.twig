@@ -8,6 +8,7 @@
     <label>Statut
         <select name="status"><option value="">Tous</option>
             {% for key, label in status_labels %}<option value="{{ key }}" {{ query.get('status') == key ? 'selected' }}>{{ label }}</option>{% endfor %}
+            {% for key, group in status_groups %}<option value="{{ key }}" {{ query.get('status') == key ? 'selected' }}>{{ group.label }}</option>{% endfor %}
         </select>
     </label>
     <label>Catégorie

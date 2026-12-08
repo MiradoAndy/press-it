@@ -44,7 +44,6 @@ class OrderRepository extends SoftDeletableRepository
             array_push($params, $this->like($query->search), $this->like($query->search), (int) ltrim($query->search, '#'));
         }
         $conditions = [
-            'status' => 'o.status = ?',
             'from' => 'date(o.created_at) >= ?',
             'to' => 'date(o.created_at) <= ?',
         ];
@@ -53,6 +52,11 @@ class OrderRepository extends SoftDeletableRepository
                 $where[] = $condition;
                 $params[] = $query->get($name);
             }
+        }
+        if ($query->get('status') !== '') {
+            $statuses = OrderStatus::matching($query->get('status'));
+            $where[] = 'o.status IN (' . implode(', ', array_fill(0, count($statuses), '?')) . ')';
+            array_push($params, ...$statuses);
         }
         if ($query->get('category') !== '') {
             $where[] = 'EXISTS (SELECT 1 FROM order_lines l JOIN products p ON p.id = l.product_id

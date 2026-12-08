@@ -160,6 +160,7 @@ $twig->addFilter(new TwigFilter('money', fn ($amount) => number_format((int) $am
 $twig->addFilter(new TwigFilter('day', fn ($date) => $date ? date('d/m/Y', (int) strtotime((string) $date)) : ''));
 $twig->addGlobal('role_labels', Role::LABELS);
 $twig->addGlobal('status_labels', OrderStatus::LABELS);
+$twig->addGlobal('status_groups', OrderStatus::GROUPS);
 
 // Adresse inexistante, et erreur interne hors mode debug : pages sans détail technique
 $app->map('notFound', fn () => $web->abort(404));

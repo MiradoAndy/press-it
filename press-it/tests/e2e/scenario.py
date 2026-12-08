@@ -34,6 +34,13 @@ def check(label, condition, detail=''):
         fails.append(label + ' ' + str(detail)[:600])
 
 
+def card(client, dashboard, ident):
+    """Chiffre d'une carte du tableau de bord et nombre de lignes de la liste liée."""
+    link, value = re.search(rf'href="([^"]+)"><span>[^<]+</span><strong id="{ident}">(\d+)<', dashboard).groups()
+    listed = re.search(r'<strong>(\d+)</strong> dépôt', client.get(link.replace(BASE, ''))[1])
+    return int(value), int(listed.group(1)) if listed else 0
+
+
 class Client:
     def __init__(self):
         self.opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
@@ -151,6 +158,10 @@ try:
     boss.get(f'/orders?from={start}&to={end}')
     amount = re.search(r'id="amount">([^<]+)<', boss.last)
     check('totaux identiques', revenue and amount and revenue.group(1) == amount.group(1), (revenue and revenue.group(1), amount and amount.group(1)))
+
+    for ident in ['pending', 'ready']:
+        shown, listed = card(boss, html, ident)
+        check('carte ' + ident + ' = liste', shown == listed, (shown, listed))
 
     # Catalogue
     for p in ['/products', '/products/1', '/categories', '/categories/1', f'/customers/{cid}', f'/orders/{oid}']:

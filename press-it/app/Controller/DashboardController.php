@@ -27,8 +27,7 @@ class DashboardController extends Controller
             'today' => date('Y-m-d'),
             'todayCount' => $this->stats->depositsOn(date('Y-m-d')),
             'revenue' => $this->stats->revenue($from, $to),
-            'pending' => $this->stats->countByStatus(OrderStatus::DEPOSITED)
-                + $this->stats->countByStatus(OrderStatus::PROCESSING),
+            'pending' => array_sum(array_map([$this->stats, 'countByStatus'], OrderStatus::matching('pending'))),
             'ready' => $this->stats->countByStatus(OrderStatus::READY),
             'chart' => $this->chart($from, $to),
         ]);

@@ -25,6 +25,20 @@ final class OrderStatus
         self::CANCELLED => 'Annulé',
     ];
 
+    /** Filtres de liste qui regroupent plusieurs statuts (liens du tableau de bord). */
+    public const GROUPS = [
+        'pending' => [
+            'label' => 'En attente (déposé ou en traitement)',
+            'statuses' => [self::DEPOSITED, self::PROCESSING],
+        ],
+    ];
+
+    /** @return list<string> Statuts couverts par une valeur du filtre « statut » */
+    public static function matching(string $filter): array
+    {
+        return self::GROUPS[$filter]['statuses'] ?? [$filter];
+    }
+
     private const NEXT = [
         self::DEPOSITED => self::PROCESSING,
         self::PROCESSING => self::READY,
