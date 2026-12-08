@@ -1,5 +1,12 @@
 Contexte : Application de gestion de pressing
 
+Commande pour la dernière version stable de php : 
+`
+composer create-project flightphp/skeleton press-it
+cd press-it
+composer start
+`
+
 Roles : 
 - visiteur : client (non connecté) qui peut voir une page d'accueil avec les tarifs.
 - employe : enregistre les clients et les depots, change les statuts.

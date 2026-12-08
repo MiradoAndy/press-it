@@ -23,9 +23,9 @@
 
 | # | Étape | Statut | Date de fin |
 |---|---|---|---|
-| 1 | Organisation du binôme | À faire | … |
+| 1 | Organisation du binôme | Terminé | … |
 | 2 | Environnement installé | Terminé | … |
-| 3 | Premier « Hello » avec Flight | À faire | … |
+| 3 | Premier « Hello » avec Flight | Terminé | … |
 | 4 | Cahier des charges lu et note de recherche commencée | Terminé | … |
 | 5 | Modèle de données et base SQLite | À faire | … |
 | 6 | Première entité de bout en bout (clients) | À faire | … |
@@ -39,8 +39,8 @@
 
 - [x] Contexte et nom du projet choisis
 - [x] Dépôt Git partagé créé, les deux membres y ont accès
-- [ ] `.gitignore` en place (au minimum `vendor/`)
-- [ ] Règles de travail écrites (branches, messages de commit)
+- [x] `.gitignore` en place (au minimum `vendor/`)
+- [x] Règles de travail écrites (branches, messages de commit)
 
 **Répartition du travail pour cette étape :** …
 
@@ -51,7 +51,7 @@
 ## Étape 2 : Environnement
 
 - [x] PHP installé (version : …)
-- [ ] Composer installé (version : …)
+- [x] Composer installé (version : …)
 - [ ] Extension `pdo_sqlite` présente (vérifiée avec `php -m`)
 - [x] Environnement identique ou comparable chez les deux membres
 

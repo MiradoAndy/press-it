@@ -1,0 +1,14 @@
+# Système
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Éditeurs / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Réglages locaux des outils IA
+.claude/settings.local.json

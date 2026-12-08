@@ -1,0 +1,34 @@
+# Dépendances (composer.lock est versionné : mêmes versions pour tout le binôme)
+/vendor/
+
+# Configuration locale et secrets
+/.env
+/.env.*
+!/.env.example
+/app/config/config.php
+/.runway-creds.json
+
+# Base de données locale
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# Cache et logs (les dossiers restent grâce aux .gitkeep)
+/app/cache/*
+!/app/cache/.gitkeep
+/app/log/*
+!/app/log/.gitkeep
+*.log
+
+# Tests et analyse
+/.phpunit.result.cache
+/phpunit.xml
+/phpstan.neon
+/coverage/
+/clover.xml
+
+# Environnements virtuels
+/.vagrant/
+/docker-compose.override.yml
