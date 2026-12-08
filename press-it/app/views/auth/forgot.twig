@@ -7,7 +7,10 @@
     <form method="post" action="{{ base_url }}password/forgot">
         {% include 'partials/csrf.twig' %}
         {{ ui.field('email', 'E-mail du compte', '', [], 'email', 'required') }}
-        <button class="btn btn-primary">Recevoir un lien</button>
+        <div class="actions">
+            <button class="btn btn-primary">Recevoir un lien</button>
+            <a class="btn" href="{{ base_url }}login">Annuler</a>
+        </div>
     </form>
 </section>
 {% endblock %}

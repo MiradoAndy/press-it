@@ -25,6 +25,6 @@
 {% macro crumbs(base, items) %}
     <nav class="breadcrumb" aria-label="Fil d'Ariane">
         <a href="{{ base }}">Accueil</a>
-        {% for item in items %} / {% if item[1] is defined %}<a href="{{ base }}{{ item[1] }}">{{ item[0] }}</a>{% else %}<span>{{ item[0] }}</span>{% endif %}{% endfor %}
+        {% for item in items %} / {% if item[1] is defined %}<a href="{{ base }}{{ list_url(item[1]) }}">{{ item[0] }}</a>{% else %}<span>{{ item[0] }}</span>{% endif %}{% endfor %}
     </nav>
 {% endmacro %}

@@ -39,7 +39,10 @@
         {{ ui.field('deposit', 'Acompte (Ar)', old.deposit|default(0), errors, 'number', 'required min="0"') }}
         {{ ui.field('pickup_date', 'Retrait prévu', old.pickup_date|default(''), errors, 'date', 'required') }}
         <p>Total estimé : <strong data-total>—</strong> (le total définitif est calculé à l'enregistrement)</p>
-        <button class="btn btn-primary">Enregistrer</button>
+        <div class="actions">
+            <button class="btn btn-primary">Enregistrer</button>
+            <a class="btn" href="{{ base_url }}{{ order ? 'orders/' ~ order.id : list_url('orders') }}">Annuler</a>
+        </div>
     </form>
 </section>
 {% endblock %}

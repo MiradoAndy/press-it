@@ -69,7 +69,7 @@ class OrderController extends Controller
             return;
         }
         if (!$this->web->csrf->consumeFormToken($this->input()['form_token'] ?? null)) {
-            $this->redirect('/orders', null, 'Ce dépôt a déjà été enregistré.');
+            $this->redirect('/' . $this->web->lists->url('orders'), null, 'Ce dépôt a déjà été enregistré.');
 
             return;
         }
@@ -124,7 +124,7 @@ class OrderController extends Controller
         $this->found($this->orders->find((int) $id));
         $this->orders->delete((int) $id);
         $this->log('suppression', 'dépôt', (int) $id);
-        $this->redirect('/orders', 'Dépôt placé dans la corbeille.');
+        $this->redirect('/' . $this->web->lists->url('orders'), 'Dépôt placé dans la corbeille.');
     }
 
     /** @param array<string,mixed> $order */

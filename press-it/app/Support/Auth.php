@@ -55,6 +55,7 @@ class Auth
     public function logout(): void
     {
         $this->session->delete('user_id');
+        $this->session->delete(ListMemory::KEY);
         $this->session->regenerate(true);
     }
 }

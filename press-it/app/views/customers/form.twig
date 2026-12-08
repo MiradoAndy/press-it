@@ -13,7 +13,10 @@
         {{ ui.field('phone', 'Téléphone', old.phone|default(''), errors, 'tel', 'required maxlength="20"') }}
         {{ ui.field('email', 'E-mail (facultatif)', old.email|default(''), errors, 'email', 'maxlength="150"') }}
         {{ ui.field('address', 'Adresse (facultative)', old.address|default(''), errors, 'text', 'maxlength="200"') }}
-        <button class="btn btn-primary">Enregistrer</button>
+        <div class="actions">
+            <button class="btn btn-primary">Enregistrer</button>
+            <a class="btn" href="{{ base_url }}{{ customer ? 'customers/' ~ customer.id : list_url('customers') }}">Annuler</a>
+        </div>
     </form>
 </section>
 {% endblock %}

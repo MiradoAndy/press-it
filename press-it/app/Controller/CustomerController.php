@@ -40,7 +40,7 @@ class CustomerController extends Controller
     {
         [$data, $input] = $this->validate();
         if (!$this->web->csrf->consumeFormToken($this->input()['form_token'] ?? null)) {
-            $this->redirect('/customers', null, 'Ce formulaire a déjà été envoyé.');
+            $this->redirect('/' . $this->web->lists->url('customers'), null, 'Ce formulaire a déjà été envoyé.');
 
             return;
         }
@@ -97,7 +97,7 @@ class CustomerController extends Controller
 
         $this->customers->delete((int) $id);
         $this->log('suppression', 'client', (int) $id);
-        $this->redirect('/customers', 'Client placé dans la corbeille.');
+        $this->redirect('/' . $this->web->lists->url('customers'), 'Client placé dans la corbeille.');
     }
 
     /** @return array{0: array<string,string>, 1: Validator} */

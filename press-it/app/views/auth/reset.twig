@@ -7,7 +7,10 @@
     <form method="post" action="{{ base_url }}password/reset/{{ token }}">
         {% include 'partials/csrf.twig' %}
         {{ ui.field('password', 'Nouveau mot de passe', '', errors|default([]), 'password', 'required minlength="8"') }}
-        <button class="btn btn-primary">Enregistrer</button>
+        <div class="actions">
+            <button class="btn btn-primary">Enregistrer</button>
+            <a class="btn" href="{{ base_url }}login">Annuler</a>
+        </div>
     </form>
 </section>
 {% endblock %}

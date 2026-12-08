@@ -68,7 +68,7 @@ class ProductController extends Controller
         $this->found($this->products->find((int) $id));
         $this->products->delete((int) $id);
         $this->log('suppression', 'service', (int) $id);
-        $this->redirect('/products', 'Service placé dans la corbeille.');
+        $this->redirect('/' . $this->web->lists->url('products'), 'Service placé dans la corbeille.');
     }
 
     /** @param array<string,mixed>|null $product */

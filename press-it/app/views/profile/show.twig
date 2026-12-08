@@ -10,7 +10,10 @@
         {{ ui.field('name', 'Nom', old.name, errors, 'text', 'required maxlength="100"') }}
         {{ ui.field('email', 'E-mail', old.email, errors, 'email', 'required') }}
         {{ ui.field('current_password', "Mot de passe (seulement pour changer d'e-mail)", '', errors, 'password') }}
-        <button class="btn btn-primary">Enregistrer</button>
+        <div class="actions">
+            <button class="btn btn-primary">Enregistrer</button>
+            <a class="btn" href="{{ base_url }}profile">Annuler</a>
+        </div>
     </form>
 </section>
 <section class="card narrow">
@@ -19,7 +22,10 @@
         {% include 'partials/csrf.twig' %}
         {{ ui.field('old_password', 'Ancien mot de passe', '', errors, 'password', 'required') }}
         {{ ui.field('password', 'Nouveau mot de passe', '', errors, 'password', 'required minlength="8"') }}
-        <button class="btn btn-primary">Changer le mot de passe</button>
+        <div class="actions">
+            <button class="btn btn-primary">Changer le mot de passe</button>
+            <a class="btn" href="{{ base_url }}profile">Annuler</a>
+        </div>
     </form>
 </section>
 {% endblock %}

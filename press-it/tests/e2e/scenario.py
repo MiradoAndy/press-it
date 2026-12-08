@@ -163,6 +163,11 @@ try:
         shown, listed = card(boss, html, ident)
         check('carte ' + ident + ' = liste', shown == listed, (shown, listed))
 
+    emp.get('/orders?status=ready&sort=total&dir=desc')
+    kept = 'href="/orders?status=ready&amp;sort=total&amp;dir=desc"'
+    check("filtres gardés par le fil d'Ariane", kept in emp.get(f'/orders/{oid}')[1], emp.last)
+    check('filtres gardés par Annuler', emp.get('/orders/create')[1].count(kept) == 2, emp.last)
+
     # Catalogue
     for p in ['/products', '/products/1', '/categories', '/categories/1', f'/customers/{cid}', f'/orders/{oid}']:
         check('page ' + p, emp.get(p)[0] == 200, emp.last)

@@ -48,6 +48,8 @@ abstract class Controller
     /** @param array<string,string> $sortable */
     protected function listQuery(array $sortable, string $sort, string $direction = 'asc'): ListQuery
     {
+        $this->web->lists->remember($this->web->app->request()->url);
+
         return new ListQuery($this->query(), $sortable, $sort, $direction);
     }
 

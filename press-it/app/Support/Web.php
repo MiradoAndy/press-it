@@ -18,7 +18,8 @@ class Web
         public Auth $auth,
         public Csrf $csrf,
         public Flash $flash,
-        public AuditRepository $audit
+        public AuditRepository $audit,
+        public ListMemory $lists
     ) {
     }
 

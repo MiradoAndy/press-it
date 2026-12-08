@@ -20,7 +20,10 @@
         {{ ui.field('price', 'Prix (Ar)', old.price|default(''), errors, 'number', 'required min="0" step="1"') }}
         {{ ui.field('delay_days', 'Délai (jours)', old.delay_days|default(2), errors, 'number', 'required min="0" max="60"') }}
         {{ ui.field('stock', 'Stock (laisser vide pour un service)', old.stock|default(''), errors, 'number', 'min="0"') }}
-        <button class="btn btn-primary">Enregistrer</button>
+        <div class="actions">
+            <button class="btn btn-primary">Enregistrer</button>
+            <a class="btn" href="{{ base_url }}{{ product ? 'products/' ~ product.id : list_url('products') }}">Annuler</a>
+        </div>
     </form>
 </section>
 {% endblock %}

@@ -155,6 +155,7 @@ $twig->addFunction(new TwigFunction('current_user', fn () => $web->auth->user())
 $twig->addFunction(new TwigFunction('csrf_token', fn () => $web->csrf->token()));
 $twig->addFunction(new TwigFunction('form_token', fn () => $web->csrf->formToken()));
 $twig->addFunction(new TwigFunction('flash', fn () => $web->flash->pull()));
+$twig->addFunction(new TwigFunction('list_url', fn (string $path) => $web->lists->url($path)));
 $twig->addFunction(new TwigFunction('current_path', fn () => parse_url($app->request()->url, PHP_URL_PATH)));
 $twig->addFilter(new TwigFilter('money', fn ($amount) => number_format((int) $amount, 0, ',', ' ') . ' Ar'));
 $twig->addFilter(new TwigFilter('day', fn ($date) => $date ? date('d/m/Y', (int) strtotime((string) $date)) : ''));

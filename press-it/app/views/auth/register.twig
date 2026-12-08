@@ -10,7 +10,10 @@
         {{ ui.field('name', 'Nom', old.name|default(''), errors|default([]), 'text', 'required maxlength="100"') }}
         {{ ui.field('email', 'E-mail', old.email|default(''), errors|default([]), 'email', 'required maxlength="150"') }}
         {{ ui.field('password', 'Mot de passe (8 caractères minimum)', '', errors|default([]), 'password', 'required minlength="8" autocomplete="new-password"') }}
-        <button class="btn btn-primary">Créer le compte</button>
+        <div class="actions">
+            <button class="btn btn-primary">Créer le compte</button>
+            <a class="btn" href="{{ base_url }}login">Annuler</a>
+        </div>
     </form>
 </section>
 {% endblock %}
