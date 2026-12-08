@@ -1,30 +1,31 @@
 <?php
 
 /**
- * Application routes.
+ * Point d'entrée des routes : un fichier par fonctionnalité dans routes/.
+ * Chaque fichier reçoit $router et les groupes de droits ci-dessous.
  *
  * @var \flight\net\Router $router
- * @var \flight\Engine<object> $app
- * @var \App\Utils\Config $config
+ * @var \flight\Engine $app
  */
 
-use App\Controller\HomeController;
-use App\Controller\PostController;
+use App\Domain\Role;
+use App\Middleware\CsrfMiddleware;
+use App\Middleware\RoleMiddleware;
 use App\Middleware\SecurityHeadersMiddleware;
-use App\Utils\DatabaseFactory;
+use App\Support\Web;
 use flight\net\Router;
 
-$router->group('', function (Router $router) use ($config) {
-    $router->get('/', [HomeController::class, 'index']);
+/** @var Web $web */
+$web = $app->make(Web::class); // @phpstan-ignore-line (méthode ajoutée par services.php)
 
-    // Posts demo requires SimplePdo (PostController). Skip when DB is disabled.
-    if (DatabaseFactory::isEnabled($config)) {
-        $router->get('/posts', [PostController::class, 'index']);
-        $router->get('/posts/@id:[0-9]+', [PostController::class, 'show']);
+$staff = [new RoleMiddleware($web, Role::EMPLOYEE, Role::MANAGER, Role::ADMIN)];
+$management = [new RoleMiddleware($web, ...Role::MANAGEMENT)];
+$adminOnly = [new RoleMiddleware($web, Role::ADMIN)];
 
-        $router->group('/api', function (Router $router) {
-            $router->get('/posts', [PostController::class, 'apiIndex']);
-            $router->get('/posts/@id:[0-9]+', [PostController::class, 'apiShow']);
-        });
+// Les variables sont utilisées par les fichiers inclus.
+// @phpstan-ignore-next-line
+$router->group('', function (Router $router) use ($staff, $management, $adminOnly) {
+    foreach (glob(__DIR__ . '/routes/*.php') ?: [] as $file) {
+        require $file;
     }
-}, [SecurityHeadersMiddleware::class]);
+}, [SecurityHeadersMiddleware::class, CsrfMiddleware::class]);

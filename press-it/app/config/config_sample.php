@@ -19,7 +19,9 @@ return [
         // Trailing slash is normalized at runtime (Config::baseUrl()).
         // Use '/' for app root, or a subpath like '/myapp' / '/myapp/'.
         'base_url' => '/',
-        'timezone' => 'UTC',
+        'timezone' => 'Indian/Antananarivo',
+        // Adresse publique, utilisée dans les liens envoyés par e-mail
+        'public_url' => 'http://localhost:8000',
     ],
     'database' => [
         // sqlite (default — works after create-project with no MySQL)

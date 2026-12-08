@@ -10,3 +10,8 @@ parameters:
         - app/config/config.php
     treatPhpDocTypesAsCertain: false
     reportUnmatchedIgnoredErrors: true
+    ignoreErrors:
+        # Les fichiers de routes reçoivent $router et les droits depuis config/routes.php
+        -
+            message: '#^Variable \$(router|staff|management|adminOnly) might not be defined\.$#'
+            path: app/config/routes/*

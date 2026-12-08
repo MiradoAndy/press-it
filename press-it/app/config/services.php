@@ -4,7 +4,7 @@
  * Services + Dice DI wiring.
  *
  * Bootstrap (web) provides:
- *   @var \flight\Engine<object> $app
+ *   @var \flight\Engine $app
  *   @var \App\Utils\Config      $config
  *   @var string                 $projectRoot
  *   @var string                 $ds
@@ -14,6 +14,8 @@
  * the raw array and no $app. Skip full wiring in that CLI context.
  */
 
+use App\Domain\OrderStatus;
+use App\Domain\Role;
 use App\Utils\Config;
 use App\Utils\DatabaseFactory;
 use Dice\Dice;
@@ -24,6 +26,8 @@ use flight\Session;
 use Tracy\Debugger;
 use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
+use Twig\TwigFilter;
+use Twig\TwigFunction;
 
 // Runway loads config.php then services.php for config:get/set. No Engine yet.
 if (!isset($app) || !($app instanceof Engine) || !($config instanceof Config)) {
@@ -141,6 +145,30 @@ if ($db instanceof SimplePdo) {
 $app->registerContainerHandler(function ($class, $params) use ($container) {
     return $container->create($class, $params);
 });
+
+// ---------------------------------------------------------------------------
+// Aides disponibles dans toutes les vues Twig
+// ---------------------------------------------------------------------------
+/** @var \App\Support\Web $web */
+$web = $container->create(\App\Support\Web::class);
+$twig->addFunction(new TwigFunction('current_user', fn () => $web->auth->user()));
+$twig->addFunction(new TwigFunction('csrf_token', fn () => $web->csrf->token()));
+$twig->addFunction(new TwigFunction('form_token', fn () => $web->csrf->formToken()));
+$twig->addFunction(new TwigFunction('flash', fn () => $web->flash->pull()));
+$twig->addFunction(new TwigFunction('current_path', fn () => parse_url($app->request()->url, PHP_URL_PATH)));
+$twig->addFilter(new TwigFilter('money', fn ($amount) => number_format((int) $amount, 0, ',', ' ') . ' Ar'));
+$twig->addFilter(new TwigFilter('day', fn ($date) => $date ? date('d/m/Y', (int) strtotime((string) $date)) : ''));
+$twig->addGlobal('role_labels', Role::LABELS);
+$twig->addGlobal('status_labels', OrderStatus::LABELS);
+
+// Adresse inexistante, et erreur interne hors mode debug : pages sans détail technique
+$app->map('notFound', fn () => $web->abort(404));
+if (!$config->isDebug()) {
+    $app->map('error', function (\Throwable $error) use ($web) {
+        Debugger::log($error, Debugger::EXCEPTION);
+        $web->abort(500);
+    });
+}
 
 // Helper for non-route code: $app->make(SomeClass::class)
 $app->map('make', function ($class, $params = []) use ($container) {

@@ -57,12 +57,12 @@ Niveau 1 : socle:
 
   Base commune de l'application:
     ☐ Layout Twig : menu, zone de messages, contenu @kanty
-    ☐ Protection CSRF sur tous les formulaires POST @mirado
-    ☐ Messages flash (succès, erreur) en session @mirado
+    ✔ Protection CSRF sur tous les formulaires POST @mirado
+    ✔ Messages flash (succès, erreur) en session @mirado
     ☐ Pages 404, 403 « accès refusé » et 500 sans détail technique @kanty
-    ☐ Utiliser POST pour modifier et supprimer (_method est désactivé dans bootstrap.php) @deux
-    ☐ Régler le fuseau Indian/Antananarivo (UTC actuellement, fausse les « du jour ») @mirado
-    ☐ Retirer l'exemple posts (routes, contrôleur, modèle, vues, migrations) une fois la première liste faite @mirado
+    ✔ Utiliser POST pour modifier et supprimer (_method est désactivé dans bootstrap.php) @deux
+    ✔ Régler le fuseau Indian/Antananarivo (UTC actuellement, fausse les « du jour ») @mirado
+    ✔ Retirer l'exemple posts (routes, contrôleur, modèle, vues, migrations) une fois la première liste faite @mirado
 
   Authentification:
     ☐ Inscription avec compte en attente de validation @mirado
