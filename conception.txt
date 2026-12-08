@@ -1,0 +1,21 @@
+Contexte : Application de gestion de pressing
+
+Roles : 
+- visiteur : client (non connecté) qui peut voir une page d'accueil avec les tarifs.
+- employe : enregistre les clients et les depots, change les statuts.
+- gestionnaire : tout ce que fait l'employe, les produits, le tableau de bord et les suppressions.
+- administrateur : gère les comptes et les droits ainsi que l'historiques de toutes les actions.
+
+Fonctionnalités : 
+- Authentification
+- Autorisation
+- Navigation
+- Liste
+- Détail
+- Formulaire 
+- Suppression
+- Tableau de bord
+- Profil et paramètres
+- Retour utilisateur
+
+bdd : 
