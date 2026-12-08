@@ -110,32 +110,32 @@ Niveau 2 : complet:
     ✔ Droits : lecture pour l'employé, écriture pour le gestionnaire @kanty
 
   Commandes (dépôts):
-    ☐ Création : client, plusieurs lignes (service + quantité), acompte, date de retrait prévue @mirado
-    ☐ Prix unitaire figé dans la ligne @mirado
-    ☐ Total recalculé côté serveur à chaque modification des lignes @mirado
-    ☐ Enregistrement commande + lignes dans une transaction @mirado
-    ☐ Liste et détail avec client et lignes @mirado
-    ☐ Modification @mirado
-    ☐ Changement de statut avec transitions autorisées @mirado
-    ☐ Un employé ne modifie que ses propres commandes @mirado
-    ☐ Annulation réservée au gestionnaire @mirado
-    ☐ Suppression avec confirmation @mirado
-    ☐ Test : un employé ouvre la commande d'un autre @kanty
+    ✔ Création : client, plusieurs lignes (service + quantité), acompte, date de retrait prévue @mirado
+    ✔ Prix unitaire figé dans la ligne @mirado
+    ✔ Total recalculé côté serveur à chaque modification des lignes @mirado
+    ✔ Enregistrement commande + lignes dans une transaction @mirado
+    ✔ Liste et détail avec client et lignes @mirado
+    ✔ Modification @mirado
+    ✔ Changement de statut avec transitions autorisées @mirado
+    ✔ Un employé ne modifie que ses propres commandes @mirado
+    ✔ Annulation réservée au gestionnaire @mirado
+    ✔ Suppression avec confirmation @mirado
+    ✔ Test : un employé ouvre la commande d'un autre @kanty
 
   Tri, recherche et filtres (clients, produits, commandes):
-    ☐ Pagination côté serveur partout @kanty
-    ☐ Tri par colonne (liste blanche des colonnes) @kanty
-    ☐ Recherche (nom, téléphone, numéro de commande) avec délai de déclenchement, script avec le nonce CSP @kanty
-    ☐ Filtres statut, catégorie, période @mirado
-    ☐ Paramètres conservés dans l'adresse @kanty
-    ☐ Message clair si aucun résultat @kanty
+    ✔ Pagination côté serveur partout @kanty
+    ✔ Tri par colonne (liste blanche des colonnes) @kanty
+    ✔ Recherche (nom, téléphone, numéro de commande) avec délai de déclenchement, script avec le nonce CSP @kanty
+    ✔ Filtres statut, catégorie, période @mirado
+    ✔ Paramètres conservés dans l'adresse @kanty
+    ✔ Message clair si aucun résultat @kanty
     ☐ Test avec beaucoup de lignes : noter le nombre et le temps @mirado
 
   Formulaires complets:
-    ☐ Erreur affichée près du champ @deux
-    ☐ Saisie conservée après erreur @deux
-    ☐ Protection contre le double envoi (jeton ou bouton désactivé) @mirado
-    ☐ Validation serveur au moins aussi stricte que côté client @deux
+    ✔ Erreur affichée près du champ @deux
+    ✔ Saisie conservée après erreur @deux
+    ✔ Protection contre le double envoi (jeton ou bouton désactivé) @mirado
+    ✔ Validation serveur au moins aussi stricte que côté client @deux
     ☐ Tableau des règles de validation dans le suivi @deux
 
   Suppression:
@@ -162,12 +162,12 @@ Niveau 2 : complet:
     ✔ Désactivation d'un compte @mirado
 
   Navigation et retours:
-    ☐ Fil d'Ariane sur détails et formulaires @kanty
+    ✔ Fil d'Ariane sur détails et formulaires @kanty
     ☐ Retour arrière et rafraîchissement sans perte de contexte @deux
-    ☐ Message après chaque action @deux
-    ☐ Indicateur de chargement ou retour visuel @kanty
-    ☐ État vide avec consigne @kanty
-    ☐ Messages avec texte ou icône, pas seulement la couleur @kanty
+    ✔ Message après chaque action @deux
+    ✔ Indicateur de chargement ou retour visuel @kanty
+    ✔ État vide avec consigne @kanty
+    ✔ Messages avec texte ou icône, pas seulement la couleur @kanty
 
   Design:
     ☐ Charte d'une page (logo, couleurs, ton des messages) @kanty

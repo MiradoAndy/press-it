@@ -1,0 +1,9 @@
+<div class="line">
+    <label>Service
+        <select name="lines[{{ index }}][product_id]">
+            <option value="">—</option>
+            {% for product in products %}<option value="{{ product.id }}" data-price="{{ product.price }}" {{ line.product_id|default('') == product.id ? 'selected' }}>{{ product.name }} · {{ product.price|money }}</option>{% endfor %}
+        </select>
+    </label>
+    <label>Quantité <input type="number" name="lines[{{ index }}][quantity]" value="{{ line.quantity|default(1) }}" min="1" max="1000"></label>
+</div>

@@ -1,0 +1,49 @@
+{% extends 'layout.twig' %}
+{% import 'partials/macros.twig' as ui %}
+{% block title %}Dépôt n° {{ order.id }}{% endblock %}
+{% block breadcrumb %}{{ ui.crumbs(base_url, [['Dépôts', 'orders'], ['N° ' ~ order.id]]) }}{% endblock %}
+{% block body %}
+<section class="card">
+    <h1>Dépôt n° {{ order.id }} <span class="badge">{{ status_labels[order.status] }}</span></h1>
+    <dl>
+        <dt>Client</dt><dd><a href="{{ base_url }}customers/{{ order.customer_id }}">{{ order.customer_name }}</a> ({{ order.customer_phone }})</dd>
+        <dt>Saisi par</dt><dd>{{ order.user_name }}</dd>
+        <dt>Déposé le</dt><dd>{{ order.created_at|day }}</dd>
+        <dt>Retrait prévu</dt><dd>{{ order.pickup_date|day }}</dd>
+    </dl>
+    <div class="table-wrap"><table>
+        <thead><tr><th>Service</th><th class="num">Quantité</th><th class="num">Prix unitaire</th><th class="num">Montant</th></tr></thead>
+        <tbody>
+        {% for line in lines %}
+            <tr><td>{{ line.product_name }}</td><td class="num">{{ line.quantity }}</td><td class="num">{{ line.unit_price|money }}</td><td class="num">{{ (line.quantity * line.unit_price)|money }}</td></tr>
+        {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr><th colspan="3">Total</th><th class="num">{{ order.total|money }}</th></tr>
+            <tr><td colspan="3">Acompte</td><td class="num">{{ order.deposit|money }}</td></tr>
+            <tr><th colspan="3">Reste à payer</th><th class="num">{{ (order.total - order.deposit)|money }}</th></tr>
+        </tfoot>
+    </table></div>
+    <div class="actions">
+        {% if canModify %}
+            {% for status in transitions %}
+                <form method="post" action="{{ base_url }}orders/{{ order.id }}/status">
+                    {% include 'partials/csrf.twig' %}
+                    <input type="hidden" name="status" value="{{ status }}">
+                    <button class="btn {{ status == 'cancelled' ? 'btn-danger' : 'btn-primary' }}">{{ status == 'cancelled' ? 'Annuler le dépôt' : 'Passer à « ' ~ status_labels[status] ~ ' »' }}</button>
+                </form>
+            {% endfor %}
+            {% if editable %}<a class="btn" href="{{ base_url }}orders/{{ order.id }}/edit">Modifier</a>{% endif %}
+        {% else %}
+            <p>Seul {{ order.user_name }} ou un gestionnaire peut modifier ce dépôt.</p>
+        {% endif %}
+        {% if current_user().role != 'employee' %}<a class="btn btn-danger" href="{{ base_url }}orders/{{ order.id }}/delete">Supprimer</a>{% endif %}
+    </div>
+</section>
+<h2>Historique des statuts</h2>
+<ul>
+{% for entry in history %}
+    <li>{{ entry.created_at|date('d/m/Y H:i') }} : {{ status_labels[entry.status] }} par {{ entry.user_name }}</li>
+{% endfor %}
+</ul>
+{% endblock %}
