@@ -114,20 +114,22 @@ html { scroll-behavior: smooth; }
 .santa strong { font: 400 clamp(1.3rem, 2.5vw, 2.8rem) 'Dafoe', cursive; }
 .hero-art { position: absolute; z-index: 1; bottom: 0; left: 50%; transform: translateX(-50%); height: 95%; max-width: 70%; object-fit: contain; pointer-events: none; filter: drop-shadow(18px 10px 20px rgb(60 0 0 / 45%)); }
 
-.checklist { max-width: 1150px; margin: 0 auto; padding: 6rem 2rem 4rem; }
+.checklist { padding: 6rem 4.5rem 5rem; text-align: center; }
 .checklist h2 { font-size: clamp(2rem, 3.6vw, 3rem); margin: 0 0 .5rem; }
 .checklist h2 em { font-style: normal; color: var(--primary); }
 .sub { color: var(--muted); }
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 3.5rem 2.5rem; padding: 0; margin: 3.5rem 0 0; list-style: none; }
-.cards li { position: relative; display: flex; flex-direction: column; border-radius: 20px; background: #faf7f7; text-align: center; transition: transform .2s, box-shadow .2s; }
+/* Cartes rectangulaires sur toute la largeur de l'écran */
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4rem 4rem; padding: 0; margin: 3.5rem 0 0; list-style: none; }
+.cards li { position: relative; display: flex; flex-direction: column; border-radius: 20px; background: #faf7f7; transition: transform .2s, box-shadow .2s; }
 .cards li:hover { transform: translateY(-6px); box-shadow: 0 16px 30px rgb(120 0 10 / 12%); }
 .cards .photo { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px 20px 0 0; }
-/* Bonnet posé sur le coin supérieur droit de chaque carte */
-.cards .bonnet { position: absolute; top: -34px; right: -30px; width: 88px; pointer-events: none; filter: drop-shadow(0 4px 5px rgb(0 0 0 / 25%)); }
-.cards h3 { margin: 1rem 1rem .2rem; font: 400 1.05rem 'Young', Georgia, serif; }
+/* Bonnet posé comme sur le modèle, en miroir : le point (52,6 % ; 30,4 %) de l'image
+   tombe sur le coin supérieur droit de la carte. */
+.cards .bonnet { position: absolute; top: 0; margin-top: -8.6%; right: -12.8%; width: 27%; pointer-events: none; filter: drop-shadow(0 4px 5px rgb(0 0 0 / 25%)); }
+.cards h3 { margin: 1rem 1rem .2rem; font: 400 1.15rem 'Young', Georgia, serif; }
 .cards p { margin: 0 1rem; color: var(--muted); font-size: .9rem; }
-.cards strong { margin-top: auto; padding: .8rem 1rem 1.2rem; color: var(--primary); font-size: 1.25rem; }
-.cards .none { padding: 2rem; }
+.cards strong { margin-top: auto; padding: .8rem 1rem 1.2rem; color: var(--primary); font-size: 1.3rem; }
+.cards .none { grid-column: 1 / -1; padding: 2rem; }
 
 .xmas-footer { display: flex; flex-direction: column; align-items: center; gap: .5rem; padding: 2.5rem 1.5rem; border-top: 1px solid var(--border); text-align: center; font-size: .85rem; color: var(--muted); }
 .xmas-footer p { margin: 0; }
@@ -143,4 +145,7 @@ html { scroll-behavior: smooth; }
     .santa { width: 66%; bottom: 3%; }
     .santa small { letter-spacing: .08em; }
     .hero-art { height: 66%; max-width: 100%; z-index: 0; }
+    .checklist { padding: 4rem 2.4rem; }
+    .cards { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 3rem 2.4rem; }
+    .cards .bonnet { margin-top: -11.5%; right: -17%; width: 36%; }
 }
