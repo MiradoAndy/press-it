@@ -59,11 +59,13 @@
         "start": "@php -S localhost:8000 -t public",
         "db": "@php bin/init-db.php",
         "test": "phpunit",
+        "test:e2e": "python tests/e2e/scenario.py",
         "analyse": "phpstan analyse --memory-limit=512M",
         "phpstan": "@analyse",
         "check": [
             "@test",
-            "@analyse"
+            "@analyse",
+            "@test:e2e"
         ],
         "post-create-project-cmd": [
             "@php -r \"if (!file_exists('app/config/config.php')) { copy('app/config/config_sample.php', 'app/config/config.php'); }\"",

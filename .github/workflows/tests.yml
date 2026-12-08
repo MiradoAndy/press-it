@@ -1,0 +1,33 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: press-it
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring, pdo_sqlite
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dépendances
+        run: composer install --no-interaction --no-progress
+      - name: Configuration
+        run: |
+          cp app/config/config_sample.php app/config/config.php
+          cp .env.example .env
+      - name: Tests unitaires
+        run: composer test
+      - name: Analyse statique
+        run: composer analyse
+      - name: Scénario de bout en bout
+        run: composer test:e2e

@@ -1,0 +1,207 @@
+"""
+Scénario de bout en bout : démarre un serveur PHP sur une base temporaire et
+vérifie la démonstration, les droits et la sécurité. Vos données ne sont pas touchées.
+
+Usage (depuis press-it/) : composer test:e2e
+"""
+import datetime
+import http.cookiejar
+import os
+import pathlib
+import re
+import socket
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+with socket.socket() as free:
+    free.bind(('127.0.0.1', 0))
+    ADDRESS = f'127.0.0.1:{free.getsockname()[1]}'
+BASE = 'http://' + ADDRESS
+fails = []
+count = 0
+
+
+def check(label, condition, detail=''):
+    global count
+    count += 1
+    if not condition:
+        fails.append(label + ' ' + str(detail)[:600])
+
+
+class Client:
+    def __init__(self):
+        self.opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+        self.last = ''
+
+    def request(self, path, data=None):
+        body = urllib.parse.urlencode(data).encode() if data is not None else None
+        try:
+            r = self.opener.open(BASE + path, body, timeout=20)
+            code, self.last, url = r.status, r.read().decode(), r.geturl()
+        except urllib.error.HTTPError as e:
+            code, self.last, url = e.code, e.read().decode(), e.geturl()
+        return code, self.last, url.replace(BASE, '')
+
+    def token(self, name):
+        m = re.search(f'name="{name}" value="([a-f0-9]+)"', self.last)
+        return m.group(1) if m else ''
+
+    def get(self, path):
+        return self.request(path)
+
+    def post(self, form_page, path, data):
+        self.get(form_page)
+        data = dict(data, _csrf=self.token('_csrf'))
+        if self.token('form_token'):
+            data['form_token'] = self.token('form_token')
+        return self.request(path, data)
+
+    def login(self, email, password='Pressing2026!'):
+        return self.post('/login', '/login', {'email': email, 'password': password})
+
+
+os.chdir(ROOT)
+database = pathlib.Path(tempfile.gettempdir()) / f'press-it-e2e-{os.getpid()}.sqlite'
+os.environ['DB_SQLITE_PATH'] = str(database)  # prioritaire sur .env
+subprocess.run(['php', 'bin/init-db.php'], check=True, capture_output=True)
+server = subprocess.Popen(['php', '-S', ADDRESS, '-t', 'public'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+time.sleep(1.5)
+try:
+    visitor = Client()
+    code, html, _ = visitor.get('/')
+    check('accueil et tarifs', code == 200 and 'Lavage couette' in html, html)
+    check('hello 404', visitor.get('/inexistant')[0] == 404)
+    for p in ['/orders', '/customers', '/dashboard', '/users', '/trash', '/profile']:
+        check('visiteur redirigé ' + p, visitor.get(p)[2] == '/login', visitor.get(p)[:1])
+    check('POST sans CSRF', visitor.request('/login', {'email': 'x'})[0] == 403)
+
+    # Inscription -> attente -> validation -> connexion
+    new = Client()
+    code, html, url = new.post('/register', '/register', {'name': 'Testeur', 'email': 'test@press-it.test', 'password': 'MotDePasse1'})
+    check('inscription', url == '/login' and 'valider' in html, html)
+    check('compte en attente refusé', 'attend la validation' in new.login('test@press-it.test', 'MotDePasse1')[1])
+    admin = Client()
+    check('connexion admin', admin.login('admin@press-it.test')[2] == '/orders', admin.last)
+    admin.post('/users', '/users/6', {'role': 'employee', 'status': 'active'})
+    check('connexion après validation', new.login('test@press-it.test', 'MotDePasse1')[2] == '/orders', new.last)
+
+    emp, other, boss = Client(), Client(), Client()
+    emp.login('employe@press-it.test')
+    other.login('employe2@press-it.test')
+    boss.login('gestionnaire@press-it.test')
+
+    # Client avec erreur puis correction
+    code, html, _ = emp.post('/customers/create', '/customers', {'name': 'Démo Client', 'phone': 'abc'})
+    check('erreur près du champ, saisie conservée', code == 422 and 'phone-error' in html and 'Démo Client' in html, html)
+    code, html, url = emp.post('/customers/create', '/customers', {'name': 'Démo Client', 'phone': '034 00 000 00'})
+    check('client créé', url.startswith('/customers/') and 'Client enregistré' in html, html)
+    cid = url.split('/')[-1]
+    check('modification client', 'Client modifié' in emp.post(f'/customers/{cid}/edit', f'/customers/{cid}', {'name': 'Démo Client 2', 'phone': '034 00 000 00'})[1], emp.last)
+    check('404 client', emp.get('/customers/99999')[0] == 404)
+    check('employé ne supprime pas', emp.get(f'/customers/{cid}/delete')[0] == 403)
+
+    # Commande de deux lignes
+    pickup = (datetime.date.today() + datetime.timedelta(days=3)).isoformat()
+    order = {'customer_id': cid, 'deposit': '1000', 'pickup_date': pickup,
+             'lines[0][product_id]': '1', 'lines[0][quantity]': '2',
+             'lines[1][product_id]': '4', 'lines[1][quantity]': '1', 'lines[2][product_id]': '', 'lines[2][quantity]': '1'}
+    emp.get('/orders/create')
+    full = dict(order, _csrf=emp.token('_csrf'), form_token=emp.token('form_token'))
+    code, html, url = emp.request('/orders', full)
+    check('commande créée, total 21 000', url.startswith('/orders/') and '21 000 Ar' in html, html)
+    oid = url.split('/')[-1]
+    check('double envoi refusé', 'déjà été enregistré' in emp.request('/orders', full)[1], emp.last)
+    check('erreur sans ligne', emp.post('/orders/create', '/orders', {'customer_id': cid, 'deposit': '0', 'pickup_date': pickup})[0] == 422, emp.last)
+    check('acompte trop grand', 'dépasse' in emp.post('/orders/create', '/orders', dict(order, deposit='999999'))[1], emp.last)
+
+    # Prix figé
+    boss.post('/products/1/edit', '/products/1', {'category_id': '1', 'name': 'Lavage et repassage chemise', 'price': '5000', 'delay_days': '2', 'stock': ''})
+    code, html, url = emp.post(f'/orders/{oid}/edit', f'/orders/{oid}', order)
+    check('prix figé après modification', '21 000 Ar' in html, html)
+
+    # Droits sur la commande d'un autre
+    check('autre employé consulte', other.get(f'/orders/{oid}')[0] == 200)
+    check('autre employé ne modifie pas', other.get(f'/orders/{oid}/edit')[0] == 403)
+    check('autre employé ne change pas le statut', other.post('/orders', f'/orders/{oid}/status', {'status': 'processing'})[0] == 403)
+    check('employé ne peut pas annuler', emp.post('/orders', f'/orders/{oid}/status', {'status': 'cancelled'})[0] == 403)
+    check('statut suivant', 'En traitement' in emp.post(f'/orders/{oid}', f'/orders/{oid}/status', {'status': 'processing'})[1], emp.last)
+    check('client avec dépôt en cours protégé', 'Suppression impossible' in boss.post(f'/customers/{cid}', f'/customers/{cid}/delete', {})[1], boss.last)
+    check('gestionnaire annule', 'Annulé' in boss.post(f'/orders/{oid}', f'/orders/{oid}/status', {'status': 'cancelled'})[1], boss.last)
+
+    # Listes, tri, recherche, filtres
+    check('filtre + tri', emp.get('/orders?status=collected&sort=total&dir=desc')[0] == 200 and 'page' in emp.last, emp.last)
+    check('aucun résultat', 'Aucun client ne correspond' in emp.get('/customers?q=zzzzz')[1], emp.last)
+    check('tri injecté ignoré', emp.get('/customers?sort=1%3BDROP&dir=x')[0] == 200)
+    check('pagination', 'Page 2 /' in emp.get('/customers?page=2')[1], emp.last)
+    check('filtres combinés', emp.get('/orders?q=Rakoto&category=1&from=2020-01-01&to=2030-01-01')[0] == 200, emp.last)
+
+    # Tableau de bord cohérent avec la liste
+    check('employé sans tableau de bord', emp.get('/dashboard')[0] == 403)
+    start = datetime.date.today().replace(day=1).isoformat()
+    end = datetime.date.today().isoformat()
+    code, html, _ = boss.get(f'/dashboard?from={start}&to={end}')
+    check('tableau de bord', code == 200, html)
+    revenue = re.search(r'id="revenue">([^<]+)<', html)
+    boss.get(f'/orders?from={start}&to={end}')
+    amount = re.search(r'id="amount">([^<]+)<', boss.last)
+    check('totaux identiques', revenue and amount and revenue.group(1) == amount.group(1), (revenue and revenue.group(1), amount and amount.group(1)))
+
+    # Catalogue
+    for p in ['/products', '/products/1', '/categories', '/categories/1', f'/customers/{cid}', f'/orders/{oid}']:
+        check('page ' + p, emp.get(p)[0] == 200, emp.last)
+    check('employé n\'écrit pas le catalogue', emp.get('/products/create')[0] == 403)
+    check('catégorie créée', 'enregistrée' in boss.post('/categories/create', '/categories', {'name': 'Rideaux'})[1], boss.last)
+    check('catégorie utilisée protégée', 'Suppression impossible' in boss.post('/categories', '/categories/1/delete', {})[1], boss.last)
+    check('catégorie supprimée', 'corbeille' in boss.post('/categories', '/categories/6/delete', {})[1], boss.last)
+    check('service créé', 'enregistré' in boss.post('/products/create', '/products', {'category_id': '1', 'name': 'Test', 'price': '100', 'delay_days': '1', 'stock': ''})[1], boss.last)
+    check('confirmation service', 'Confirmer' in boss.get('/products/9/delete')[1], boss.last)
+    boss.post('/products', '/products/9/delete', {})
+
+    # Suppression logique, corbeille
+    check('suppression client', 'corbeille' in boss.post(f'/customers/{cid}', f'/customers/{cid}/delete', {})[1], boss.last)
+    check('absent de la liste', 'Aucun client' in boss.get('/customers?q=Démo'.replace('é', '%C3%A9'))[1], boss.last)
+    check('corbeille', 'Démo Client 2' in boss.get('/trash')[1], boss.last)
+    check('gestionnaire ne purge pas', boss.get(f'/trash/customers/{cid}/purge')[0] == 403)
+    check('purge bloquée si lié', 'Impossible' in admin.post('/trash', f'/trash/customers/{cid}/purge', {})[1], admin.last)
+    check('restauration', 'restauré' in boss.post('/trash', f'/trash/customers/{cid}/restore', {})[1], boss.last)
+    check('purge catégorie', 'définitivement' in admin.post('/trash', '/trash/categories/6/purge', {})[1], admin.last)
+    check('suppression dépôt', 'corbeille' in boss.post(f'/orders/{oid}', f'/orders/{oid}/delete', {})[1], boss.last)
+
+    # Profil
+    code, html, _ = new.post('/profile', '/profile', {'name': 'Testeur B', 'email': 'test@press-it.test', 'role': 'admin'})
+    check('profil modifié, rôle ignoré', 'Testeur B (Employé)' in html and new.get('/users')[0] == 403, html)
+    check('e-mail sans mot de passe refusé', new.post('/profile', '/profile', {'name': 'T', 'email': 'b@press-it.test'})[0] == 422)
+    check('ancien mot de passe faux', new.post('/profile', '/profile/password', {'old_password': 'x', 'password': 'NouveauPasse1'})[0] == 422)
+    check('mot de passe changé', 'Mot de passe modifié' in new.post('/profile', '/profile/password', {'old_password': 'MotDePasse1', 'password': 'NouveauPasse1'})[1], new.last)
+
+    # Administration
+    check('gestionnaire sans comptes', boss.get('/users')[0] == 403)
+    check('pas ses propres droits', 'propres droits' in admin.post('/users', '/users/1', {'role': 'employee', 'status': 'disabled'})[1], admin.last)
+    admin.post('/users', '/users/6', {'role': 'employee', 'status': 'disabled'})
+    check('compte désactivé éjecté', new.get('/orders')[2] == '/login')
+    check('journal', 'création' in admin.get('/journal')[1], admin.last)
+
+    # Déconnexion
+    check('déconnexion', 'déconnecté' in emp.post('/orders', '/logout', {})[1] and emp.get('/orders')[2] == '/login', emp.last)
+
+    # Mot de passe oublié (e-mail écrit dans le journal local)
+    visitor.post('/password/forgot', '/password/forgot', {'email': 'employe@press-it.test'})
+    mails = open('app/log/mails.log', encoding='utf-8').read()
+    link = re.findall(r'/password/reset/[a-f0-9]+', mails)[-1]
+    check('réinitialisation', 'Mot de passe modifié' in visitor.post(link, link, {'password': 'AutrePasse1'})[1], visitor.last)
+    check('lien à usage unique', visitor.get(link)[0] == 404)
+finally:
+    server.terminate()
+    server.wait()
+    database.unlink(missing_ok=True)
+
+print(f'{count - len(fails)}/{count} vérifications réussies')
+for f in fails:
+    print('ÉCHEC :', f)
+sys.exit(1 if fails else 0)

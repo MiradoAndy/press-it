@@ -81,7 +81,18 @@ Si `config_sample.php` ou `.env.example` a changé, reporter les nouveautés dan
 Chemin d'une requête : navigateur → `public/index.php` → route et droits → contrôleur → repository → vue.
 
 Pour ajouter une fonctionnalité : une classe dans `Repository/`, un contrôleur, ses vues, un fichier dans
-`config/routes/`. Avant de commiter : `composer test` et `composer analyse`.
+`config/routes/`. Avant de commiter : `composer check`.
+
+### Tests
+
+| Commande (dans `press-it/`) | Vérifie |
+|---|---|
+| `composer test` | Règles métier et socle (PHPUnit) |
+| `composer analyse` | Types et erreurs de code (PHPStan) |
+| `composer test:e2e` | Application complète sur une base temporaire (Python 3 requis) |
+| `composer check` | Les trois à la suite |
+
+GitHub Actions exécute `composer check` à chaque push et pull request.
 
 Documents : [droits](docs/droits.md), [modèle de données](docs/modele.md), [charte](docs/charte.md),
 [maquettes](docs/maquettes.md), [note de recherche](docs/note-recherche.md).
