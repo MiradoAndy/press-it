@@ -1,0 +1,31 @@
+{% extends 'layout.twig' %}
+{% block title %}Tableau de bord{% endblock %}
+{% block body %}
+<h1>Tableau de bord</h1>
+<form method="get" class="filters">
+    <label>Du <input type="date" name="from" value="{{ from }}"></label>
+    <label>Au <input type="date" name="to" value="{{ to }}"></label>
+    <button class="btn">Afficher</button>
+</form>
+<div class="stats">
+    <a class="card stat" href="{{ base_url }}orders?from={{ today }}&to={{ today }}"><span>Dépôts du jour (hors annulés)</span><strong>{{ todayCount }}</strong></a>
+    <a class="card stat" href="{{ base_url }}orders?from={{ from }}&to={{ to }}"><span>Chiffre d'affaires de la période</span><strong id="revenue">{{ revenue|money }}</strong></a>
+    <a class="card stat" href="{{ base_url }}orders?status=deposited"><span>Commandes en attente</span><strong>{{ pending }}</strong></a>
+    <a class="card stat" href="{{ base_url }}orders?status=ready"><span>Prêt mais non retiré</span><strong>{{ ready }}</strong></a>
+</div>
+<h2>Chiffre d'affaires par jour</h2>
+{% if revenue == 0 %}
+    <p class="empty">Aucun dépôt sur cette période. Choisissez d'autres dates.</p>
+{% else %}
+    {% set count = chart.days|length %}
+    <figure class="card">
+        <svg viewBox="0 0 {{ count * 12 }} 130" class="chart" role="img" aria-label="Chiffre d'affaires par jour du {{ from|day }} au {{ to|day }}" preserveAspectRatio="none">
+            {% for item in chart.days %}
+                {% set height = item.amount * 120 / chart.max %}
+                <rect x="{{ loop.index0 * 12 + 2 }}" y="{{ 125 - height }}" width="8" height="{{ height }}" fill="#1d4ed8"><title>{{ item.day|day }} : {{ item.amount|money }}</title></rect>
+            {% endfor %}
+        </svg>
+        <figcaption>{{ from|day }} → {{ to|day }} · maximum journalier : {{ chart.max|money }}</figcaption>
+    </figure>
+{% endif %}
+{% endblock %}

@@ -144,12 +144,12 @@ Niveau 2 : complet:
     ☐ Règle pour les données liées (client ou produit avec commandes) choisie et documentée @deux
 
   Tableau de bord (gestionnaire et administrateur):
-    ☐ Dépôts du jour @mirado
-    ☐ Chiffre d'affaires (définir quelles commandes comptent) @mirado
-    ☐ Commandes en attente et linge prêt non retiré @mirado
-    ☐ Choix de la période @mirado
-    ☐ Graphique d'évolution @kanty
-    ☐ Vérifier que les totaux sont identiques à ceux des listes @kanty
+    ✔ Dépôts du jour @mirado
+    ✔ Chiffre d'affaires (définir quelles commandes comptent) @mirado
+    ✔ Commandes en attente et linge prêt non retiré @mirado
+    ✔ Choix de la période @mirado
+    ✔ Graphique d'évolution @kanty
+    ✔ Vérifier que les totaux sont identiques à ceux des listes @kanty
 
   Profil et paramètres:
     ☐ Modifier nom et e-mail @kanty
