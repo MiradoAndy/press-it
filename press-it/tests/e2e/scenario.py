@@ -159,7 +159,7 @@ try:
     amount = re.search(r'id="amount">([^<]+)<', boss.last)
     check('totaux identiques', revenue and amount and revenue.group(1) == amount.group(1), (revenue and revenue.group(1), amount and amount.group(1)))
 
-    for ident in ['pending', 'ready']:
+    for ident in ['today', 'pending', 'ready']:
         shown, listed = card(boss, html, ident)
         check('carte ' + ident + ' = liste', shown == listed, (shown, listed))
 

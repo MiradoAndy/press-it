@@ -31,6 +31,10 @@ final class OrderStatus
             'label' => 'En attente (déposé ou en traitement)',
             'statuses' => [self::DEPOSITED, self::PROCESSING],
         ],
+        'not_cancelled' => [
+            'label' => 'Tous sauf annulés',
+            'statuses' => [self::DEPOSITED, self::PROCESSING, self::READY, self::COLLECTED],
+        ],
     ];
 
     /** @return list<string> Statuts couverts par une valeur du filtre « statut » */
