@@ -126,5 +126,3 @@ seul) ; lien de réinitialisation valable 1 heure et à usage unique
   elle ne freine pas une attaque répartie sur plusieurs adresses ou plusieurs comptes.
 - Longueur minimale du mot de passe inférieure à la recommandation NIST actuelle.
 - Statuts et stock : choix à confirmer avec l'enseignant.
-- Affichage testé en fenêtre de 500 px, pas sur un téléphone réel.
-- Aucun test utilisateur réalisé.

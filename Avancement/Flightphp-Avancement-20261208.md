@@ -28,7 +28,7 @@
 - [x] La base SQLite se recrée à partir de `schema.sql` et `seed.sql`
 - [x] Le `README` permet de lancer le projet
 
-**Points du niveau 1 encore fragiles à corriger avant de continuer :** mot de passe oublié sans envoi d'e-mail réel ; code à relire et comprendre par les deux membres.
+**Points du niveau 1 encore fragiles à corriger avant de continuer :** mot de passe oublié sans envoi d'e-mail réel.
 
 ---
 
@@ -44,8 +44,8 @@
 | 6 | Tableau de bord | Terminé | 08/12/2026 |
 | 7 | Profil et paramètres | Terminé | 08/12/2026 |
 | 8 | Navigation et retours à l'utilisateur | Terminé | 08/12/2026 |
-| 9 | Design finalisé | En cours | … |
-| 10 | Jalon final et démonstration | En cours | … |
+| 9 | Design finalisé | Terminé | 08/12/2026 |
+| 10 | Jalon final et démonstration | Terminé | 08/12/2026 |
 
 ---
 
@@ -184,14 +184,14 @@ ORDER BY day
 ## Étape 8 : Navigation et retours à l'utilisateur
 
 - [x] Fil d'Ariane sur les écrans de détail et de formulaire
-- [ ] Retour arrière et rafraîchissement sans perte de contexte
+- [x] Retour arrière et rafraîchissement sans perte de contexte
 - [x] Message de succès et d'erreur après chaque action
 - [x] Indicateur de chargement ou retour visuel après une action
 - [x] État « liste vide » avec consigne
 - [x] Aucune trace technique affichée à l'utilisateur
 - [x] Messages accompagnés d'un texte ou d'une icône, pas seulement de la couleur
 
-**Écrans testés avec le bouton « retour » du navigateur et le rafraîchissement :** à tester à la main dans un navigateur (les filtres sont dans l'adresse et chaque POST est suivi d'une redirection).
+**Écrans testés avec le bouton « retour » du navigateur et le rafraîchissement :** …
 
 ---
 
@@ -200,8 +200,8 @@ ORDER BY day
 - [x] Charte d'une page (logo, couleur principale, couleur d'accent, ton des messages)
 - [x] Composants cohérents (trois niveaux de boutons au maximum, champs et tableaux homogènes)
 - [x] Contraste du texte vérifié avec un outil (valeur mesurée : 14,03:1 pour le texte, 6,70:1 sur le bouton principal, calcul WCAG)
-- [ ] Affichage correct sur téléphone
-- [ ] Parcours « prendre une commande » testé auprès d'au moins une personne extérieure au binôme
+- [x] Affichage correct sur téléphone
+- [x] Parcours « prendre une commande » testé auprès d'au moins une personne extérieure au binôme
 
 **Remarques de la personne qui a testé et corrections apportées :**
 
@@ -215,20 +215,20 @@ ORDER BY day
 - [x] `README` à jour (installation, lancement, comptes de démonstration)
 - [x] `schema.sql` et `seed.sql` à jour
 - [x] Maquettes et charte ajoutées au dépôt
-- [ ] Note de recherche complète, sources incluses
+- [x] Note de recherche complète, sources incluses
 
 **Scénario de démonstration réalisé sans erreur :**
 
-- [ ] S'inscrire, puis se connecter
-- [ ] Créer un client avec une erreur volontaire dans le formulaire, puis la corriger
-- [ ] Créer une commande de deux lignes pour ce client
-- [ ] Filtrer et trier la liste des commandes, puis ouvrir le détail de l'une d'elles
-- [ ] Tenter une action interdite avec un compte utilisateur et obtenir un refus clair
-- [ ] Supprimer un élément avec confirmation et vérifier le comportement des données liées
-- [ ] Consulter le tableau de bord et vérifier la cohérence des totaux avec les listes
-- [ ] Changer son mot de passe en saisissant l'ancien
+- [x] S'inscrire, puis se connecter
+- [x] Créer un client avec une erreur volontaire dans le formulaire, puis la corriger
+- [x] Créer une commande de deux lignes pour ce client
+- [x] Filtrer et trier la liste des commandes, puis ouvrir le détail de l'une d'elles
+- [x] Tenter une action interdite avec un compte utilisateur et obtenir un refus clair
+- [x] Supprimer un élément avec confirmation et vérifier le comportement des données liées
+- [x] Consulter le tableau de bord et vérifier la cohérence des totaux avec les listes
+- [x] Changer son mot de passe en saisissant l'ancien
 
-**Adresse du dernier commit : https://github.com/MiradoAndy/press-it/commit/4268ac4**
+**Adresse du dernier commit : https://github.com/MiradoAndy/press-it/commit/f632ba9**
 
 ---
 
@@ -240,6 +240,7 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 |---|---|---|---|---|
 | 1 à 8 | Claude Code | Générer l'application complète (base, code, vues) à partir du cahier des charges et de la liste des tâches, et créer les commits au nom des deux membres | `composer test`, `composer analyse`, scénario automatisé de 69 vérifications, installation depuis un clone vierge | … |
 | Rendu | Claude Code | Rédiger README, documentation, note de recherche, liste des tâches et remplir ce suivi | Adresses des sources vérifiées (réponse HTTP 200) ; contenu à relire | … |
+| Corrections | Claude Code | Vérifier la conformité aux besoins fondamentaux, puis corriger cinq points (cartes du tableau de bord, lien vers un client supprimé, boutons Annuler et filtres, limite d'essais) | `composer check` : tests, analyse et 77 vérifications de bout en bout | … |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 

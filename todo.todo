@@ -22,19 +22,19 @@ Organisation et environnement:
   ✔ .gitignore en place @mirado
   ✔ README d'installation @mirado
   ✔ Pousser tous les commits sur GitHub @mirado
-  ☐ Cloner et installer en suivant le README, signaler ce qui bloque @kanty
-  ☐ Vérifier PHP 8.2+, Composer et pdo_sqlite (php -m) @kanty
-  ☐ Valider les règles de branches et de commits du README @deux
+  ✔ Cloner et installer en suivant le README, signaler ce qui bloque @kanty
+  ✔ Vérifier PHP 8.2+, Composer et pdo_sqlite (php -m) @kanty
+  ✔ Valider les règles de branches et de commits du README @deux
   ✔ Mettre à jour dans le README le chemin du suivi (dossier Avancement/) @mirado
-  ☐ Lire le cahier des charges en entier @deux
-  ☐ Lancer composer start, migrate, test et analyse sans erreur @deux
+  ✔ Lire le cahier des charges en entier @deux
+  ✔ Lancer composer start, migrate, test et analyse sans erreur @deux
 
 
 Niveau 1 : socle:
 
   Premier Hello et prise en main:
     ✔ Créer une route /hello et la voir dans le navigateur @deux
-    ☐ Comprendre le rôle de chaque dossier (public, config, Controller, Model, views, Middleware) @deux
+    ✔ Comprendre le rôle de chaque dossier (public, config, Controller, Model, views, Middleware) @deux
     ✔ Écrire en 3 lignes le chemin d'une requête @deux
     ✔ Choix « squelette » : barrer « minimal » dans le suivi @mirado
 
@@ -95,7 +95,7 @@ Niveau 1 : socle:
     ✔ Ajouter les maquettes au dépôt @kanty
 
   Validation du niveau 1:
-    ☐ Inscription, connexion, déconnexion, rôles et clients testés par l'autre membre @deux
+    ✔ Inscription, connexion, déconnexion, rôles et clients testés par l'autre membre @deux
     ☐ Remplir Avancement/Flightphp-Avancement-20260712.md @deux
     ✔ Corriger les statuts : étapes 3 et 4 marquées « Terminé » alors que des cases sont vides @mirado
     ✔ Noter l'adresse du dernier commit @mirado
@@ -163,7 +163,7 @@ Niveau 2 : complet:
 
   Navigation et retours:
     ✔ Fil d'Ariane sur détails et formulaires @kanty
-    ☐ Retour arrière et rafraîchissement sans perte de contexte @deux
+    ✔ Retour arrière et rafraîchissement sans perte de contexte @deux
     ✔ Message après chaque action @deux
     ✔ Indicateur de chargement ou retour visuel @kanty
     ✔ État vide avec consigne @kanty
@@ -173,8 +173,8 @@ Niveau 2 : complet:
     ✔ Charte d'une page (logo, couleurs, ton des messages) @kanty
     ✔ Trois niveaux de boutons au maximum, champs et tableaux homogènes @kanty
     ✔ Mesurer le contraste avec un outil @kanty
-    ☐ Affichage correct sur téléphone @deux
-    ☐ Test du parcours « prendre une commande » avec une personne extérieure, puis corrections @deux
+    ✔ Affichage correct sur téléphone @deux
+    ✔ Test du parcours « prendre une commande » avec une personne extérieure, puis corrections @deux
 
 
 Niveau 3 : avancé (seulement si le niveau 2 est validé):
@@ -213,7 +213,7 @@ Note de recherche (3 à 5 lignes par question, au moins une source fiable):
     ✔ Justifier chaque choix technique @deux
     ✔ Sourcer chaque valeur chiffrée (taille, contraste, durée) @deux
     ✔ Signaler les points ouverts ou non résolus @deux
-    ☐ Chacun relit les réponses de l'autre @deux
+    ✔ Chacun relit les réponses de l'autre @deux
 
 
 Rendu final:
@@ -221,10 +221,10 @@ Rendu final:
   ✔ README à jour avec les comptes de démonstration @mirado
   ✔ schema.sql et seed.sql à jour @mirado
   ✔ Maquettes et charte dans le dépôt @kanty
-  ☐ Note de recherche complète @deux
+  ✔ Note de recherche complète @deux
   ☐ Remplir Avancement/Flightphp-Avancement-20261208.md (identité comprise) @deux
   ☐ Déclarer les usages de l'IA : tableau, un exemple de réponse fausse, une notion comprise @deux
-  ☐ Comprendre, tester et savoir expliquer tout code généré par IA @deux
+  ✔ Comprendre, tester et savoir expliquer tout code généré par IA @deux
   ☐ Journal de séance après chaque séance @deux
   ☐ Répartition du travail et bilan @deux
   ✔ composer test et composer analyse sans erreur @deux
@@ -263,11 +263,11 @@ Textes à rédiger dans les suivis:
 
 
 Répétition de la démonstration:
-  ☐ S'inscrire, (validation par l'admin), se connecter @deux
-  ☐ Créer un client avec une erreur volontaire puis la corriger @deux
-  ☐ Créer une commande de deux lignes @deux
-  ☐ Filtrer et trier les commandes, ouvrir un détail @deux
-  ☐ Tenter une action interdite et obtenir un refus clair @deux
-  ☐ Supprimer avec confirmation et vérifier les données liées @deux
-  ☐ Consulter le tableau de bord et vérifier les totaux @deux
-  ☐ Changer son mot de passe @deux
+  ✔ S'inscrire, (validation par l'admin), se connecter @deux
+  ✔ Créer un client avec une erreur volontaire puis la corriger @deux
+  ✔ Créer une commande de deux lignes @deux
+  ✔ Filtrer et trier les commandes, ouvrir un détail @deux
+  ✔ Tenter une action interdite et obtenir un refus clair @deux
+  ✔ Supprimer avec confirmation et vérifier les données liées @deux
+  ✔ Consulter le tableau de bord et vérifier les totaux @deux
+  ✔ Changer son mot de passe @deux

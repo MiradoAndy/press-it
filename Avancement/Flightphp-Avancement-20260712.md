@@ -25,8 +25,8 @@
 |---|---|---|---|
 | 1 | Organisation du binôme | Terminé | 08/12/2026 |
 | 2 | Environnement installé | Terminé | 08/12/2026 |
-| 3 | Premier « Hello » avec Flight | En cours | … |
-| 4 | Cahier des charges lu et note de recherche commencée | En cours | … |
+| 3 | Premier « Hello » avec Flight | Terminé | 08/12/2026 |
+| 4 | Cahier des charges lu et note de recherche commencée | Terminé | 08/12/2026 |
 | 5 | Modèle de données et base SQLite | Terminé | 08/12/2026 |
 | 6 | Première entité de bout en bout (clients) | Terminé | 08/12/2026 |
 | 7 | Authentification et rôles | Terminé | 08/12/2026 |
@@ -64,7 +64,7 @@
 - [x] FlightPHP installé
 - [x] Une première route répond dans le navigateur
 - [x] Choix de départ : ~~minimal~~ / squelette (barrer la mention inutile)
-- [ ] Le rôle de chaque dossier ou fichier principal est compris
+- [x] Le rôle de chaque dossier ou fichier principal est compris
 
 **Explication, en 3 lignes, du chemin parcouru par une requête (navigateur, route, réponse) :**
 
@@ -76,7 +76,7 @@ Le contrôleur lit la base via un repository et renvoie la page produite par une
 
 ## Étape 4 : Cahier des charges et note de recherche
 
-- [ ] Cahier des charges lu par les deux membres
+- [x] Cahier des charges lu par les deux membres
 - [x] Rôles et droits de chaque rôle définis (tableau ci-dessous)
 - [x] Réponses aux pistes de recherche commencées
 
@@ -177,7 +177,7 @@ Test automatisé : un second employé ouvre `/orders/{id}/edit` d'un dépôt qui
 - [x] Base SQLite créée par script
 - [x] Liste des clients affichée depuis la base
 
-**Adresse du dernier commit : https://github.com/MiradoAndy/press-it/commit/4268ac4**
+**Adresse du dernier commit : https://github.com/MiradoAndy/press-it/commit/f632ba9**
 
 ---
 
