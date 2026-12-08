@@ -38,28 +38,20 @@
     <img class="hero-art" src="{{ base_url }}assets/noel/sapin.png" alt="">
 </section>
 
-<section class="feature">
-    <img class="spiral s1" src="{{ base_url }}assets/noel/spirale.svg" alt="">
-    <img class="spiral s2" src="{{ base_url }}assets/noel/spirale.svg" alt="">
-    <div class="feature-text">
-        <h2>Découvrez nos services de fête</h2>
-        <p>HO HO HO ! La période la plus joyeuse de l'année est là. Confiez-nous chemises, costumes, draps et tenues traditionnelles, et profitez des préparatifs.</p>
-        <a class="pill" href="#tarifs">Voir les services</a>
-    </div>
-    <div class="panel"><img src="{{ base_url }}assets/noel/hotte.svg" alt="Hotte remplie de cadeaux"></div>
-    <img class="sleigh" src="{{ base_url }}assets/noel/traineau.svg" alt="">
-</section>
-
 <section class="checklist" id="tarifs">
-    <h2>Terminez votre <em>liste</em> de fête</h2>
-    <p class="sub">Pour éviter la course de dernière minute, voici nos tarifs et nos délais.</p>
-    {% set icons = {'Chemises': 'chemises', 'Costumes': 'costumes', 'Pantalons': 'pantalons', 'Literie': 'literie', 'Linge traditionnel': 'traditionnel'} %}
+    <h2>Nos <em>tarifs</em> de fête</h2>
+    <p class="sub">Prix et délais de chaque service.</p>
+    {# Photo choisie par le nom du service, sinon par sa catégorie (services ajoutés plus tard). #}
+    {% set by_name = {'Repassage chemise': 'repassage', 'Lavage couette': 'couette', 'Entretien lamba': 'lamba'} %}
+    {% set by_category = {'Chemises': 'chemise', 'Pantalons': 'pantalon', 'Costumes': 'costume', 'Literie': 'drap', 'Linge traditionnel': 'tradition'} %}
     <ul class="cards">
         {% for service in services %}
             <li>
+                <img class="photo" src="{{ base_url }}assets/photos/{{ by_name[service.name]|default(by_category[service.category_name]|default('chemise')) }}.jpg" alt="" width="600" height="450" loading="lazy">
+                <img class="bonnet" src="{{ base_url }}assets/noel/bonnet.png" alt="">
+                <h3>{{ service.name }}</h3>
+                <p>Prêt en {{ service.delay_days }} j</p>
                 <strong>{{ service.price|money }}</strong>
-                <img src="{{ base_url }}assets/noel/{{ icons[service.category_name]|default('autre') }}.svg" alt="">
-                <span>{{ service.name }}<small>Prêt en {{ service.delay_days }} j</small></span>
             </li>
         {% else %}
             <li class="none">Les tarifs seront bientôt affichés.</li>
@@ -67,39 +59,26 @@
     </ul>
 </section>
 
-<section class="feature reverse" id="etapes">
-    <img class="spiral s3" src="{{ base_url }}assets/noel/spirale.svg" alt="">
-    <div class="art"><img src="{{ base_url }}assets/noel/couronne.svg" alt="Couronne de Noël"></div>
-    <div class="feature-text">
-        <h2>Comment préparer votre linge de fête</h2>
-        <ol>
-            <li>Déposez votre linge au comptoir : chaque article et la date de retrait sont notés.</li>
-            <li>Nous lavons, nettoyons à sec ou repassons selon le service choisi.</li>
-            <li>Retirez votre linge à la date prévue et réglez le solde.</li>
-        </ol>
-        <a class="pill" href="#tarifs">Choisir un service</a>
-    </div>
-</section>
-
-<section class="news" id="nouvelles">
-    <h2>Recevez nos nouvelles de saison</h2>
-    <form method="post" action="{{ base_url }}newsletter">
-        {% include 'partials/csrf.twig' %}
-        <input type="email" name="email" required maxlength="150" placeholder="Votre adresse e-mail" aria-label="Votre adresse e-mail">
-        <button aria-label="S'inscrire aux nouvelles">→</button>
-    </form>
-</section>
-
 <footer class="xmas-footer">
-    <div>
-        <p class="script">press-it</p>
-        <p>Pressing et laverie, pour des fêtes sans faux pli.</p>
-    </div>
-    <nav aria-label="Pied de page">
-        <a href="{{ base_url }}">Accueil</a><a href="#etapes">Comment ça marche</a><a href="#tarifs">Tarifs</a>
-        <a href="{{ base_url }}login">Connexion</a><a href="{{ base_url }}register">Inscription</a>
-    </nav>
-    <div class="socials" aria-hidden="true"><span>f</span><span>◎</span><span>t</span><span>in</span></div>
-    <p class="legal">© {{ 'now'|date('Y') }} press-it · Projet ITUniversity</p>
+    <p class="script">press-it</p>
+    <p>© {{ 'now'|date('Y') }} press-it · Projet ITUniversity</p>
+    {# Les licences CC BY-SA demandent de citer les auteurs. #}
+    <details>
+        <summary>Crédits photos</summary>
+        <p>Wikimedia Commons, images recadrées :
+        {% for credit in [
+            ['Button_down_dress_shirts_for_men.jpg', 'Modern Fellows', 'CC BY-SA 4.0'],
+            ['Ironing_a_shirt.jpg', 'Colin', 'CC BY-SA 3.0'],
+            ['HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_May_2022_Px3_33.jpg', 'HSGTLAEHRE 3041', 'CC BY-SA 4.0'],
+            ['A_Two_Jacket_on_the_Tailor_M_Shop.jpg', 'Peachyeung316', 'CC BY-SA 4.0'],
+            ['Bed_in_Seattle_hotel.jpg', 'Liz Lawley', 'CC BY-SA 2.0'],
+            ['Room_Hotel_Sofitel_Strasbourg_307.jpg', 'Tangopaso', 'domaine public'],
+            ['Madagascar_lambas_in_shop.JPG', 'Lemurbaby', 'CC BY-SA 3.0'],
+            ['Traditional_Amazigh_Women%27s_Garment_with_Green_and_Gold_Embroidery.jpg', 'Hanafi12', 'CC BY-SA 4.0'],
+        ] %}
+            <a href="https://commons.wikimedia.org/wiki/File:{{ credit[0] }}">{{ credit[1] }}</a> ({{ credit[2] }}){{ loop.last ? '.' : ',' }}
+        {% endfor %}
+        </p>
+    </details>
 </footer>
 {% endblock %}

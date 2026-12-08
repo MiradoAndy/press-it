@@ -27,7 +27,9 @@ Source du seuil : <https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.
 - **Couleurs :** rouge `#cb272e`, fond blanc, texte `#171717`.
 - **Polices :** Mr Dafoe (titres manuscrits) et Young Serif, licence SIL OFL, fournies dans
   `press-it/public/assets/fonts/` (source : <https://github.com/google/fonts>).
-- **Illustrations :** SVG créés pour le projet, dans `press-it/public/assets/noel/`.
+- **Photos des services :** `press-it/public/assets/photos/`, Wikimedia Commons (CC BY-SA ou domaine
+  public) ; auteurs et liens cités dans « Crédits photos » au pied de la page.
+- **Bonnet :** `noel/bonnet.png`, découpé dans une image fournie par le binôme ; licence à vérifier.
 - **Photo du sapin :** `noel/sapin.png`, fournie par le binôme ; origine et licence à vérifier.
 - **Forêt en fond :** `noel/pins.png`, silhouettes tirées d'une peinture de sapin fournie par le
   binôme ; origine et licence à vérifier.

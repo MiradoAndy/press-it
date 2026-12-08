@@ -114,46 +114,26 @@ html { scroll-behavior: smooth; }
 .santa strong { font: 400 clamp(1.3rem, 2.5vw, 2.8rem) 'Dafoe', cursive; }
 .hero-art { position: absolute; z-index: 1; bottom: 0; left: 50%; transform: translateX(-50%); height: 95%; max-width: 70%; object-fit: contain; pointer-events: none; filter: drop-shadow(18px 10px 20px rgb(60 0 0 / 45%)); }
 
-.feature { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 4rem; max-width: 1150px; margin: 0 auto; padding: 7rem 2rem 9rem; }
-.feature h2, .checklist h2, .news h2 { font-size: clamp(2rem, 3.6vw, 3rem); margin: 0 0 1.2rem; }
-.feature-text p, .feature-text ol { max-width: 28rem; }
-.feature-text ol { padding-left: 1.2rem; }
-.feature li::marker { color: var(--primary); font-weight: 700; }
-.pill { display: inline-block; margin-top: 1.5rem; padding: .85rem 2rem; border-radius: 99px; background: var(--primary); color: #fff; text-decoration: none; font-family: 'Young', Georgia, serif; box-shadow: 0 8px 20px rgb(203 39 46 / 30%); }
-.panel { justify-self: center; width: min(360px, 100%); aspect-ratio: 4 / 5; border-radius: 28px; background: url('noel/pins.png') bottom center / 260% auto no-repeat var(--primary); box-shadow: inset 14px 14px 40px rgb(80 0 5 / 30%); }
-.panel img { width: 125%; margin: 12% 0 0 -30%; display: block; }
-.art img { width: 100%; max-width: 440px; filter: drop-shadow(0 20px 25px rgb(0 0 0 / 15%)); }
-.spiral { position: absolute; width: 70px; opacity: .06; }
-.s1 { top: 2rem; left: 0; }
-.s2 { top: 4rem; left: 48%; }
-.s3 { top: 1rem; right: 2rem; }
-.sleigh { position: absolute; bottom: 1rem; left: 2rem; width: min(420px, 70%); opacity: .07; }
-
-.checklist { max-width: 1150px; margin: 0 auto; padding: 5rem 2rem; scroll-margin-top: 4rem; }
-.checklist h2 { margin-bottom: .5rem; }
+.checklist { max-width: 1150px; margin: 0 auto; padding: 6rem 2rem 4rem; }
+.checklist h2 { font-size: clamp(2rem, 3.6vw, 3rem); margin: 0 0 .5rem; }
 .checklist h2 em { font-style: normal; color: var(--primary); }
 .sub { color: var(--muted); }
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.5rem; padding: 0; margin: 2.5rem 0 0; list-style: none; }
-.cards li { display: flex; flex-direction: column; align-items: center; padding: 1rem 1rem 1.5rem; border-radius: 20px; background: #faf7f7; text-align: center; transition: transform .2s, box-shadow .2s; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 3.5rem 2.5rem; padding: 0; margin: 3.5rem 0 0; list-style: none; }
+.cards li { position: relative; display: flex; flex-direction: column; border-radius: 20px; background: #faf7f7; text-align: center; transition: transform .2s, box-shadow .2s; }
 .cards li:hover { transform: translateY(-6px); box-shadow: 0 16px 30px rgb(120 0 10 / 12%); }
-.cards strong { align-self: flex-end; color: var(--primary); }
-.cards img { width: 80%; height: 150px; object-fit: contain; }
-.cards span { font-family: 'Young', Georgia, serif; }
-.cards small { display: block; font-family: system-ui, sans-serif; color: var(--muted); }
+.cards .photo { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px 20px 0 0; }
+/* Bonnet posé sur le coin supérieur droit de chaque carte */
+.cards .bonnet { position: absolute; top: -34px; right: -30px; width: 88px; pointer-events: none; filter: drop-shadow(0 4px 5px rgb(0 0 0 / 25%)); }
+.cards h3 { margin: 1rem 1rem .2rem; font: 400 1.05rem 'Young', Georgia, serif; }
+.cards p { margin: 0 1rem; color: var(--muted); font-size: .9rem; }
+.cards strong { margin-top: auto; padding: .8rem 1rem 1.2rem; color: var(--primary); font-size: 1.25rem; }
+.cards .none { padding: 2rem; }
 
-.news { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem; max-width: 1100px; margin: 3rem auto; padding: 3rem; border-radius: 28px; background: radial-gradient(circle at 92% 20%, #f1eaea 0 90px, transparent 91px), #faf7f7; scroll-margin-top: 6rem; }
-.news h2 { margin: 0; max-width: 26rem; }
-.news form { display: flex; align-items: center; width: min(360px, 100%); padding: .35rem; border-radius: 99px; background: #fff; box-shadow: 0 8px 24px rgb(0 0 0 / 8%); }
-.news input { flex: 1; min-width: 0; border: 0; background: transparent; padding-left: 1.2rem; }
-.news button { width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--primary); color: #fff; font-size: 1.2rem; cursor: pointer; }
-
-.xmas-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; max-width: 1100px; margin: 0 auto; padding: 3rem 2rem 4rem; }
-.xmas-footer .script { margin: 0; font-size: 2.6rem; color: var(--primary); }
-.xmas-footer nav { display: flex; flex-wrap: wrap; gap: 1.5rem; }
-.xmas-footer nav a { color: var(--ink); text-decoration: none; font-family: 'Young', Georgia, serif; font-size: .95rem; }
-.socials { display: flex; gap: .6rem; }
-.socials span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--primary); color: #fff; font-weight: 700; }
-.legal { width: 100%; margin: 0; padding-top: 1.5rem; border-top: 1px solid var(--border); text-align: right; font-size: .85rem; color: var(--muted); }
+.xmas-footer { display: flex; flex-direction: column; align-items: center; gap: .5rem; padding: 2.5rem 1.5rem; border-top: 1px solid var(--border); text-align: center; font-size: .85rem; color: var(--muted); }
+.xmas-footer p { margin: 0; }
+.xmas-footer .script { font-size: 2.4rem; color: var(--primary); }
+.xmas-footer details { max-width: 40rem; }
+.xmas-footer summary { cursor: pointer; }
 
 @media (max-width: 900px) {
     .xmas-bar { padding: 1.5rem 1.5rem; gap: .5rem; }
@@ -163,5 +143,4 @@ html { scroll-behavior: smooth; }
     .santa { width: 66%; bottom: 3%; }
     .santa small { letter-spacing: .08em; }
     .hero-art { height: 66%; max-width: 100%; z-index: 0; }
-    .feature { grid-template-columns: 1fr; padding: 4rem 1.5rem 6rem; }
 }

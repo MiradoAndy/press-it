@@ -84,9 +84,6 @@ try:
     visitor = Client()
     code, html, _ = visitor.get('/')
     check('accueil et tarifs', code == 200 and 'Lavage couette' in html, html)
-    code, html, _ = visitor.post('/', '/newsletter', {'email': 'client@example.test'})
-    check('inscription aux nouvelles', code == 200 and 'est enregistrée' in html, html)
-    check('e-mail de nouvelles invalide', 'valide' in visitor.post('/', '/newsletter', {'email': 'abc'})[1], visitor.last)
     check('hello 404', visitor.get('/inexistant')[0] == 404)
     for p in ['/orders', '/customers', '/dashboard', '/users', '/trash', '/profile']:
         check('visiteur redirigé ' + p, visitor.get(p)[2] == '/login', visitor.get(p)[:1])

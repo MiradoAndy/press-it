@@ -3,7 +3,6 @@ PRAGMA foreign_keys = OFF;
 DROP TABLE IF EXISTS audit_logs;
 DROP TABLE IF EXISTS password_resets;
 DROP TABLE IF EXISTS login_attempts;
-DROP TABLE IF EXISTS newsletter_subscribers;
 DROP TABLE IF EXISTS order_status_history;
 DROP TABLE IF EXISTS order_lines;
 DROP TABLE IF EXISTS orders;
@@ -91,12 +90,6 @@ CREATE TABLE login_attempts (
     email        TEXT NOT NULL,
     ip           TEXT NOT NULL,
     attempted_at TEXT NOT NULL
-);
-
-CREATE TABLE newsletter_subscribers (
-    id         INTEGER PRIMARY KEY AUTOINCREMENT,
-    email      TEXT NOT NULL UNIQUE,
-    created_at TEXT NOT NULL
 );
 
 CREATE TABLE audit_logs (

@@ -33,6 +33,8 @@ const hero = document.querySelector('.hero');
 if (hero) {
     const topbar = document.querySelector('.topbar');
     const paint = () => topbar.classList.toggle('past-hero', window.scrollY > hero.offsetHeight - topbar.offsetHeight);
+    window.addEventListener('scroll', paint, { passive: true });
+    paint();
 }
 
 // Recherche et filtres : envoi après 400 ms sans saisie
