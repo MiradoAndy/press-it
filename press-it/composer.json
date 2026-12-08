@@ -57,6 +57,7 @@
     },
     "scripts": {
         "start": "@php -S localhost:8000 -t public",
+        "db": "@php bin/init-db.php",
         "test": "phpunit",
         "analyse": "phpstan analyse --memory-limit=512M",
         "phpstan": "@analyse",

@@ -6,13 +6,13 @@ Ordre : 0 → 1 (socle) → 2 (complet) → 3 (avancé). Ne pas commencer un niv
 
 
 0. Décisions à prendre ensemble (avant de coder):
-  ☐ Statuts des commandes : conception.txt dit Déposé / En traitement / Prêt / Retiré / Annulé, le suivi niveau 2 dit draft / validated / delivered / cancelled. Proposition : garder les libellés pressing et écrire la correspondance, ou demander à l'enseignant @deux
-  ☐ Stock des produits : le suivi niveau 2 demande prix, stock et catégorie, mais un service de pressing n'a pas de stock. Demander à l'enseignant @deux
-  ☐ Inscription : compte « en attente de validation » (conception.txt) alors que la démo enchaîne s'inscrire puis se connecter. Prévoir l'étape de validation par l'admin dans la démo @deux
-  ☐ Nom du rôle : « Utilisateur » (cahier) = « Employé » (conception.txt). En choisir un à l'écran @deux
-  ☐ Suppression : le gestionnaire supprime (logique), l'administrateur seul supprime définitivement @deux
-  ☐ Base : migrations runway ou schema.sql + seed.sql (exigés au rendu). Proposition : database/schema.sql + database/seed.sql et une commande qui les exécute @deux
-  ☐ Graphique : le suivi demande un graphique d'évolution (ex. chiffre d'affaires par jour), la répartition par catégorie ne suffit pas seule @deux
+  ✔ Statuts des commandes : conception.txt dit Déposé / En traitement / Prêt / Retiré / Annulé, le suivi niveau 2 dit draft / validated / delivered / cancelled. Proposition : garder les libellés pressing et écrire la correspondance, ou demander à l'enseignant @deux
+  ✔ Stock des produits : le suivi niveau 2 demande prix, stock et catégorie, mais un service de pressing n'a pas de stock. Demander à l'enseignant @deux
+  ✔ Inscription : compte « en attente de validation » (conception.txt) alors que la démo enchaîne s'inscrire puis se connecter. Prévoir l'étape de validation par l'admin dans la démo @deux
+  ✔ Nom du rôle : « Utilisateur » (cahier) = « Employé » (conception.txt). En choisir un à l'écran @deux
+  ✔ Suppression : le gestionnaire supprime (logique), l'administrateur seul supprime définitivement @deux
+  ✔ Base : migrations runway ou schema.sql + seed.sql (exigés au rendu). Proposition : database/schema.sql + database/seed.sql et une commande qui les exécute @deux
+  ✔ Graphique : le suivi demande un graphique d'évolution (ex. chiffre d'affaires par jour), la répartition par catégorie ne suffit pas seule @deux
 
 
 Organisation et environnement:
@@ -39,19 +39,19 @@ Niveau 1 : socle:
     ☐ Choix « squelette » : barrer « minimal » dans le suivi @mirado
 
   Modèle de données et base:
-    ☐ Tableau des droits par rôle (visiteur, employé, gestionnaire, administrateur) pour chaque action @deux
-    ☐ users : nom, e-mail unique, mot de passe haché, rôle, statut (en attente, actif, désactivé), dates @mirado
-    ☐ customers : nom, téléphone, adresse, e-mail, dates, deleted_at @kanty
-    ☐ categories : nom unique, deleted_at @kanty
-    ☐ products (services) : catégorie (FK), nom, prix >= 0, délai standard, deleted_at @kanty
-    ☐ orders : numéro unique, client (FK), employé créateur (FK), statut, acompte, total, retrait prévu, dates, deleted_at @mirado
-    ☐ order_lines : commande (FK), produit (FK), quantité > 0, unit_price copié @mirado
-    ☐ Nommer la table « orders » (« order » est un mot réservé en SQL) @mirado
-    ☐ Montants en entiers (ariary), pas en flottants @deux
-    ☐ Activer PRAGMA foreign_keys = ON dans la connexion @mirado
-    ☐ Index sur les colonnes triées, filtrées et cherchées @mirado
-    ☐ Dessiner le schéma du modèle et l'ajouter au dépôt @kanty
-    ☐ Écrire schema.sql @mirado
+    ✔ Tableau des droits par rôle (visiteur, employé, gestionnaire, administrateur) pour chaque action @deux
+    ✔ users : nom, e-mail unique, mot de passe haché, rôle, statut (en attente, actif, désactivé), dates @mirado
+    ✔ customers : nom, téléphone, adresse, e-mail, dates, deleted_at @kanty
+    ✔ categories : nom unique, deleted_at @kanty
+    ✔ products (services) : catégorie (FK), nom, prix >= 0, délai standard, deleted_at @kanty
+    ✔ orders : numéro unique, client (FK), employé créateur (FK), statut, acompte, total, retrait prévu, dates, deleted_at @mirado
+    ✔ order_lines : commande (FK), produit (FK), quantité > 0, unit_price copié @mirado
+    ✔ Nommer la table « orders » (« order » est un mot réservé en SQL) @mirado
+    ✔ Montants en entiers (ariary), pas en flottants @deux
+    ✔ Activer PRAGMA foreign_keys = ON dans la connexion @mirado
+    ✔ Index sur les colonnes triées, filtrées et cherchées @mirado
+    ✔ Dessiner le schéma du modèle et l'ajouter au dépôt @kanty
+    ✔ Écrire schema.sql @mirado
     ☐ Écrire seed.sql : un compte par rôle, catégories (chemises, pantalons, costumes, literie, linge traditionnel), services, clients, commandes @kanty
     ☐ Vérifier que la base se recrée de zéro @deux
 
@@ -228,6 +228,38 @@ Rendu final:
   ☐ Journal de séance après chaque séance @deux
   ☐ Répartition du travail et bilan @deux
   ☐ composer test et composer analyse sans erreur @deux
+
+
+Textes à rédiger dans les suivis:
+
+  Suivi niveau 1 (Flightphp-Avancement-20260712.md):
+    ☐ Versions de PHP et Composer, case pdo_sqlite @deux
+    ☐ Connexion PDO fonctionnelle (à vérifier et cocher) @mirado
+    ☐ Recopier le tableau des droits et les pistes de recherche traitées @deux
+    ☐ Entités retenues et choix (clés, contraintes, suppression logique) @mirado
+    ☐ Choix techniques justifiés (organisation, erreurs, validation) @deux
+    ☐ Résultat du test de sécurité (changer l'identifiant dans l'adresse) @mirado
+    ☐ Décisions de design (couleurs, polices, composants) @kanty
+    ☐ Difficultés, répartition, dates, dernier commit, bilan @deux
+
+  Suivi niveau 2 (Flightphp-Avancement-20261208.md):
+    ☐ Prérequis : cocher les 5 points du niveau 1 @deux
+    ☐ Prérequis : noter les points du niveau 1 encore fragiles @deux
+    ☐ Étape 1 : justifier les clés étrangères et contraintes sur le prix et le stock @kanty
+    ☐ Étape 2 : expliquer en 3 lignes le calcul du total et la copie du prix unitaire @mirado
+    ☐ Étape 2 : résultat du test des droits sur les commandes @kanty
+    ☐ Étape 3 : expliquer en 3 lignes le chemin d'un filtre jusqu'à la requête SQL @mirado
+    ☐ Étape 3 : nombre de lignes testées et temps constaté @mirado
+    ☐ Étape 4 : règles et messages d'erreur de chaque formulaire @deux
+    ☐ Étape 5 : règle pour les données liées et justification @deux
+    ☐ Étape 6 : type de graphique et justification @kanty
+    ☐ Étape 6 : coller la requête SQL principale du tableau de bord @mirado
+    ☐ Étape 7 : résultat du test de modification du rôle @mirado
+    ☐ Étape 8 : liste des écrans testés avec retour et rafraîchissement @kanty
+    ☐ Étape 9 : valeur du contraste mesuré, remarques du testeur et corrections @kanty
+    ☐ Vue d'ensemble : statut et date de fin de chaque étape, au fur et à mesure @deux
+    ☐ Colonnes « Date » et « Réalisé par » des tableaux @deux
+    ☐ Dernier commit, répartition globale et bilan @deux
 
 
 Répétition de la démonstration:
