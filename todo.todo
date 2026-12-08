@@ -152,9 +152,9 @@ Niveau 2 : complet:
     ✔ Vérifier que les totaux sont identiques à ceux des listes @kanty
 
   Profil et paramètres:
-    ☐ Modifier nom et e-mail @kanty
-    ☐ Changer le mot de passe en saisissant l'ancien @kanty
-    ☐ Ignorer tout champ « rôle » envoyé, et le tester @mirado
+    ✔ Modifier nom et e-mail @kanty
+    ✔ Changer le mot de passe en saisissant l'ancien @kanty
+    ✔ Ignorer tout champ « rôle » envoyé, et le tester @mirado
 
   Administration des comptes:
     ✔ Liste des comptes @mirado
