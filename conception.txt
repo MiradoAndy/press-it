@@ -7,22 +7,82 @@ cd press-it
 composer start
 `
 
-Roles : 
-- visiteur : client (non connecté) qui peut voir une page d'accueil avec les tarifs.
-- employe : enregistre les clients et les depots, change les statuts.
-- gestionnaire : tout ce que fait l'employe, les produits, le tableau de bord et les suppressions.
-- administrateur : gère les comptes et les droits ainsi que l'historiques de toutes les actions.
+## Niveau 1 : socle
+### Authentification
+- Inscription (compte employé en attente de validation par l'administrateur)
+- Connexion
+- Déconnexion
 
-Fonctionnalités : 
-- Authentification
-- Autorisation
-- Navigation
-- Liste
-- Détail
-- Formulaire 
-- Suppression
-- Tableau de bord
-- Profil et paramètres
-- Retour utilisateur
+### Autorisation (4 rôles)
+- Visiteur : personne non connectée (accueil, tarifs)
+- Utilisateur : employé qui enregistre clients et dépôts
+- Gestionnaire : responsable du pressing
+- Administrateur : gestion des comptes et des droits
+- Pages et actions réservées selon le rôle
+- Tableau des droits par rôle
 
-bdd : 
+### Navigation
+- Menu adapté au rôle connecté
+- Une adresse (route) par écran
+- Page 404 pour une adresse inexistante
+- Page « accès refusé » pour une action interdite
+
+### Gestion des clients
+- Liste des clients
+- Fiche détaillée d'un client (avec ses dépôts)
+- Création d'un client (formulaire avec validation)
+- Modification d'un client
+- Suppression avec confirmation (suppression logique)
+- Gestion d'un identifiant inexistant (404)
+
+### Retour utilisateur
+- Messages de succès et d'erreur (sans détail technique)
+- État de chargement
+- État vide (« aucun client »)
+
+## Niveau 2 : complet
+### Catégories et produits (services)
+- Liste, détail, création, modification, suppression avec confirmation
+- Catégories de linge (chemises, pantalons, costumes, literie, linge traditionnel)
+- Services avec prix et délai standard
+
+### Commandes (dépôts)
+- Liste des commandes
+- Détail d'une commande avec ses lignes
+- Création d'un dépôt : choix du client, ajout de plusieurs lignes (service + quantité), prix unitaire figé, total calculé, acompte, date de retrait prévue
+- Modification d'une commande
+- Changement de statut : Déposé, En traitement, Prêt, Retiré, Annulé
+- Suppression avec confirmation
+- Protection contre le double envoi du formulaire
+
+### Listes (clients, produits, commandes)
+- Pagination côté serveur
+- Tri par colonne
+- Recherche (nom, téléphone, numéro de commande)
+- Filtres (statut, catégorie, période)
+
+### Tableau de bord
+- Dépôts du jour
+- Linge prêt mais non retiré
+- Chiffre d'affaires du mois
+- Graphique : répartition par catégorie (ou chiffre d'affaires par jour)
+
+### Profil et paramètres
+- Modification du profil
+- Modification du mot de passe (avec vérification de l'ancien mot de passe)
+
+### Administration
+- Liste des comptes
+- Validation des inscriptions
+- Changement de rôle
+- Désactivation d'un compte
+
+## Niveau 3 : avancé
+- Mot de passe oublié par e-mail
+- Historique des changements de statut d'une commande
+- Corbeille (restauration des éléments supprimés logiquement)
+- Journal des actions (AuditLog : qui a fait quoi, quand)
+
+## Données (entités)
+User, Customer, Category, Product, Order, OrderLine, AuditLog (niveau 3)
+Un client passe plusieurs commandes ; une commande contient plusieurs lignes ; chaque ligne concerne un produit. 

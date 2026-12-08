@@ -1,0 +1,241 @@
+press-it : TODO du binôme
+
+Légende : ☐ à faire   ✔ fait   @mirado (ETU004356)   @kanty (ETU004103)   @deux
+La répartition est une proposition. Chacun doit savoir présenter tout le projet.
+Ordre : 0 → 1 (socle) → 2 (complet) → 3 (avancé). Ne pas commencer un niveau avant de valider le précédent.
+
+
+0. Décisions à prendre ensemble (avant de coder):
+  ☐ Statuts des commandes : conception.txt dit Déposé / En traitement / Prêt / Retiré / Annulé, le suivi niveau 2 dit draft / validated / delivered / cancelled. Proposition : garder les libellés pressing et écrire la correspondance, ou demander à l'enseignant @deux
+  ☐ Stock des produits : le suivi niveau 2 demande prix, stock et catégorie, mais un service de pressing n'a pas de stock. Demander à l'enseignant @deux
+  ☐ Inscription : compte « en attente de validation » (conception.txt) alors que la démo enchaîne s'inscrire puis se connecter. Prévoir l'étape de validation par l'admin dans la démo @deux
+  ☐ Nom du rôle : « Utilisateur » (cahier) = « Employé » (conception.txt). En choisir un à l'écran @deux
+  ☐ Suppression : le gestionnaire supprime (logique), l'administrateur seul supprime définitivement @deux
+  ☐ Base : migrations runway ou schema.sql + seed.sql (exigés au rendu). Proposition : database/schema.sql + database/seed.sql et une commande qui les exécute @deux
+  ☐ Graphique : le suivi demande un graphique d'évolution (ex. chiffre d'affaires par jour), la répartition par catégorie ne suffit pas seule @deux
+
+
+Organisation et environnement:
+  ✔ Contexte et nom du projet choisis @deux
+  ✔ Dépôt Git partagé @deux
+  ✔ Squelette Flight installé et commité @mirado
+  ✔ .gitignore en place @mirado
+  ✔ README d'installation @mirado
+  ☐ Pousser tous les commits sur GitHub @mirado
+  ☐ Cloner et installer en suivant le README, signaler ce qui bloque @kanty
+  ☐ Vérifier PHP 8.2+, Composer et pdo_sqlite (php -m) @kanty
+  ☐ Valider les règles de branches et de commits du README @deux
+  ☐ Mettre à jour dans le README le chemin du suivi (dossier Avancement/) @mirado
+  ☐ Lire le cahier des charges en entier @deux
+  ☐ Lancer composer start, migrate, test et analyse sans erreur @deux
+
+
+Niveau 1 : socle:
+
+  Premier Hello et prise en main:
+    ☐ Créer une route /hello et la voir dans le navigateur @deux
+    ☐ Comprendre le rôle de chaque dossier (public, config, Controller, Model, views, Middleware) @deux
+    ☐ Écrire en 3 lignes le chemin d'une requête @deux
+    ☐ Choix « squelette » : barrer « minimal » dans le suivi @mirado
+
+  Modèle de données et base:
+    ☐ Tableau des droits par rôle (visiteur, employé, gestionnaire, administrateur) pour chaque action @deux
+    ☐ users : nom, e-mail unique, mot de passe haché, rôle, statut (en attente, actif, désactivé), dates @mirado
+    ☐ customers : nom, téléphone, adresse, e-mail, dates, deleted_at @kanty
+    ☐ categories : nom unique, deleted_at @kanty
+    ☐ products (services) : catégorie (FK), nom, prix >= 0, délai standard, deleted_at @kanty
+    ☐ orders : numéro unique, client (FK), employé créateur (FK), statut, acompte, total, retrait prévu, dates, deleted_at @mirado
+    ☐ order_lines : commande (FK), produit (FK), quantité > 0, unit_price copié @mirado
+    ☐ Nommer la table « orders » (« order » est un mot réservé en SQL) @mirado
+    ☐ Montants en entiers (ariary), pas en flottants @deux
+    ☐ Activer PRAGMA foreign_keys = ON dans la connexion @mirado
+    ☐ Index sur les colonnes triées, filtrées et cherchées @mirado
+    ☐ Dessiner le schéma du modèle et l'ajouter au dépôt @kanty
+    ☐ Écrire schema.sql @mirado
+    ☐ Écrire seed.sql : un compte par rôle, catégories (chemises, pantalons, costumes, literie, linge traditionnel), services, clients, commandes @kanty
+    ☐ Vérifier que la base se recrée de zéro @deux
+
+  Base commune de l'application:
+    ☐ Layout Twig : menu, zone de messages, contenu @kanty
+    ☐ Protection CSRF sur tous les formulaires POST @mirado
+    ☐ Messages flash (succès, erreur) en session @mirado
+    ☐ Pages 404, 403 « accès refusé » et 500 sans détail technique @kanty
+    ☐ Utiliser POST pour modifier et supprimer (_method est désactivé dans bootstrap.php) @deux
+    ☐ Régler le fuseau Indian/Antananarivo (UTC actuellement, fausse les « du jour ») @mirado
+    ☐ Retirer l'exemple posts (routes, contrôleur, modèle, vues, migrations) une fois la première liste faite @mirado
+
+  Authentification:
+    ☐ Inscription avec compte en attente de validation @mirado
+    ☐ Mot de passe haché (password_hash / password_verify) @mirado
+    ☐ Connexion avec régénération de l'identifiant de session @mirado
+    ☐ Refuser les comptes en attente ou désactivés @mirado
+    ☐ Déconnexion (en POST) @mirado
+    ☐ Validation des inscriptions par l'administrateur (nécessaire dès le niveau 1) @mirado
+
+  Autorisation et navigation:
+    ☐ Middleware « connecté » @mirado
+    ☐ Middleware par rôle, vérifié côté serveur sur chaque route @mirado
+    ☐ Menu adapté au rôle @kanty
+    ☐ Une adresse par écran @deux
+    ☐ Page d'accueil publique avec les tarifs @kanty
+    ☐ Test : tenter une URL interdite et noter le résultat dans le suivi @deux
+
+  Clients:
+    ☐ Liste avec pagination côté serveur @kanty
+    ☐ Détail avec ses dépôts @kanty
+    ☐ 404 pour un identifiant inexistant @kanty
+    ☐ Création avec validation côté serveur @kanty
+    ☐ Modification @kanty
+    ☐ Suppression logique avec confirmation @kanty
+    ☐ État vide « aucun client » @kanty
+
+  Maquettes (à faire avant les écrans):
+    ☐ Personas et parcours « prendre une commande » @deux
+    ☐ Maquettes : accueil, connexion, listes, détail, formulaire, commande, tableau de bord @kanty
+    ☐ Ajouter les maquettes au dépôt @kanty
+
+  Validation du niveau 1:
+    ☐ Inscription, connexion, déconnexion, rôles et clients testés par l'autre membre @deux
+    ☐ Remplir Avancement/Flightphp-Avancement-20260712.md @deux
+    ☐ Corriger les statuts : étapes 3 et 4 marquées « Terminé » alors que des cases sont vides @mirado
+    ☐ Noter l'adresse du dernier commit @mirado
+
+
+Niveau 2 : complet:
+
+  Catégories et produits:
+    ☐ Catégories : liste, détail, création, modification, suppression avec confirmation @kanty
+    ☐ Produits : liste avec catégorie (une seule requête, pas de N+1) @kanty
+    ☐ Produits : détail, création, modification, suppression avec confirmation @kanty
+    ☐ Droits : lecture pour l'employé, écriture pour le gestionnaire @kanty
+
+  Commandes (dépôts):
+    ☐ Création : client, plusieurs lignes (service + quantité), acompte, date de retrait prévue @mirado
+    ☐ Prix unitaire figé dans la ligne @mirado
+    ☐ Total recalculé côté serveur à chaque modification des lignes @mirado
+    ☐ Enregistrement commande + lignes dans une transaction @mirado
+    ☐ Liste et détail avec client et lignes @mirado
+    ☐ Modification @mirado
+    ☐ Changement de statut avec transitions autorisées @mirado
+    ☐ Un employé ne modifie que ses propres commandes @mirado
+    ☐ Annulation réservée au gestionnaire @mirado
+    ☐ Suppression avec confirmation @mirado
+    ☐ Test : un employé ouvre la commande d'un autre @kanty
+
+  Tri, recherche et filtres (clients, produits, commandes):
+    ☐ Pagination côté serveur partout @kanty
+    ☐ Tri par colonne (liste blanche des colonnes) @kanty
+    ☐ Recherche (nom, téléphone, numéro de commande) avec délai de déclenchement, script avec le nonce CSP @kanty
+    ☐ Filtres statut, catégorie, période @mirado
+    ☐ Paramètres conservés dans l'adresse @kanty
+    ☐ Message clair si aucun résultat @kanty
+    ☐ Test avec beaucoup de lignes : noter le nombre et le temps @mirado
+
+  Formulaires complets:
+    ☐ Erreur affichée près du champ @deux
+    ☐ Saisie conservée après erreur @deux
+    ☐ Protection contre le double envoi (jeton ou bouton désactivé) @mirado
+    ☐ Validation serveur au moins aussi stricte que côté client @deux
+    ☐ Tableau des règles de validation dans le suivi @deux
+
+  Suppression:
+    ☐ deleted_at sur les entités concernées, ignoré par les listes et recherches @deux
+    ☐ Suppression définitive réservée à l'administrateur @mirado
+    ☐ Règle pour les données liées (client ou produit avec commandes) choisie et documentée @deux
+
+  Tableau de bord (gestionnaire et administrateur):
+    ☐ Dépôts du jour @mirado
+    ☐ Chiffre d'affaires (définir quelles commandes comptent) @mirado
+    ☐ Commandes en attente et linge prêt non retiré @mirado
+    ☐ Choix de la période @mirado
+    ☐ Graphique d'évolution @kanty
+    ☐ Vérifier que les totaux sont identiques à ceux des listes @kanty
+
+  Profil et paramètres:
+    ☐ Modifier nom et e-mail @kanty
+    ☐ Changer le mot de passe en saisissant l'ancien @kanty
+    ☐ Ignorer tout champ « rôle » envoyé, et le tester @mirado
+
+  Administration des comptes:
+    ☐ Liste des comptes @mirado
+    ☐ Changement de rôle @mirado
+    ☐ Désactivation d'un compte @mirado
+
+  Navigation et retours:
+    ☐ Fil d'Ariane sur détails et formulaires @kanty
+    ☐ Retour arrière et rafraîchissement sans perte de contexte @deux
+    ☐ Message après chaque action @deux
+    ☐ Indicateur de chargement ou retour visuel @kanty
+    ☐ État vide avec consigne @kanty
+    ☐ Messages avec texte ou icône, pas seulement la couleur @kanty
+
+  Design:
+    ☐ Charte d'une page (logo, couleurs, ton des messages) @kanty
+    ☐ Trois niveaux de boutons au maximum, champs et tableaux homogènes @kanty
+    ☐ Mesurer le contraste avec un outil @kanty
+    ☐ Affichage correct sur téléphone @deux
+    ☐ Test du parcours « prendre une commande » avec une personne extérieure, puis corrections @deux
+
+
+Niveau 3 : avancé (seulement si le niveau 2 est validé):
+  ☐ Mot de passe oublié par e-mail : jeton à usage unique et expirant @mirado
+  ☐ Historique des changements de statut @mirado
+  ☐ Corbeille avec restauration @kanty
+  ☐ Journal des actions (AuditLog : qui, quoi, quand) @mirado
+
+
+Note de recherche (3 à 5 lignes par question, au moins une source fiable):
+
+  Fonctionnalités:
+    ☐ Comment stocker un mot de passe en sécurité ? @mirado
+    ☐ Session ou jeton : quelle différence ? @mirado
+    ☐ Authentification et autorisation : quelle différence ? Où vérifier les droits ? @mirado
+    ☐ Que désigne une route ? Comment traiter une adresse inexistante ? @mirado
+    ☐ Pagination côté client ou serveur ? Comment trier et filtrer sans tout charger ? @mirado
+    ☐ Qu'est-ce que le problème N+1 ? Comment réagir à un identifiant inexistant ? @mirado
+    ☐ Où valider les données ? Comment éviter le double envoi ? @mirado
+    ☐ Suppression logique ou définitive ? Que devient une donnée liée ? @mirado
+    ☐ Quels indicateurs pour un pressing ? Quel graphique pour quelle donnée ? @kanty
+    ☐ Quelles modifications demandent une vérification supplémentaire ? @kanty
+    ☐ Quels états par écran ? Comment présenter une erreur sans détail technique ? @kanty
+
+  Design:
+    ☐ Que désignent un persona et un parcours utilisateur ? @kanty
+    ☐ Comment organiser un menu ? Que montre un tri par cartes ? @kanty
+    ☐ Que contient une charte graphique ? @kanty
+    ☐ Grille, espacement, hiérarchie typographique : quelles pratiques ? @kanty
+    ☐ Quel contraste minimal ? Quelle taille de zone tactile ? @kanty
+    ☐ Que désigne un design system ? @kanty
+    ☐ Quels états dessiner pour un composant ? @kanty
+    ☐ Quels outils de maquette ? Comment tester avec peu d'utilisateurs ? @kanty
+
+  Consignes:
+    ☐ Justifier chaque choix technique @deux
+    ☐ Sourcer chaque valeur chiffrée (taille, contraste, durée) @deux
+    ☐ Signaler les points ouverts ou non résolus @deux
+    ☐ Chacun relit les réponses de l'autre @deux
+
+
+Rendu final:
+  ☐ Dépôt propre avec un historique lisible @deux
+  ☐ README à jour avec les comptes de démonstration @mirado
+  ☐ schema.sql et seed.sql à jour @mirado
+  ☐ Maquettes et charte dans le dépôt @kanty
+  ☐ Note de recherche complète @deux
+  ☐ Remplir Avancement/Flightphp-Avancement-20261208.md (identité comprise) @deux
+  ☐ Déclarer les usages de l'IA : tableau, un exemple de réponse fausse, une notion comprise @deux
+  ☐ Comprendre, tester et savoir expliquer tout code généré par IA @deux
+  ☐ Journal de séance après chaque séance @deux
+  ☐ Répartition du travail et bilan @deux
+  ☐ composer test et composer analyse sans erreur @deux
+
+
+Répétition de la démonstration:
+  ☐ S'inscrire, (validation par l'admin), se connecter @deux
+  ☐ Créer un client avec une erreur volontaire puis la corriger @deux
+  ☐ Créer une commande de deux lignes @deux
+  ☐ Filtrer et trier les commandes, ouvrir un détail @deux
+  ☐ Tenter une action interdite et obtenir un refus clair @deux
+  ☐ Supprimer avec confirmation et vérifier les données liées @deux
+  ☐ Consulter le tableau de bord et vérifier les totaux @deux
+  ☐ Changer son mot de passe @deux
