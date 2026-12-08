@@ -65,20 +65,20 @@ Niveau 1 : socle:
     ✔ Retirer l'exemple posts (routes, contrôleur, modèle, vues, migrations) une fois la première liste faite @mirado
 
   Authentification:
-    ☐ Inscription avec compte en attente de validation @mirado
-    ☐ Mot de passe haché (password_hash / password_verify) @mirado
-    ☐ Connexion avec régénération de l'identifiant de session @mirado
-    ☐ Refuser les comptes en attente ou désactivés @mirado
-    ☐ Déconnexion (en POST) @mirado
-    ☐ Validation des inscriptions par l'administrateur (nécessaire dès le niveau 1) @mirado
+    ✔ Inscription avec compte en attente de validation @mirado
+    ✔ Mot de passe haché (password_hash / password_verify) @mirado
+    ✔ Connexion avec régénération de l'identifiant de session @mirado
+    ✔ Refuser les comptes en attente ou désactivés @mirado
+    ✔ Déconnexion (en POST) @mirado
+    ✔ Validation des inscriptions par l'administrateur (nécessaire dès le niveau 1) @mirado
 
   Autorisation et navigation:
-    ☐ Middleware « connecté » @mirado
-    ☐ Middleware par rôle, vérifié côté serveur sur chaque route @mirado
-    ☐ Menu adapté au rôle @kanty
-    ☐ Une adresse par écran @deux
+    ✔ Middleware « connecté » @mirado
+    ✔ Middleware par rôle, vérifié côté serveur sur chaque route @mirado
+    ✔ Menu adapté au rôle @kanty
+    ✔ Une adresse par écran @deux
     ✔ Page d'accueil publique avec les tarifs @kanty
-    ☐ Test : tenter une URL interdite et noter le résultat dans le suivi @deux
+    ✔ Test : tenter une URL interdite et noter le résultat dans le suivi @deux
 
   Clients:
     ☐ Liste avec pagination côté serveur @kanty
@@ -157,9 +157,9 @@ Niveau 2 : complet:
     ☐ Ignorer tout champ « rôle » envoyé, et le tester @mirado
 
   Administration des comptes:
-    ☐ Liste des comptes @mirado
-    ☐ Changement de rôle @mirado
-    ☐ Désactivation d'un compte @mirado
+    ✔ Liste des comptes @mirado
+    ✔ Changement de rôle @mirado
+    ✔ Désactivation d'un compte @mirado
 
   Navigation et retours:
     ☐ Fil d'Ariane sur détails et formulaires @kanty

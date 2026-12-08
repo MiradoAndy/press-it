@@ -1,0 +1,29 @@
+{% extends 'layout.twig' %}
+{% block title %}Comptes{% endblock %}
+{% block body %}
+<h1>Comptes et droits</h1>
+{% set statuses = {pending: 'En attente', active: 'Actif', disabled: 'Désactivé'} %}
+<div class="table-wrap"><table>
+    <thead><tr><th>Nom</th><th>E-mail</th><th>Rôle et statut</th></tr></thead>
+    <tbody>
+    {% for account in users %}
+        <tr>
+            <td>{{ account.name }}</td>
+            <td>{{ account.email }}</td>
+            <td>
+                {% if account.id == current_user().id %}
+                    {{ role_labels[account.role] }} (vous)
+                {% else %}
+                    <form method="post" action="{{ base_url }}users/{{ account.id }}" class="actions">
+                        {% include 'partials/csrf.twig' %}
+                        <select name="role" aria-label="Rôle">{% for key, label in role_labels %}<option value="{{ key }}" {{ account.role == key ? 'selected' }}>{{ label }}</option>{% endfor %}</select>
+                        <select name="status" aria-label="Statut">{% for key, label in statuses %}<option value="{{ key }}" {{ account.status == key ? 'selected' }}>{{ label }}</option>{% endfor %}</select>
+                        <button class="btn">Appliquer</button>
+                    </form>
+                {% endif %}
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table></div>
+{% endblock %}

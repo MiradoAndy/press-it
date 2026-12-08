@@ -1,0 +1,16 @@
+{% extends 'layout.twig' %}
+{% import 'partials/macros.twig' as ui %}
+{% block title %}Inscription{% endblock %}
+{% block body %}
+<section class="card narrow">
+    <h1>Créer un compte employé</h1>
+    <p>Un administrateur valide le compte avant la première connexion.</p>
+    <form method="post" action="{{ base_url }}register">
+        {% include 'partials/csrf.twig' %}
+        {{ ui.field('name', 'Nom', old.name|default(''), errors|default([]), 'text', 'required maxlength="100"') }}
+        {{ ui.field('email', 'E-mail', old.email|default(''), errors|default([]), 'email', 'required maxlength="150"') }}
+        {{ ui.field('password', 'Mot de passe (8 caractères minimum)', '', errors|default([]), 'password', 'required minlength="8" autocomplete="new-password"') }}
+        <button class="btn btn-primary">Créer le compte</button>
+    </form>
+</section>
+{% endblock %}
