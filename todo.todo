@@ -139,9 +139,9 @@ Niveau 2 : complet:
     ☐ Tableau des règles de validation dans le suivi @deux
 
   Suppression:
-    ☐ deleted_at sur les entités concernées, ignoré par les listes et recherches @deux
-    ☐ Suppression définitive réservée à l'administrateur @mirado
-    ☐ Règle pour les données liées (client ou produit avec commandes) choisie et documentée @deux
+    ✔ deleted_at sur les entités concernées, ignoré par les listes et recherches @deux
+    ✔ Suppression définitive réservée à l'administrateur @mirado
+    ✔ Règle pour les données liées (client ou produit avec commandes) choisie et documentée @deux
 
   Tableau de bord (gestionnaire et administrateur):
     ✔ Dépôts du jour @mirado
@@ -180,7 +180,7 @@ Niveau 2 : complet:
 Niveau 3 : avancé (seulement si le niveau 2 est validé):
   ☐ Mot de passe oublié par e-mail : jeton à usage unique et expirant @mirado
   ✔ Historique des changements de statut @mirado
-  ☐ Corbeille avec restauration @kanty
+  ✔ Corbeille avec restauration @kanty
   ✔ Journal des actions (AuditLog : qui, quoi, quand) @mirado
 
 
