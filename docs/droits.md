@@ -16,5 +16,7 @@
 | Gérer les comptes, lire le journal | Non | Non | Non | Oui |
 | Modifier son profil et son mot de passe | Non | Oui | Oui | Oui |
 
+Un compte dont l'adresse e-mail n'est pas vérifiée n'accède qu'à son profil, quel que soit son rôle.
+
 Les droits sont vérifiés côté serveur : `app/Middleware/RoleMiddleware.php` pour les routes
 (`app/config/routes/`), et `OrderController` pour la règle « les siens ».

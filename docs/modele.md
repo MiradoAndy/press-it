@@ -15,15 +15,18 @@ erDiagram
     users ||--o{ order_status_history : change
     users ||--o{ password_resets : demande
     users |o--o{ audit_logs : agit
+    users ||--o{ email_verifications : confirme
 
-    users { int id PK; string name; string email UK; string password_hash; string role; string status; string created_at }
+    users { int id PK; string name; string email UK; string password_hash; string role; string status; string created_at; string email_verified_at }
     customers { int id PK; string name; string phone; string email; string address; string created_at; string deleted_at }
     categories { int id PK; string name UK; string deleted_at }
     products { int id PK; int category_id FK; string name; int price; int delay_days; int stock; string deleted_at }
     orders { int id PK; int customer_id FK; int user_id FK; string status; int deposit; int total; string pickup_date; string created_at; string deleted_at }
     order_lines { int id PK; int order_id FK; int product_id FK; int quantity; int unit_price }
-    order_status_history { int id PK; int order_id FK; int user_id FK; string status; string created_at }
+    order_status_history { int id PK; int order_id FK; int user_id FK; string old_status; string status; string created_at }
     password_resets { int id PK; int user_id FK; string token_hash UK; string expires_at }
+    email_verifications { int id PK; int user_id FK; string email; string token_hash UK; string expires_at }
+    mail_requests { int id PK; string kind; string email; string requested_at }
     login_attempts { int id PK; string email; string ip; string attempted_at }
     audit_logs { int id PK; int user_id FK; string action; string entity; int entity_id; string created_at }
 ```

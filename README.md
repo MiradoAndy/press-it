@@ -49,7 +49,20 @@ Mot de passe commun : `Pressing2026!`
 | `employe2@press-it.test` | Employé |
 | `attente@press-it.test` | En attente de validation |
 
-Le lien « mot de passe oublié » est écrit dans `app/log/mails.log` (aucun e-mail réel).
+Les comptes de démonstration ont déjà une adresse vérifiée.
+
+### E-mails (envoi simulé)
+
+Aucun e-mail réel n'est envoyé : chaque message est écrit dans `press-it/app/log/mails.log`.
+Copiez le lien qui s'y trouve dans le navigateur.
+
+| E-mail | Quand | Lien valable |
+|---|---|---|
+| Confirmation de l'adresse | À l'inscription, et pour changer d'adresse dans le profil | 24 heures |
+| Nouveau mot de passe | « Mot de passe oublié ? » | 1 heure |
+
+Chaque lien ne sert qu'une fois. Une même adresse peut recevoir 3 e-mails de chaque sorte par 15 minutes.
+Tant que son adresse n'est pas vérifiée, un compte n'accède qu'à son profil.
 
 `Ctrl + C` arrête le serveur.
 
@@ -106,7 +119,7 @@ Le détail est dans `Cahier_des_charges_application.pdf` (à lire par les deux).
 | Visiteur (non connecté) | Voir la page d'accueil et les tarifs |
 | Employé | Enregistrer les clients et les dépôts, changer les statuts |
 | Gestionnaire | Droits de l'employé, produits, tableau de bord, suppressions |
-| Administrateur | Comptes, droits, historique de toutes les actions |
+| Administrateur | Comptes, droits, journal des actions (`/admin/journal`) |
 
 Fonctionnalités : authentification, autorisation, navigation, liste, détail, formulaire, suppression, tableau de bord, profil et paramètres, retour utilisateur.
 
@@ -132,4 +145,4 @@ git push -u origin feature/ma-tache
 
 ## 8. Suivi à rendre
 
-Les deux fichiers sont dans `Avancement/`. La liste des tâches restantes est dans `todo.todo`.
+Les fichiers de suivi sont dans `Avancement/`. La liste des tâches restantes est dans `todo.todo`.
