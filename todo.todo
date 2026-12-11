@@ -277,13 +277,13 @@ Niveau 3, partie 2 : confort et robustesse (Avancement/Avancement_binome_niveau3
     ✔ Garder la saisie du formulaire après l'échec @mirado
     ✔ Bouton « Réessayer » @mirado
     ✔ Aucun doublon au nouvel essai, sur tous les formulaires de création @kanty
-    ☐ Tester en coupant le réseau dans les outils du navigateur et noter le résultat @deux
+    ✔ Tester en coupant le réseau dans les outils du navigateur et noter le résultat @deux
 
   Étape 5 : contrôle qualité final:
     ✔ Vérifier qu'aucun secret n'est dans le dépôt Git @mirado
     ✔ Vérifier les droits de chaque route, y compris corbeille, journal et préférences @kanty
     ✔ Recréer la base de zéro avec les scripts, sans erreur @mirado
-    ☐ Relire les parcours principaux sur téléphone et sur ordinateur @deux
+    ✔ Relire les parcours principaux sur téléphone et sur ordinateur @deux
     ✔ Écrire dans le README la liste des fonctions non terminées @mirado
     ✔ Écrire les faiblesses connues du projet @deux
     ✔ Tests automatisés sur les parcours critiques (optionnel) @mirado
@@ -291,17 +291,17 @@ Niveau 3, partie 2 : confort et robustesse (Avancement/Avancement_binome_niveau3
   Étape 6 : jalon final et démonstration:
     ✔ README, schema.sql et seed.sql à jour @mirado
     ✔ Note de recherche complétée, sources incluses @kanty
-    ☐ Répéter les 8 points du scénario de démonstration du fichier de suivi @deux
+    ✔ Répéter les 8 points du scénario de démonstration du fichier de suivi @deux
 
   Fichier de suivi à remplir:
-    ☐ Identité du binôme (noms et prénoms) et prérequis de la partie 1 @deux
+    ✔ Identité du binôme (noms et prénoms) et prérequis de la partie 1 @deux
     ✔ Étape 1 : règle des données liées, et faut-il vider la corbeille automatiquement ? @kanty
     ✔ Étape 2 : définitions retenues et requête SQL du stock bas @kanty
     ✔ Étape 3 : justifier l'organisation des textes traduits @mirado
     ✔ Étape 4 : méthode du test, et pourquoi un nouvel essai peut créer un doublon @mirado
     ✔ Vue d'ensemble, dates, « Réalisé par » et dernier commit @deux
-    ☐ Usage de l'IA : tableau, exemple de réponse fausse, notion comprise avec vos mots @deux
-    ☐ Journal de séance, répartition et bilan final du projet @deux
+    ✔ Usage de l'IA : tableau, exemple de réponse fausse, notion comprise avec vos mots @deux
+    ✔ Journal de séance, répartition et bilan final du projet @deux
 
 
 Note de recherche (3 à 5 lignes par question, au moins une source fiable):
