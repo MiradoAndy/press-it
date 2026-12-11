@@ -193,7 +193,7 @@ Une ligne par séance de travail.
 
 | Date | Durée | Réalisé | Reste à faire | Blocages |
 |---|---|---|---|---|
-| 11/12/2026 | … | Étapes 1 à 4, tests des droits, documentation | Rien | Un envoi vers GitHub a échoué faute de réseau, réussi au deuxième essai |
+| 11/12/2026 | 1 h 30 | Étapes 1 à 4, tests des droits, documentation | Rien | Un envoi vers GitHub a échoué faute de réseau, réussi au deuxième essai |
 
 ---
 
@@ -216,4 +216,4 @@ Une ligne par séance de travail.
 
 **Évolution de la façon de travailler avec l'IA entre le niveau 1 et le niveau 3 :** …
 
-**Points à reprendre avec l'enseignant :** …
+**Points à reprendre avec l'enseignant :** Aucun
