@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Repository\EmailVerificationRepository;
+use App\Repository\PreferenceRepository;
 use App\Repository\UserRepository;
 use App\Support\EmailVerification;
 use App\Support\Validator;
@@ -20,7 +21,8 @@ class ProfileController extends Controller
         Web $web,
         private UserRepository $users,
         private EmailVerificationRepository $verifications,
-        private EmailVerification $verification
+        private EmailVerification $verification,
+        private PreferenceRepository $preferences
     ) {
         parent::__construct($web);
     }
@@ -88,6 +90,19 @@ class ProfileController extends Controller
         $this->redirect('/profile', 'Mot de passe modifié.');
     }
 
+    public function updatePreferences(): void
+    {
+        $input = new Validator($this->input());
+        $language = $input->value('language');
+        if (!isset(PreferenceRepository::LANGUAGES[$language])) {
+            $this->redirect('/profile', null, 'Langue non disponible.');
+
+            return;
+        }
+        $this->preferences->save($this->web->auth->id(), $language, $input->value('notifications') === '1');
+        $this->redirect('/profile', 'Préférences enregistrées.');
+    }
+
     /**
      * @param array<string,string> $errors
      * @param array<string,string> $old
@@ -97,6 +112,12 @@ class ProfileController extends Controller
         $user = (array) $this->web->auth->user();
         $old += $user;
         $pending = $this->verifications->pendingEmail((int) $user['id']);
-        $this->render('profile/show', compact('errors', 'old', 'pending'), $errors === [] ? 200 : 422);
+        $preferences = $this->preferences->get((int) $user['id']);
+        $languages = PreferenceRepository::LANGUAGES;
+        $this->render(
+            'profile/show',
+            compact('errors', 'old', 'pending', 'preferences', 'languages'),
+            $errors === [] ? 200 : 422
+        );
     }
 }

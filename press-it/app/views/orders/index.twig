@@ -2,9 +2,9 @@
 {% import 'partials/macros.twig' as ui %}
 {% block title %}Dépôts{% endblock %}
 {% block body %}
-<div class="heading"><h1>Dépôts</h1><a class="btn btn-primary" href="{{ base_url }}orders/create">Nouveau dépôt</a></div>
+<div class="heading"><h1>{{ 'Dépôts'|t }}</h1><a class="btn btn-primary" href="{{ base_url }}orders/create">{{ 'Nouveau dépôt'|t }}</a></div>
 <form method="get" class="filters" data-live>
-    <label>Recherche <input type="search" name="q" value="{{ query.search }}" placeholder="Client, téléphone ou n°"></label>
+    <label>{{ 'Recherche'|t }} <input type="search" name="q" value="{{ query.search }}" placeholder="Client, téléphone ou n°"></label>
     <label>Statut
         <select name="status"><option value="">Tous</option>
             {% for key, label in status_labels %}<option value="{{ key }}" {{ query.get('status') == key ? 'selected' }}>{{ label }}</option>{% endfor %}
@@ -19,9 +19,9 @@
     <label>Retard
         <select name="late"><option value="">Tous</option><option value="1" {{ query.get('late') ? 'selected' }}>En retard</option></select>
     </label>
-    <label>Du <input type="date" name="from" value="{{ query.get('from') }}"></label>
-    <label>Au <input type="date" name="to" value="{{ query.get('to') }}"></label>
-    <button class="btn">Filtrer</button>
+    <label>{{ 'Du'|t }} <input type="date" name="from" value="{{ query.get('from') }}"></label>
+    <label>{{ 'Au'|t }} <input type="date" name="to" value="{{ query.get('to') }}"></label>
+    <button class="btn">{{ 'Filtrer'|t }}</button>
     <a href="{{ base_url }}orders">Réinitialiser</a>
 </form>
 {% if result.rows is empty %}
@@ -30,12 +30,12 @@
     <p><strong>{{ result.total }}</strong> dépôt(s), montant hors annulés : <strong id="amount">{{ result.amount|money }}</strong></p>
     <div class="table-wrap"><table>
         <thead><tr>
-            <th>{{ ui.sort(query, 'number', 'N°') }}</th><th>{{ ui.sort(query, 'customer', 'Client') }}</th><th>{{ ui.sort(query, 'date', 'Déposé le') }}</th>
-            <th>{{ ui.sort(query, 'pickup', 'Retrait prévu') }}</th><th>{{ ui.sort(query, 'status', 'Statut') }}</th><th class="num">{{ ui.sort(query, 'total', 'Total') }}</th>
+            <th>{{ ui.sort(query, 'number', 'N°'|t) }}</th><th>{{ ui.sort(query, 'customer', 'Client'|t) }}</th><th>{{ ui.sort(query, 'date', 'Déposé le'|t) }}</th>
+            <th>{{ ui.sort(query, 'pickup', 'Retrait prévu'|t) }}</th><th>{{ ui.sort(query, 'status', 'Statut'|t) }}</th><th class="num">{{ ui.sort(query, 'total', 'Total'|t) }}</th>
         </tr></thead>
         <tbody>
         {% for order in result.rows %}
-            <tr><td><a href="{{ base_url }}orders/{{ order.id }}">#{{ order.id }}</a></td><td>{{ order.customer_name }}</td><td>{{ order.created_at|day }}</td><td>{{ order.pickup_date|day }}</td><td><span class="badge badge-{{ order.status }}">{{ status_labels[order.status] }}</span></td><td class="num">{{ order.total|money }}</td></tr>
+            <tr><td><a href="{{ base_url }}orders/{{ order.id }}">#{{ order.id }}</a></td><td>{{ order.customer_name }}</td><td>{{ order.created_at|day }}</td><td>{{ order.pickup_date|day }}</td><td><span class="badge badge-{{ order.status }}">{{ status_labels[order.status]|t }}</span></td><td class="num">{{ order.total|money }}</td></tr>
         {% endfor %}
         </tbody>
     </table></div>

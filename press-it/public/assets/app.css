@@ -296,3 +296,4 @@ html { scroll-behavior: smooth; }
 .alertes a span:last-child { margin-left: auto; font-weight: 600; white-space: nowrap; }
 .alertes svg { flex: none; width: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .alertes .empty { margin: 0; }
+.choice { display: flex; align-items: center; gap: .5rem; margin-bottom: 1rem; }

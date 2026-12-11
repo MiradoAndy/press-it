@@ -4,6 +4,7 @@ DROP TABLE IF EXISTS audit_logs;
 DROP TABLE IF EXISTS password_resets;
 DROP TABLE IF EXISTS email_verifications;
 DROP TABLE IF EXISTS mail_requests;
+DROP TABLE IF EXISTS user_preferences;
 DROP TABLE IF EXISTS login_attempts;
 DROP TABLE IF EXISTS order_status_history;
 DROP TABLE IF EXISTS order_lines;
@@ -23,6 +24,12 @@ CREATE TABLE users (
     status        TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'active', 'disabled')),
     created_at    TEXT NOT NULL,
     email_verified_at TEXT -- vide tant que l'adresse n'est pas confirmée
+);
+
+CREATE TABLE user_preferences (
+    user_id       INTEGER PRIMARY KEY REFERENCES users (id) ON DELETE CASCADE,
+    language      TEXT NOT NULL DEFAULT 'fr' CHECK (language IN ('fr', 'en')),
+    notifications INTEGER NOT NULL DEFAULT 1 CHECK (notifications IN (0, 1))
 );
 
 CREATE TABLE customers (

@@ -1,7 +1,7 @@
 {% extends 'layout.twig' %}
 {% block title %}Corbeille{% endblock %}
 {% block body %}
-<h1>Corbeille</h1>
+<h1>{{ 'Corbeille'|t }}</h1>
 {% for type, group in groups %}
     <h2>{{ group.title }}</h2>
     {% if group.items is empty %}
@@ -14,7 +14,7 @@
                     <td>{{ item.label }}</td>
                     <td>supprimé le {{ item.deleted_at|day }}</td>
                     <td class="actions">
-                        <form method="post" action="{{ base_url }}trash/{{ type }}/{{ item.id }}/restore">{% include 'partials/csrf.twig' %}<button class="btn">Restaurer</button></form>
+                        <form method="post" action="{{ base_url }}trash/{{ type }}/{{ item.id }}/restore">{% include 'partials/csrf.twig' %}<button class="btn">{{ 'Restaurer'|t }}</button></form>
                         {% if current_user().role == 'admin' %}<a class="btn btn-danger" href="{{ base_url }}trash/{{ type }}/{{ item.id }}/purge">Supprimer définitivement</a>{% endif %}
                     </td>
                 </tr>

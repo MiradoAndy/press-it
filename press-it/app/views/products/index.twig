@@ -2,9 +2,9 @@
 {% import 'partials/macros.twig' as ui %}
 {% block title %}Services{% endblock %}
 {% block body %}
-<div class="heading"><h1>Services et tarifs</h1>{% if current_user().role != 'employee' %}<a class="btn btn-primary" href="{{ base_url }}products/create">Nouveau service</a>{% endif %}</div>
+<div class="heading"><h1>{{ 'Services et tarifs'|t }}</h1>{% if current_user().role != 'employee' %}<a class="btn btn-primary" href="{{ base_url }}products/create">{{ 'Nouveau service'|t }}</a>{% endif %}</div>
 <form method="get" class="filters" data-live>
-    <label>Recherche <input type="search" name="q" value="{{ query.search }}" placeholder="Nom du service"></label>
+    <label>{{ 'Recherche'|t }} <input type="search" name="q" value="{{ query.search }}" placeholder="Nom du service"></label>
     <label>Catégorie
         <select name="category">
             <option value="">Toutes</option>
@@ -14,13 +14,13 @@
     <label>Stock
         <select name="stock"><option value="">Tous</option><option value="low" {{ query.get('stock') == 'low' ? 'selected' }}>Stock bas</option></select>
     </label>
-    <button class="btn">Filtrer</button>
+    <button class="btn">{{ 'Filtrer'|t }}</button>
 </form>
 {% if result.rows is empty %}
     <p class="empty">Aucun service ne correspond. Modifiez la recherche ou les filtres.</p>
 {% else %}
     <div class="table-wrap"><table>
-        <thead><tr><th>{{ ui.sort(query, 'name', 'Service') }}</th><th>{{ ui.sort(query, 'category', 'Catégorie') }}</th><th class="num">{{ ui.sort(query, 'price', 'Prix') }}</th><th class="num">{{ ui.sort(query, 'delay', 'Délai') }}</th><th class="num">Stock</th></tr></thead>
+        <thead><tr><th>{{ ui.sort(query, 'name', 'Service'|t) }}</th><th>{{ ui.sort(query, 'category', 'Catégorie'|t) }}</th><th class="num">{{ ui.sort(query, 'price', 'Prix'|t) }}</th><th class="num">{{ ui.sort(query, 'delay', 'Délai'|t) }}</th><th class="num">{{ 'Stock'|t }}</th></tr></thead>
         <tbody>
         {% for product in result.rows %}
             <tr><td><a href="{{ base_url }}products/{{ product.id }}">{{ product.name }}</a></td><td>{{ product.category_name }}</td><td class="num">{{ product.price|money }}</td><td class="num">{{ product.delay_days }} j</td><td class="num">{{ product.stock is null ? '—' : product.stock }}</td></tr>

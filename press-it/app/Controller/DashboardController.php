@@ -7,6 +7,7 @@ namespace App\Controller;
 use App\Domain\OrderStatus;
 use App\Repository\DashboardRepository;
 use App\Repository\OrderRepository;
+use App\Repository\PreferenceRepository;
 use App\Repository\ProductRepository;
 use App\Support\Validator;
 use App\Support\Web;
@@ -19,7 +20,8 @@ class DashboardController extends Controller
         Web $web,
         private DashboardRepository $stats,
         private OrderRepository $orders,
-        private ProductRepository $products
+        private ProductRepository $products,
+        private PreferenceRepository $preferences
     ) {
         parent::__construct($web);
     }
@@ -39,6 +41,7 @@ class DashboardController extends Controller
             'lowStock' => $this->products->countLowStock(),
             'lowStockLimit' => ProductRepository::LOW_STOCK,
             'late' => $this->orders->countLate(),
+            'showAlerts' => $this->preferences->get($this->web->auth->id())['notifications'],
         ]);
     }
 

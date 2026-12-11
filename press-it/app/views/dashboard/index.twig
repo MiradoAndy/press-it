@@ -1,31 +1,33 @@
 {% extends 'layout.twig' %}
 {% block title %}Tableau de bord{% endblock %}
 {% block body %}
-<h1>Tableau de bord</h1>
+<h1>{{ 'Tableau de bord'|t }}</h1>
+{% if showAlerts %}
 <section class="alertes" aria-label="Alertes">
     {% set icon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17v.5"/></svg>' %}
     {% if late > 0 %}
-        <a href="{{ base_url }}orders?late=1">{{ icon|raw }}<span><strong id="late">{{ late }}</strong> dépôt(s) en retard</span><span>Voir la liste →</span></a>
+        <a href="{{ base_url }}orders?late=1">{{ icon|raw }}<span><strong id="late">{{ late }}</strong> {{ 'dépôt(s) en retard'|t }}</span><span>{{ 'Voir la liste →'|t }}</span></a>
     {% endif %}
     {% if lowStock > 0 %}
-        <a href="{{ base_url }}products?stock=low">{{ icon|raw }}<span><strong id="low-stock">{{ lowStock }}</strong> service(s) en stock bas ({{ lowStockLimit }} ou moins)</span><span>Voir la liste →</span></a>
+        <a href="{{ base_url }}products?stock=low">{{ icon|raw }}<span><strong id="low-stock">{{ lowStock }}</strong> {{ 'service(s) en stock bas'|t }} ({{ lowStockLimit }} ou moins)</span><span>{{ 'Voir la liste →'|t }}</span></a>
     {% endif %}
     {% if late == 0 and lowStock == 0 %}<p class="empty">✔ Aucune alerte.</p>{% endif %}
 </section>
+{% endif %}
 <form method="get" class="filters">
     <label>Du <input type="date" name="from" value="{{ from }}"></label>
     <label>Au <input type="date" name="to" value="{{ to }}"></label>
     <button class="btn">Afficher</button>
 </form>
 <div class="stats">
-    <a class="card stat stat-today" href="{{ base_url }}orders?from={{ today }}&to={{ today }}&status=not_cancelled"><span>Dépôts du jour (hors annulés)</span><strong id="today">{{ todayCount }}</strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1.5 12h-13zM9 8V6a3 3 0 0 1 6 0v2"/></svg></a>
-    <a class="card stat stat-revenue" href="{{ base_url }}orders?from={{ from }}&to={{ to }}"><span>Chiffre d'affaires de la période</span><strong id="revenue">{{ revenue|money }}</strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M7 15l4-4 3 3 5-6"/></svg></a>
-    <a class="card stat stat-pending" href="{{ base_url }}orders?status=pending"><span>Commandes en attente</span><strong id="pending">{{ pending }}</strong><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></a>
-    <a class="card stat stat-ready" href="{{ base_url }}orders?status=ready"><span>Prêt mais non retiré</span><strong id="ready">{{ ready }}</strong><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></a>
+    <a class="card stat stat-today" href="{{ base_url }}orders?from={{ today }}&to={{ today }}&status=not_cancelled"><span>{{ 'Dépôts du jour (hors annulés)'|t }}</span><strong id="today">{{ todayCount }}</strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1.5 12h-13zM9 8V6a3 3 0 0 1 6 0v2"/></svg></a>
+    <a class="card stat stat-revenue" href="{{ base_url }}orders?from={{ from }}&to={{ to }}"><span>{{ "Chiffre d'affaires de la période"|t }}</span><strong id="revenue">{{ revenue|money }}</strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M7 15l4-4 3 3 5-6"/></svg></a>
+    <a class="card stat stat-pending" href="{{ base_url }}orders?status=pending"><span>{{ 'Commandes en attente'|t }}</span><strong id="pending">{{ pending }}</strong><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></a>
+    <a class="card stat stat-ready" href="{{ base_url }}orders?status=ready"><span>{{ 'Prêt mais non retiré'|t }}</span><strong id="ready">{{ ready }}</strong><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></a>
 </div>
 <section class="graph" aria-labelledby="graph-title">
     <header>
-        <h2 id="graph-title">Chiffre d'affaires par jour</h2>
+        <h2 id="graph-title">{{ "Chiffre d'affaires par jour"|t }}</h2>
         <p>Du {{ from|day }} au {{ to|day }}</p>
     </header>
 {% if revenue == 0 %}

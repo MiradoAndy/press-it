@@ -151,6 +151,10 @@ $app->registerContainerHandler(function ($class, $params) use ($container) {
 // ---------------------------------------------------------------------------
 /** @var \App\Support\Web $web */
 $web = $container->create(\App\Support\Web::class);
+/** @var \App\Support\Translator $translator */
+$translator = $container->create(\App\Support\Translator::class);
+$twig->addFilter(new TwigFilter('t', fn ($text) => $translator->translate((string) $text)));
+$twig->addFunction(new TwigFunction('language', fn () => $translator->language()));
 $twig->addFunction(new TwigFunction('current_user', fn () => $web->auth->user()));
 $twig->addFunction(new TwigFunction('csrf_token', fn () => $web->csrf->token()));
 $twig->addFunction(new TwigFunction('form_token', fn () => $web->csrf->formToken()));

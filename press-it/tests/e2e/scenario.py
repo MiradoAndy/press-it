@@ -249,6 +249,18 @@ try:
     new.get(last_link('email/verify'))
     check('nouvelle adresse active', Client().login('neuf@press-it.test', 'NouveauPasse1')[2] == '/orders')
 
+    # Préférences : langue et notifications, gardées côté serveur
+    boss.post('/profile', '/profile/preferences', {'language': 'en'})
+    check('interface en anglais', '<html lang="en">' in boss.get('/dashboard')[1] and 'Daily revenue' in boss.last, boss.last)
+    check('alertes masquées si notifications désactivées', 'class="alertes"' not in boss.last, boss.last)
+    elsewhere = Client()  # autre navigateur : aucun cookie commun
+    elsewhere.login('gestionnaire@press-it.test')
+    check('préférences retrouvées ailleurs', 'Drop-offs' in elsewhere.get('/orders')[1], elsewhere.last)
+    check('langue propre à chaque compte', 'Drop-offs' not in emp.get('/orders')[1], emp.last)
+    boss.post('/profile', '/profile/preferences', {'language': 'fr', 'notifications': '1'})
+    check('retour au français avec alertes', 'class="alertes"' in boss.get('/dashboard')[1] and '<html lang="fr">' in boss.last, boss.last)
+    check('langue inconnue refusée', 'Langue non disponible' in boss.post('/profile', '/profile/preferences', {'language': 'xx'})[1], boss.last)
+
     # Administration
     check('gestionnaire sans comptes', boss.get('/users')[0] == 403)
     check('pas ses propres droits', 'propres droits' in admin.post('/users', '/users/1', {'role': 'employee', 'status': 'disabled'})[1], admin.last)

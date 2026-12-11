@@ -2,7 +2,7 @@
 {% import 'partials/macros.twig' as ui %}
 {% block title %}Journal{% endblock %}
 {% block body %}
-<h1>Journal des actions</h1>
+<h1>{{ 'Journal des actions'|t }}</h1>
 <form method="get" class="filters" data-live>
     <label>Action
         <select name="action">
@@ -29,7 +29,7 @@
     <p class="empty">Aucune action ne correspond.</p>
 {% else %}
     <div class="table-wrap"><table>
-        <thead><tr><th>Quand</th><th>Qui</th><th>Action</th><th>Élément</th></tr></thead>
+        <thead><tr><th>{{ 'Quand'|t }}</th><th>{{ 'Qui'|t }}</th><th>Action</th><th>{{ 'Élément'|t }}</th></tr></thead>
         <tbody>
         {% for entry in result.rows %}
             <tr><td>{{ entry.created_at|date('d/m/Y H:i') }}</td><td>{{ entry.user_name ?: '—' }}</td><td>{{ entry.action }}</td><td>{{ entry.entity }} {{ entry.entity_id }}</td></tr>

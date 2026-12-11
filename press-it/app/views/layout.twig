@@ -1,7 +1,7 @@
 {% set user = current_user() %}
 {% set path = current_path() %}
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="{{ language() }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,17 +22,17 @@
             {% if user.role == 'admin' %}{% set links = links|merge([['users', 'Comptes'], ['admin/journal', 'Journal']]) %}{% endif %}
         {% endif %}
         {% for link in links %}
-            <a href="{{ base_url }}{{ link[0] }}" {% if path starts with base_url ~ link[0] %}aria-current="page"{% endif %}>{{ link[1] }}</a>
+            <a href="{{ base_url }}{{ link[0] }}" {% if path starts with base_url ~ link[0] %}aria-current="page"{% endif %}>{{ link[1]|t }}</a>
         {% endfor %}
     </nav>
     <div class="account">
         {% if user %}
             <a class="profil" href="{{ base_url }}profile" title="Voir mon profil" {% if path starts with base_url ~ 'profile' %}aria-current="page"{% endif %}>
                 <span class="avatar" aria-hidden="true">{{ user.name|first|upper }}</span>
-                <span>{{ user.name }}<small>{{ role_labels[user.role] }} · Mon profil</small></span>
+                <span>{{ user.name }}<small>{{ role_labels[user.role]|t }} · {{ 'Mon profil'|t }}</small></span>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
             </a>
-            <form method="post" action="{{ base_url }}logout">{% include 'partials/csrf.twig' %}<button class="btn">Déconnexion</button></form>
+            <form method="post" action="{{ base_url }}logout">{% include 'partials/csrf.twig' %}<button class="btn">{{ 'Déconnexion'|t }}</button></form>
         {% else %}
             <a href="{{ base_url }}login">Connexion</a>
             <a class="btn btn-primary" href="{{ base_url }}register">Inscription</a>

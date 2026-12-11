@@ -3,7 +3,7 @@
 {% block title %}Mon profil{% endblock %}
 {% block body %}
 <div class="profile-page">
-<h1>Mon profil</h1>
+<h1>{{ 'Mon profil'|t }}</h1>
 {% set account = current_user() %}
 {% if not account.email_verified_at or pending %}
     <div class="alert alert-error" role="status">
@@ -19,7 +19,7 @@
     </div>
 {% endif %}
 <section>
-    <h2>Informations</h2>
+    <h2>{{ 'Informations'|t }}</h2>
     <form method="post" action="{{ base_url }}profile">
         {% include 'partials/csrf.twig' %}
         {{ ui.field('name', 'Nom', old.name, errors, 'text', 'required maxlength="100"') }}
@@ -32,7 +32,7 @@
     </form>
 </section>
 <section>
-    <h2>Mot de passe</h2>
+    <h2>{{ 'Mot de passe'|t }}</h2>
     <form method="post" action="{{ base_url }}profile/password">
         {% include 'partials/csrf.twig' %}
         {{ ui.field('old_password', 'Ancien mot de passe', '', errors, 'password', 'required') }}
@@ -41,6 +41,20 @@
             <button class="btn btn-primary">Changer le mot de passe</button>
             <a class="btn" href="{{ base_url }}profile">Annuler</a>
         </div>
+    </form>
+</section>
+<section>
+    <h2>{{ 'Préférences'|t }}</h2>
+    <form method="post" action="{{ base_url }}profile/preferences">
+        {% include 'partials/csrf.twig' %}
+        <div class="field">
+            <label for="language">{{ 'Langue'|t }}</label>
+            <select id="language" name="language">
+                {% for code, name in languages %}<option value="{{ code }}" {{ preferences.language == code ? 'selected' }}>{{ name }}</option>{% endfor %}
+            </select>
+        </div>
+        <label class="choice"><input type="checkbox" name="notifications" value="1" {{ preferences.notifications ? 'checked' }}> {{ 'Afficher les alertes du tableau de bord'|t }}</label>
+        <div class="actions"><button class="btn btn-primary">{{ 'Enregistrer les préférences'|t }}</button></div>
     </form>
 </section>
 </div>
