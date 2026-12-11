@@ -3,8 +3,6 @@
 use App\Controller\PasswordController;
 
 /**
- * @var light
-et\Router $router
  */
 
 $router->get('/password/forgot', [PasswordController::class, 'showForgot']);

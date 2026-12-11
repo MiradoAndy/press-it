@@ -2,6 +2,8 @@
 PRAGMA foreign_keys = OFF;
 DROP TABLE IF EXISTS audit_logs;
 DROP TABLE IF EXISTS password_resets;
+DROP TABLE IF EXISTS email_verifications;
+DROP TABLE IF EXISTS mail_requests;
 DROP TABLE IF EXISTS login_attempts;
 DROP TABLE IF EXISTS order_status_history;
 DROP TABLE IF EXISTS order_lines;
@@ -19,7 +21,8 @@ CREATE TABLE users (
     password_hash TEXT NOT NULL,
     role          TEXT NOT NULL DEFAULT 'employee' CHECK (role IN ('employee', 'manager', 'admin')),
     status        TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'active', 'disabled')),
-    created_at    TEXT NOT NULL
+    created_at    TEXT NOT NULL,
+    email_verified_at TEXT -- vide tant que l'adresse n'est pas confirmée
 );
 
 CREATE TABLE customers (
@@ -82,6 +85,23 @@ CREATE TABLE password_resets (
     user_id    INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
     token_hash TEXT NOT NULL UNIQUE,
     expires_at TEXT NOT NULL
+);
+
+-- Adresse à confirmer : celle de l'inscription, ou la nouvelle adresse demandée dans le profil.
+CREATE TABLE email_verifications (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id    INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+    email      TEXT NOT NULL,
+    token_hash TEXT NOT NULL UNIQUE,
+    expires_at TEXT NOT NULL
+);
+
+-- E-mails demandés récemment, pour en limiter le nombre.
+CREATE TABLE mail_requests (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    kind         TEXT NOT NULL,
+    email        TEXT NOT NULL,
+    requested_at TEXT NOT NULL
 );
 
 -- Échecs de connexion récents, pour limiter les essais de mots de passe.

@@ -42,6 +42,12 @@ def card(client, dashboard, ident):
     return int(value), int(listed.group(1)) if listed else 0
 
 
+def last_link(kind):
+    """Dernier lien envoyé par e-mail (les e-mails sont écrits dans un fichier local)."""
+    mails = open('app/log/mails.log', encoding='utf-8').read()
+    return re.findall(rf'/{kind}/[a-f0-9]+', mails)[-1]
+
+
 class Client:
     def __init__(self):
         self.opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
@@ -97,7 +103,17 @@ try:
     admin = Client()
     check('connexion admin', admin.login('admin@press-it.test')[2] == '/orders', admin.last)
     admin.post('/users', '/users/6', {'role': 'employee', 'status': 'active'})
-    check('connexion après validation', new.login('test@press-it.test', 'MotDePasse1')[2] == '/orders', new.last)
+    check('connexion après validation', new.login('test@press-it.test', 'MotDePasse1')[2] == '/profile', new.last)
+
+    # Vérification de l'adresse e-mail
+    check('adresse non vérifiée signalée', 'Adresse non vérifiée' in new.get('/profile')[1], new.last)
+    for p in ['/orders', '/customers']:
+        check('accès limité avant vérification ' + p, new.get(p)[2] == '/profile', new.last)
+    first = last_link('email/verify')
+    check('renvoi du lien', 'nouveau lien' in new.post('/profile', '/email/resend', {})[1], new.last)
+    check('ancien lien remplacé', new.get(first)[0] == 410, new.last)
+    check('adresse confirmée', 'Adresse e-mail confirmée' in new.get(last_link('email/verify'))[1], new.last)
+    check('accès ouvert après vérification', new.get('/orders')[2] == '/orders', new.last)
 
     emp, other, boss = Client(), Client(), Client()
     emp.login('employe@press-it.test')
@@ -199,12 +215,19 @@ try:
     check('ancien mot de passe faux', new.post('/profile', '/profile/password', {'old_password': 'x', 'password': 'NouveauPasse1'})[0] == 422)
     check('mot de passe changé', 'Mot de passe modifié' in new.post('/profile', '/profile/password', {'old_password': 'MotDePasse1', 'password': 'NouveauPasse1'})[1], new.last)
 
+    # Changement d'adresse : l'ancienne reste active jusqu'à la confirmation
+    new.post('/profile', '/profile', {'name': 'Testeur B', 'email': 'neuf@press-it.test', 'current_password': 'NouveauPasse1'})
+    check('nouvelle adresse en attente', 'Nouvelle adresse en attente' in new.last and 'value="neuf@press-it.test"' not in new.get('/profile')[1], new.last)
+    check('ancienne adresse conservée', Client().login('test@press-it.test', 'NouveauPasse1')[2] == '/orders')
+    new.get(last_link('email/verify'))
+    check('nouvelle adresse active', Client().login('neuf@press-it.test', 'NouveauPasse1')[2] == '/orders')
+
     # Administration
     check('gestionnaire sans comptes', boss.get('/users')[0] == 403)
     check('pas ses propres droits', 'propres droits' in admin.post('/users', '/users/1', {'role': 'employee', 'status': 'disabled'})[1], admin.last)
     admin.post('/users', '/users/6', {'role': 'employee', 'status': 'disabled'})
     check('compte désactivé éjecté', new.get('/orders')[2] == '/login')
-    check('journal', 'création' in admin.get('/journal')[1], admin.last)
+    check('journal', 'adresse e-mail vérifiée' in admin.get('/journal')[1], admin.last)
 
     # Déconnexion
     check('déconnexion', 'déconnecté' in emp.post('/orders', '/logout', {})[1] and emp.get('/orders')[2] == '/login', emp.last)
@@ -228,8 +251,7 @@ try:
 
     # Mot de passe oublié (e-mail écrit dans le journal local)
     visitor.post('/password/forgot', '/password/forgot', {'email': 'employe@press-it.test'})
-    mails = open('app/log/mails.log', encoding='utf-8').read()
-    link = re.findall(r'/password/reset/[a-f0-9]+', mails)[-1]
+    link = last_link('password/reset')
     check('réinitialisation', 'Mot de passe modifié' in visitor.post(link, link, {'password': 'AutrePasse1'})[1], visitor.last)
     check('lien à usage unique', visitor.get(link)[0] == 404)
 finally:

@@ -16,7 +16,7 @@
     <a class="brand" href="{{ base_url }}">press-it</a>
     <nav>
         {% set links = [] %}
-        {% if user %}
+        {% if user and user.email_verified_at %}
             {% set links = [['orders', 'Dépôts'], ['customers', 'Clients'], ['products', 'Services'], ['categories', 'Catégories']] %}
             {% if user.role != 'employee' %}{% set links = links|merge([['dashboard', 'Tableau de bord'], ['trash', 'Corbeille']]) %}{% endif %}
             {% if user.role == 'admin' %}{% set links = links|merge([['users', 'Comptes'], ['journal', 'Journal']]) %}{% endif %}

@@ -4,8 +4,6 @@ use App\Controller\TrashController;
 use flight\net\Router;
 
 /**
- * @var light
-et\Router $router
  * @var list<object> $management
  * @var list<object> $adminOnly
  */

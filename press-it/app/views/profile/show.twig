@@ -4,6 +4,20 @@
 {% block body %}
 <div class="profile-page">
 <h1>Mon profil</h1>
+{% set account = current_user() %}
+{% if not account.email_verified_at or pending %}
+    <div class="alert alert-error" role="status">
+        {% if not account.email_verified_at %}
+            <p>⚠ Adresse non vérifiée. Ouvrez le lien envoyé à <strong>{{ pending ?: account.email }}</strong> pour accéder à l'application.</p>
+        {% else %}
+            <p>⚠ Nouvelle adresse en attente : <strong>{{ pending }}</strong>. L'ancienne reste active tant que vous n'avez pas ouvert le lien.</p>
+        {% endif %}
+        <form method="post" action="{{ base_url }}email/resend">
+            {% include 'partials/csrf.twig' %}
+            <button class="btn">Renvoyer le lien</button>
+        </form>
+    </div>
+{% endif %}
 <section>
     <h2>Informations</h2>
     <form method="post" action="{{ base_url }}profile">

@@ -6,6 +6,7 @@ namespace App\Controller;
 
 use App\Repository\LoginAttemptRepository;
 use App\Repository\UserRepository;
+use App\Support\EmailVerification;
 use App\Support\Validator;
 use App\Support\Web;
 use flight\Session;
@@ -17,7 +18,8 @@ class AuthController extends Controller
         Web $web,
         private UserRepository $users,
         private LoginAttemptRepository $attempts,
-        private Session $session
+        private Session $session,
+        private EmailVerification $verification
     ) {
         parent::__construct($web);
     }
@@ -110,7 +112,8 @@ class AuthController extends Controller
 
         $id = $this->users->register($name, $email, $password);
         $this->log('inscription', 'compte', $id);
-        $this->redirect('/login', "Compte créé. Un administrateur doit le valider avant la connexion.");
+        $this->verification->send($id, $email);
+        $this->redirect('/login', 'Compte créé. Confirmez votre adresse avec le lien reçu par e-mail ; un administrateur doit aussi valider le compte.');
     }
 
     public function logout(): void

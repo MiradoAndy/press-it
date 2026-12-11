@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Repository\EmailVerificationRepository;
 use App\Repository\UserRepository;
+use App\Support\EmailVerification;
 use App\Support\Validator;
 use App\Support\Web;
 
@@ -14,8 +16,12 @@ use App\Support\Web;
  */
 class ProfileController extends Controller
 {
-    public function __construct(Web $web, private UserRepository $users)
-    {
+    public function __construct(
+        Web $web,
+        private UserRepository $users,
+        private EmailVerificationRepository $verifications,
+        private EmailVerification $verification
+    ) {
         parent::__construct($web);
     }
 
@@ -45,9 +51,21 @@ class ProfileController extends Controller
             return;
         }
 
-        $this->users->updateProfile((int) $user['id'], $name, $email);
+        $this->users->updateName((int) $user['id'], $name);
         $this->log('modification du profil', 'compte', (int) $user['id']);
-        $this->redirect('/profile', 'Profil mis à jour.');
+        if ($email === $user['email']) {
+            $this->redirect('/profile', 'Profil mis à jour.');
+
+            return;
+        }
+        // L'ancienne adresse reste active jusqu'à la confirmation de la nouvelle.
+        if (!$this->verification->send((int) $user['id'], $email)) {
+            $this->redirect('/profile', null, 'Trop de demandes pour cette adresse. Réessayez dans 15 minutes.');
+
+            return;
+        }
+        $this->log("demande de changement d'e-mail", 'compte', (int) $user['id']);
+        $this->redirect('/profile', "Confirmez la nouvelle adresse avec le lien envoyé à {$email}.");
     }
 
     public function updatePassword(): void
@@ -76,7 +94,9 @@ class ProfileController extends Controller
      */
     private function form(array $errors = [], array $old = []): void
     {
-        $old += (array) $this->web->auth->user();
-        $this->render('profile/show', compact('errors', 'old'), $errors === [] ? 200 : 422);
+        $user = (array) $this->web->auth->user();
+        $old += $user;
+        $pending = $this->verifications->pendingEmail((int) $user['id']);
+        $this->render('profile/show', compact('errors', 'old', 'pending'), $errors === [] ? 200 : 422);
     }
 }

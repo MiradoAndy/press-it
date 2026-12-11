@@ -33,9 +33,15 @@ class UserRepository extends Repository
         );
     }
 
-    public function updateProfile(int $id, string $name, string $email): void
+    public function updateName(int $id, string $name): void
     {
-        $this->run('UPDATE users SET name = ?, email = ? WHERE id = ?', [$name, $email, $id]);
+        $this->run('UPDATE users SET name = ? WHERE id = ?', [$name, $id]);
+    }
+
+    /** L'adresse n'est enregistrée sur le compte qu'une fois confirmée. */
+    public function confirmEmail(int $id, string $email): void
+    {
+        $this->run('UPDATE users SET email = ?, email_verified_at = ? WHERE id = ?', [$email, $this->now(), $id]);
     }
 
     public function updatePassword(int $id, string $password): void

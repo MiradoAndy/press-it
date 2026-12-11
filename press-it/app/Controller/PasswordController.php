@@ -8,12 +8,11 @@ use App\Repository\UserRepository;
 use App\Support\Mailer;
 use App\Support\Validator;
 use App\Support\Web;
-use App\Utils\Config;
 
 /** Mot de passe oublié : lien à usage unique envoyé par e-mail. */
 class PasswordController extends Controller
 {
-    public function __construct(Web $web, private UserRepository $users, private Mailer $mailer, private Config $config)
+    public function __construct(Web $web, private UserRepository $users, private Mailer $mailer)
     {
         parent::__construct($web);
     }
@@ -28,8 +27,7 @@ class PasswordController extends Controller
         $email = mb_strtolower((new Validator($this->input()))->value('email'));
         $user = $this->users->findByEmail($email);
         if ($user !== null && $user['status'] === 'active') {
-            $link = rtrim((string) $this->config->get('app.public_url', 'http://localhost:8000'), '/')
-                . '/password/reset/' . $this->users->createResetToken((int) $user['id']);
+            $link = $this->mailer->url('/password/reset/' . $this->users->createResetToken((int) $user['id']));
             $this->mailer->send($email, 'press-it : nouveau mot de passe', "Lien valable 1 heure : {$link}");
         }
         // Réponse identique que le compte existe ou non.

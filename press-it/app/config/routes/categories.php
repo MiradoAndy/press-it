@@ -4,8 +4,6 @@ use App\Controller\CategoryController;
 use flight\net\Router;
 
 /**
- * @var light
-et\Router $router
  * @var list<object> $staff
  * @var list<object> $management
  */

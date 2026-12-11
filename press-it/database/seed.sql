@@ -1,9 +1,9 @@
 -- Données de démonstration. Mot de passe de tous les comptes : Pressing2026!
-INSERT INTO users (name,email,password_hash,role,status,created_at) VALUES ('Admin Démo','admin@press-it.test','$2y$10$F.SBPr4D1lIjO1/MGLj.T.iaP16EZa3AB9pDLPFK6oTU6AFitsHPm','admin','active',datetime('now','localtime'));
-INSERT INTO users (name,email,password_hash,role,status,created_at) VALUES ('Gérante Démo','gestionnaire@press-it.test','$2y$10$F.SBPr4D1lIjO1/MGLj.T.iaP16EZa3AB9pDLPFK6oTU6AFitsHPm','manager','active',datetime('now','localtime'));
-INSERT INTO users (name,email,password_hash,role,status,created_at) VALUES ('Employé Démo','employe@press-it.test','$2y$10$F.SBPr4D1lIjO1/MGLj.T.iaP16EZa3AB9pDLPFK6oTU6AFitsHPm','employee','active',datetime('now','localtime'));
-INSERT INTO users (name,email,password_hash,role,status,created_at) VALUES ('Employée Deux','employe2@press-it.test','$2y$10$F.SBPr4D1lIjO1/MGLj.T.iaP16EZa3AB9pDLPFK6oTU6AFitsHPm','employee','active',datetime('now','localtime'));
-INSERT INTO users (name,email,password_hash,role,status,created_at) VALUES ('Nouveau Compte','attente@press-it.test','$2y$10$F.SBPr4D1lIjO1/MGLj.T.iaP16EZa3AB9pDLPFK6oTU6AFitsHPm','employee','pending',datetime('now','localtime'));
+INSERT INTO users (name,email,password_hash,role,status,created_at,email_verified_at) VALUES ('Admin Démo','admin@press-it.test','$2y$10$F.SBPr4D1lIjO1/MGLj.T.iaP16EZa3AB9pDLPFK6oTU6AFitsHPm','admin','active',datetime('now','localtime'),datetime('now','localtime'));
+INSERT INTO users (name,email,password_hash,role,status,created_at,email_verified_at) VALUES ('Gérante Démo','gestionnaire@press-it.test','$2y$10$F.SBPr4D1lIjO1/MGLj.T.iaP16EZa3AB9pDLPFK6oTU6AFitsHPm','manager','active',datetime('now','localtime'),datetime('now','localtime'));
+INSERT INTO users (name,email,password_hash,role,status,created_at,email_verified_at) VALUES ('Employé Démo','employe@press-it.test','$2y$10$F.SBPr4D1lIjO1/MGLj.T.iaP16EZa3AB9pDLPFK6oTU6AFitsHPm','employee','active',datetime('now','localtime'),datetime('now','localtime'));
+INSERT INTO users (name,email,password_hash,role,status,created_at,email_verified_at) VALUES ('Employée Deux','employe2@press-it.test','$2y$10$F.SBPr4D1lIjO1/MGLj.T.iaP16EZa3AB9pDLPFK6oTU6AFitsHPm','employee','active',datetime('now','localtime'),datetime('now','localtime'));
+INSERT INTO users (name,email,password_hash,role,status,created_at,email_verified_at) VALUES ('Nouveau Compte','attente@press-it.test','$2y$10$F.SBPr4D1lIjO1/MGLj.T.iaP16EZa3AB9pDLPFK6oTU6AFitsHPm','employee','pending',datetime('now','localtime'),datetime('now','localtime'));
 INSERT INTO categories (name) VALUES ('Chemises');
 INSERT INTO categories (name) VALUES ('Pantalons');
 INSERT INTO categories (name) VALUES ('Costumes');

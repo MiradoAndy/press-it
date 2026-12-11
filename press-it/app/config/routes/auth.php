@@ -3,8 +3,6 @@
 use App\Controller\AuthController;
 
 /**
- * @var light
-et\Router $router
  */
 
 $router->get('/login', [AuthController::class, 'showLogin']);

@@ -1,0 +1,9 @@
+{% extends 'layout.twig' %}
+{% block title %}Lien non valable{% endblock %}
+{% block body %}
+<section class="card narrow">
+    <h1>Ce lien n'est plus valable</h1>
+    <p>Il a expiré, a déjà servi, ou a été remplacé par un lien plus récent.</p>
+    <a class="btn btn-primary" href="{{ base_url }}{{ retry }}">{{ retry_label }}</a>
+</section>
+{% endblock %}

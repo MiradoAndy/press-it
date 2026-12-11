@@ -16,6 +16,12 @@ class Mailer
     {
     }
 
+    /** Adresse complète d'une page, pour les liens envoyés par e-mail. */
+    public function url(string $path): string
+    {
+        return rtrim((string) $this->config->get('app.public_url', 'http://localhost:8000'), '/') . $path;
+    }
+
     public function send(string $to, string $subject, string $body): void
     {
         $file = (string) $this->config->get('mail.log_file', dirname(__DIR__) . '/log/mails.log');
