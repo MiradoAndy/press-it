@@ -16,6 +16,9 @@
             {% for category in categories %}<option value="{{ category.id }}" {{ query.get('category') == category.id ? 'selected' }}>{{ category.name }}</option>{% endfor %}
         </select>
     </label>
+    <label>Retard
+        <select name="late"><option value="">Tous</option><option value="1" {{ query.get('late') ? 'selected' }}>En retard</option></select>
+    </label>
     <label>Du <input type="date" name="from" value="{{ query.get('from') }}"></label>
     <label>Au <input type="date" name="to" value="{{ query.get('to') }}"></label>
     <button class="btn">Filtrer</button>

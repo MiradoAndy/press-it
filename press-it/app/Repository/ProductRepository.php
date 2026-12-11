@@ -12,6 +12,11 @@ class ProductRepository extends SoftDeletableRepository
 
     public const SORTABLE = ['name' => 'p.name', 'category' => 'c.name', 'price' => 'p.price', 'delay' => 'p.delay_days'];
 
+    public const LOW_STOCK = 5;
+
+    /** Un service sans stock renseigné n'est jamais en alerte. */
+    private const LOW_STOCK_CONDITION = 'stock IS NOT NULL AND stock <= ' . self::LOW_STOCK;
+
     private const FROM = 'FROM products p JOIN categories c ON c.id = p.category_id';
 
     public function restoreBlocker(int $id): ?string
@@ -42,7 +47,16 @@ class ProductRepository extends SoftDeletableRepository
             $params[] = (int) $query->get('category');
         }
 
+        if ($query->get('stock') === 'low') {
+            $where[] = self::LOW_STOCK_CONDITION;
+        }
+
         return $this->paginate('p.*, c.name AS category_name', self::FROM, $where, $params, $query);
+    }
+
+    public function countLowStock(): int
+    {
+        return $this->scalar('SELECT COUNT(*) FROM products WHERE deleted_at IS NULL AND ' . self::LOW_STOCK_CONDITION);
     }
 
     /** @return array<string,mixed>|null */

@@ -11,16 +11,19 @@
             {% for category in categories %}<option value="{{ category.id }}" {{ query.get('category') == category.id ? 'selected' }}>{{ category.name }}</option>{% endfor %}
         </select>
     </label>
+    <label>Stock
+        <select name="stock"><option value="">Tous</option><option value="low" {{ query.get('stock') == 'low' ? 'selected' }}>Stock bas</option></select>
+    </label>
     <button class="btn">Filtrer</button>
 </form>
 {% if result.rows is empty %}
     <p class="empty">Aucun service ne correspond. Modifiez la recherche ou les filtres.</p>
 {% else %}
     <div class="table-wrap"><table>
-        <thead><tr><th>{{ ui.sort(query, 'name', 'Service') }}</th><th>{{ ui.sort(query, 'category', 'Catégorie') }}</th><th class="num">{{ ui.sort(query, 'price', 'Prix') }}</th><th class="num">{{ ui.sort(query, 'delay', 'Délai') }}</th></tr></thead>
+        <thead><tr><th>{{ ui.sort(query, 'name', 'Service') }}</th><th>{{ ui.sort(query, 'category', 'Catégorie') }}</th><th class="num">{{ ui.sort(query, 'price', 'Prix') }}</th><th class="num">{{ ui.sort(query, 'delay', 'Délai') }}</th><th class="num">Stock</th></tr></thead>
         <tbody>
         {% for product in result.rows %}
-            <tr><td><a href="{{ base_url }}products/{{ product.id }}">{{ product.name }}</a></td><td>{{ product.category_name }}</td><td class="num">{{ product.price|money }}</td><td class="num">{{ product.delay_days }} j</td></tr>
+            <tr><td><a href="{{ base_url }}products/{{ product.id }}">{{ product.name }}</a></td><td>{{ product.category_name }}</td><td class="num">{{ product.price|money }}</td><td class="num">{{ product.delay_days }} j</td><td class="num">{{ product.stock is null ? '—' : product.stock }}</td></tr>
         {% endfor %}
         </tbody>
     </table></div>

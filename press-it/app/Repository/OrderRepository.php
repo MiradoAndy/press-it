@@ -17,6 +17,9 @@ class OrderRepository extends SoftDeletableRepository
         'total' => 'o.total', 'date' => 'o.created_at', 'pickup' => 'o.pickup_date',
     ];
 
+    /** En retard : date de retrait dépassée alors que le linge n'est pas prêt. Paramètre : la date du jour. */
+    private const LATE_CONDITION = "status IN ('deposited', 'processing') AND pickup_date < ?";
+
     private const FROM = 'FROM orders o JOIN customers c ON c.id = o.customer_id';
 
     public function restoreBlocker(int $id): ?string
@@ -69,6 +72,10 @@ class OrderRepository extends SoftDeletableRepository
             $where[] = 'o.status IN (' . implode(', ', array_fill(0, count($statuses), '?')) . ')';
             array_push($params, ...$statuses);
         }
+        if ($query->get('late') !== '') {
+            $where[] = self::LATE_CONDITION;
+            $params[] = date('Y-m-d');
+        }
         if ($query->get('category') !== '') {
             $where[] = 'EXISTS (SELECT 1 FROM order_lines l JOIN products p ON p.id = l.product_id
                         WHERE l.order_id = o.id AND p.category_id = ?)';
@@ -76,6 +83,14 @@ class OrderRepository extends SoftDeletableRepository
         }
 
         return [$where, $params];
+    }
+
+    public function countLate(): int
+    {
+        return $this->scalar(
+            'SELECT COUNT(*) FROM orders WHERE deleted_at IS NULL AND ' . self::LATE_CONDITION,
+            [date('Y-m-d')]
+        );
     }
 
     /** @return array<string,mixed>|null */

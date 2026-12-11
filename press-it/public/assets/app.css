@@ -289,3 +289,10 @@ html { scroll-behavior: smooth; }
 .chart .best .valeur, .chart .jour:hover .valeur { opacity: 1; }
 .chart:hover .best:not(:hover) .valeur { opacity: 0; }
 .graph summary { margin-top: .8rem; cursor: pointer; color: var(--primary); }
+
+/* Alertes du tableau de bord : une icône et un texte, pas seulement la couleur */
+.alertes { display: grid; gap: .6rem; margin-bottom: 1.5rem; }
+.alertes a { display: flex; align-items: center; gap: .8rem; padding: .8rem 1.1rem; border: 1px solid #f2c879; border-radius: 12px; background: #fff8e8; color: #6b4300; text-decoration: none; }
+.alertes a span:last-child { margin-left: auto; font-weight: 600; white-space: nowrap; }
+.alertes svg { flex: none; width: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.alertes .empty { margin: 0; }

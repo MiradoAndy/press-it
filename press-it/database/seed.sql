@@ -191,3 +191,10 @@ INSERT INTO order_status_history (order_id,user_id,status,created_at) VALUES (39
 INSERT INTO orders (customer_id,user_id,status,deposit,total,pickup_date,created_at) VALUES (6,4,'deposited',0,32000,date('now','localtime','-0 days','+3 days'),datetime('now','localtime','-0 days'));
 INSERT INTO order_lines (order_id,product_id,quantity,unit_price) VALUES (40,7,4,8000);
 INSERT INTO order_status_history (order_id,user_id,status,created_at) VALUES (40,3,'deposited',datetime('now','localtime','-0 days'));
+
+-- Pour la démonstration des alertes : un stock bas, un stock suffisant et un dépôt en retard.
+UPDATE products SET stock = 3 WHERE name = 'Lavage couette';
+UPDATE products SET stock = 40 WHERE name = 'Entretien lamba';
+INSERT INTO orders (customer_id,user_id,status,deposit,total,pickup_date,created_at) VALUES (1,3,'processing',0,6000,date('now','localtime','-3 days'),datetime('now','localtime','-6 days'));
+INSERT INTO order_lines (order_id,product_id,quantity,unit_price) VALUES (last_insert_rowid(),1,2,3000);
+INSERT INTO order_status_history (order_id,user_id,status,created_at) VALUES ((SELECT MAX(id) FROM orders),3,'processing',datetime('now','localtime','-6 days'));

@@ -178,6 +178,14 @@ try:
     amount = re.search(r'id="amount">([^<]+)<', boss.last)
     check('totaux identiques', revenue and amount and revenue.group(1) == amount.group(1), (revenue and revenue.group(1), amount and amount.group(1)))
 
+    # Alertes : le chiffre affiché est celui de la liste filtrée
+    late = int(re.search(r'id="late">(\d+)<', html).group(1))
+    listed = re.search(r'<strong>(\d+)</strong> dépôt', boss.get('/orders?late=1')[1])
+    check('alerte retard = liste filtrée', late >= 1 and listed and int(listed.group(1)) == late, (late, listed))
+    low = int(re.search(r'id="low-stock">(\d+)<', html).group(1))
+    rows = boss.get('/products?stock=low')[1]
+    check('alerte stock bas = liste filtrée', low == 1 and 'Lavage couette' in rows and 'Entretien lamba' not in rows, rows)
+
     for ident in ['today', 'pending', 'ready']:
         shown, listed = card(boss, html, ident)
         check('carte ' + ident + ' = liste', shown == listed, (shown, listed))

@@ -2,6 +2,16 @@
 {% block title %}Tableau de bord{% endblock %}
 {% block body %}
 <h1>Tableau de bord</h1>
+<section class="alertes" aria-label="Alertes">
+    {% set icon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17v.5"/></svg>' %}
+    {% if late > 0 %}
+        <a href="{{ base_url }}orders?late=1">{{ icon|raw }}<span><strong id="late">{{ late }}</strong> dépôt(s) en retard</span><span>Voir la liste →</span></a>
+    {% endif %}
+    {% if lowStock > 0 %}
+        <a href="{{ base_url }}products?stock=low">{{ icon|raw }}<span><strong id="low-stock">{{ lowStock }}</strong> service(s) en stock bas ({{ lowStockLimit }} ou moins)</span><span>Voir la liste →</span></a>
+    {% endif %}
+    {% if late == 0 and lowStock == 0 %}<p class="empty">✔ Aucune alerte.</p>{% endif %}
+</section>
 <form method="get" class="filters">
     <label>Du <input type="date" name="from" value="{{ from }}"></label>
     <label>Au <input type="date" name="to" value="{{ to }}"></label>

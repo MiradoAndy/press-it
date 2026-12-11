@@ -6,6 +6,8 @@ namespace App\Controller;
 
 use App\Domain\OrderStatus;
 use App\Repository\DashboardRepository;
+use App\Repository\OrderRepository;
+use App\Repository\ProductRepository;
 use App\Support\Validator;
 use App\Support\Web;
 
@@ -13,8 +15,12 @@ class DashboardController extends Controller
 {
     private const MAX_DAYS = 92;
 
-    public function __construct(Web $web, private DashboardRepository $stats)
-    {
+    public function __construct(
+        Web $web,
+        private DashboardRepository $stats,
+        private OrderRepository $orders,
+        private ProductRepository $products
+    ) {
         parent::__construct($web);
     }
 
@@ -30,6 +36,9 @@ class DashboardController extends Controller
             'pending' => array_sum(array_map([$this->stats, 'countByStatus'], OrderStatus::matching('pending'))),
             'ready' => $this->stats->countByStatus(OrderStatus::READY),
             'chart' => $this->chart($from, $to),
+            'lowStock' => $this->products->countLowStock(),
+            'lowStockLimit' => ProductRepository::LOW_STOCK,
+            'late' => $this->orders->countLate(),
         ]);
     }
 
