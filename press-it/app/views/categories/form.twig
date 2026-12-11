@@ -8,6 +8,7 @@
     <h1>{{ title }}</h1>
     <form method="post" action="{{ base_url }}categories{{ category ? '/' ~ category.id }}">
         {% include 'partials/csrf.twig' %}
+        {% if not category %}<input type="hidden" name="form_token" value="{{ form_token() }}">{% endif %}
         {{ ui.field('name', 'Nom', old.name|default(''), errors, 'text', 'required maxlength="60"') }}
         <div class="actions">
             <button class="btn btn-primary">Enregistrer</button>

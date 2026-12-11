@@ -1,14 +1,59 @@
 // press-it : améliorations progressives. Tout fonctionne aussi sans JavaScript.
 
-// Retour visuel et protection contre le double envoi
-document.addEventListener('submit', (event) => {
-    if (event.target.method !== 'post') return;
-    const button = event.target.querySelector('button:not([type="button"])');
+// Envoi des formulaires : retour visuel, protection contre le double clic et perte de connexion.
+// Le formulaire ne part que si le serveur répond : sinon la page, donc la saisie, reste en place.
+const network = document.getElementById('reseau');
+const retry = network.querySelector('button');
+const probe = document.currentScript.src; // petit fichier du serveur, demandé sans cache
+let waiting = null; // formulaire qui n'a pas pu partir
+
+const warn = (message) => {
+    network.querySelector('p').textContent = message;
+    retry.hidden = !waiting;
+    network.hidden = false;
+};
+
+const serverReachable = async () => {
+    if (!navigator.onLine) return false;
+    try {
+        await fetch(probe, { method: 'HEAD', cache: 'no-store', signal: AbortSignal.timeout(8000) });
+        return true;
+    } catch {
+        return false;
+    }
+};
+
+document.addEventListener('submit', async (event) => {
+    const form = event.target;
+    if (form.method !== 'post') return;
+    event.preventDefault();
+    const button = form.querySelector('button:not([type="button"])');
+    if (button?.disabled) return;
+    const label = button?.innerHTML;
     if (button) {
         button.disabled = true;
         button.textContent = 'Envoi en cours…';
     }
+    if (await serverReachable()) {
+        form.submit();
+        return;
+    }
+    if (button) {
+        button.disabled = false;
+        button.innerHTML = label;
+    }
+    waiting = form;
+    warn(network.dataset.failed);
 });
+
+retry.addEventListener('click', () => waiting.requestSubmit());
+window.addEventListener('offline', () => warn(network.dataset.offline));
+window.addEventListener('online', () => {
+    if (waiting) warn(network.dataset.online);
+    else network.hidden = true;
+});
+if (!navigator.onLine) warn(network.dataset.offline);
+
 // Retour arrière : réactive les boutons d'une page remise en mémoire
 window.addEventListener('pageshow', (event) => {
     if (event.persisted) location.reload();

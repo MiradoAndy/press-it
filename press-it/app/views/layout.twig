@@ -40,6 +40,13 @@
     </div>
 </header>
 {% endblock %}
+<div id="reseau" class="reseau" role="alert" hidden
+     data-offline="{{ '⚠ Vous êtes hors ligne. Votre saisie reste sur la page.'|t }}"
+     data-failed="{{ '⚠ Envoi impossible : pas de connexion. Votre saisie est conservée.'|t }}"
+     data-online="{{ '✔ Connexion rétablie. Vous pouvez réessayer.'|t }}">
+    <p></p>
+    <button type="button" class="btn">{{ 'Réessayer'|t }}</button>
+</div>
 <main>
     {% block breadcrumb %}{% endblock %}
     {% set message = flash() %}

@@ -91,6 +91,12 @@ class ProductController extends Controller
             return;
         }
 
+        if ($product === null && !$this->web->csrf->consumeFormToken($this->input()['form_token'] ?? null)) {
+            $this->redirect('/products', null, 'Ce service a déjà été enregistré.');
+
+            return;
+        }
+
         $id = (int) ($product['id'] ?? 0);
         if ($product === null) {
             $id = $this->products->create($data);

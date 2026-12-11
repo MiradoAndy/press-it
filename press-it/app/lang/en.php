@@ -66,4 +66,8 @@ return [
     'Langue' => 'Language',
     'Afficher les alertes du tableau de bord' => 'Show dashboard alerts',
     'Enregistrer les préférences' => 'Save preferences',
+    '⚠ Vous êtes hors ligne. Votre saisie reste sur la page.' => '⚠ You are offline. What you typed stays on the page.',
+    '⚠ Envoi impossible : pas de connexion. Votre saisie est conservée.' => '⚠ Could not send: no connection. What you typed is kept.',
+    '✔ Connexion rétablie. Vous pouvez réessayer.' => '✔ Back online. You can try again.',
+    'Réessayer' => 'Try again',
 ];

@@ -8,6 +8,7 @@
     <h1>{{ title }}</h1>
     <form method="post" action="{{ base_url }}products{{ product ? '/' ~ product.id }}">
         {% include 'partials/csrf.twig' %}
+        {% if not product %}<input type="hidden" name="form_token" value="{{ form_token() }}">{% endif %}
         <div class="field">
             <label for="category_id">Catégorie</label>
             <select id="category_id" name="category_id" required>

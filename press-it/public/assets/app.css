@@ -297,3 +297,9 @@ html { scroll-behavior: smooth; }
 .alertes svg { flex: none; width: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .alertes .empty { margin: 0; }
 .choice { display: flex; align-items: center; gap: .5rem; margin-bottom: 1rem; }
+
+/* Perte de connexion : bandeau fixé en bas de l'écran */
+.reseau { position: fixed; z-index: 50; left: 1rem; right: 1rem; bottom: 1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem; padding: .8rem 1.2rem; border-radius: 12px; background: #1f2937; color: #fff; box-shadow: 0 8px 24px rgb(0 0 0 / 25%); }
+.reseau[hidden], .reseau button[hidden] { display: none; }
+.reseau p { margin: 0; }
+.reseau .btn { background: #fff; border-color: #fff; color: #1f2937; }

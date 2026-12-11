@@ -203,6 +203,12 @@ try:
     check('catégorie utilisée protégée', 'Suppression impossible' in boss.post('/categories', '/categories/1/delete', {})[1], boss.last)
     check('catégorie supprimée', 'corbeille' in boss.post('/categories', '/categories/6/delete', {})[1], boss.last)
     check('service créé', 'enregistré' in boss.post('/products/create', '/products', {'category_id': '1', 'name': 'Test', 'price': '100', 'delay_days': '1', 'stock': ''})[1], boss.last)
+    boss.get('/products/create')
+    twice = {'category_id': '1', 'name': 'Envoi répété', 'price': '100', 'delay_days': '1', 'stock': '',
+             '_csrf': boss.token('_csrf'), 'form_token': boss.token('form_token')}
+    boss.request('/products', twice)
+    check('service non créé deux fois', 'déjà été enregistré' in boss.request('/products', twice)[1], boss.last)
+    check('une seule ligne créée', boss.get('/products?q=r%C3%A9p%C3%A9t%C3%A9')[1].count('>Envoi répété</a>') == 1, boss.last)
     check('confirmation service', 'Confirmer' in boss.get('/products/9/delete')[1], boss.last)
     boss.post('/products', '/products/9/delete', {})
 

@@ -87,6 +87,12 @@ class CategoryController extends Controller
             return;
         }
 
+        if ($category === null && !$this->web->csrf->consumeFormToken($this->input()['form_token'] ?? null)) {
+            $this->redirect('/categories', null, 'Cette catégorie a déjà été enregistrée.');
+
+            return;
+        }
+
         if ($category === null) {
             $id = $this->categories->create($name);
         } else {
