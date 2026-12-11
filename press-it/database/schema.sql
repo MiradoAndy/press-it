@@ -76,6 +76,7 @@ CREATE TABLE order_status_history (
     id         INTEGER PRIMARY KEY AUTOINCREMENT,
     order_id   INTEGER NOT NULL REFERENCES orders (id) ON DELETE CASCADE,
     user_id    INTEGER NOT NULL REFERENCES users (id),
+    old_status TEXT, -- vide à la création du dépôt
     status     TEXT NOT NULL,
     created_at TEXT NOT NULL
 );

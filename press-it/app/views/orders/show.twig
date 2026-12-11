@@ -43,7 +43,7 @@
 <h2>Historique des statuts</h2>
 <ul>
 {% for entry in history %}
-    <li>{{ entry.created_at|date('d/m/Y H:i') }} : {{ status_labels[entry.status] }} par {{ entry.user_name }}</li>
+    <li>{{ entry.created_at|date('d/m/Y H:i') }} : {% if entry.old_status %}{{ status_labels[entry.old_status] }} → {% endif %}{{ status_labels[entry.status] }} par {{ entry.user_name }}</li>
 {% endfor %}
 </ul>
 {% endblock %}

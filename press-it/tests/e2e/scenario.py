@@ -155,6 +155,8 @@ try:
     check('autre employé ne change pas le statut', other.post('/orders', f'/orders/{oid}/status', {'status': 'processing'})[0] == 403)
     check('employé ne peut pas annuler', emp.post('/orders', f'/orders/{oid}/status', {'status': 'cancelled'})[0] == 403)
     check('statut suivant', 'En traitement' in emp.post(f'/orders/{oid}', f'/orders/{oid}/status', {'status': 'processing'})[1], emp.last)
+    check('historique avec ancien statut', 'Déposé → En traitement par Employé Démo' in emp.get(f'/orders/{oid}')[1], emp.last)
+    check('saut de statut refusé', emp.post(f'/orders/{oid}', f'/orders/{oid}/status', {'status': 'collected'})[0] == 403)
     check('client avec dépôt en cours protégé', 'Suppression impossible' in boss.post(f'/customers/{cid}', f'/customers/{cid}/delete', {})[1], boss.last)
     check('gestionnaire annule', 'Annulé' in boss.post(f'/orders/{oid}', f'/orders/{oid}/status', {'status': 'cancelled'})[1], boss.last)
 

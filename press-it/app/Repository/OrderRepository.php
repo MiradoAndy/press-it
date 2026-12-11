@@ -136,11 +136,11 @@ class OrderRepository extends SoftDeletableRepository
         });
     }
 
-    public function changeStatus(int $id, string $status, int $userId): void
+    public function changeStatus(int $id, string $from, string $status, int $userId): void
     {
-        $this->transaction(function () use ($id, $status, $userId): int {
+        $this->transaction(function () use ($id, $from, $status, $userId): int {
             $this->run('UPDATE orders SET status = ? WHERE id = ?', [$status, $id]);
-            $this->addHistory($id, $userId, $status);
+            $this->addHistory($id, $userId, $status, $from);
 
             return $id;
         });
@@ -167,11 +167,11 @@ class OrderRepository extends SoftDeletableRepository
         );
     }
 
-    private function addHistory(int $orderId, int $userId, string $status): void
+    private function addHistory(int $orderId, int $userId, string $status, ?string $from = null): void
     {
         $this->run(
-            'INSERT INTO order_status_history (order_id, user_id, status, created_at) VALUES (?, ?, ?, ?)',
-            [$orderId, $userId, $status, $this->now()]
+            'INSERT INTO order_status_history (order_id, user_id, old_status, status, created_at) VALUES (?, ?, ?, ?, ?)',
+            [$orderId, $userId, $from, $status, $this->now()]
         );
     }
 

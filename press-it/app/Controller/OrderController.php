@@ -108,7 +108,7 @@ class OrderController extends Controller
             $this->web->abort(403);
         }
 
-        $this->orders->changeStatus((int) $id, $status, $this->web->auth->id());
+        $this->orders->changeStatus((int) $id, $order['status'], $status, $this->web->auth->id());
         $this->log('statut ' . OrderStatus::LABELS[$status], 'dépôt', (int) $id);
         $this->redirect("/orders/{$id}", 'Statut mis à jour : ' . OrderStatus::LABELS[$status] . '.');
     }
