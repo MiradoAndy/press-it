@@ -183,7 +183,7 @@ En ajoutant le test des droits, l'IA a écrit un texte entre apostrophes contena
 
 **Une notion comprise grâce à l'IA et expliquée ici avec les mots du binôme :**
 
-…
+Le jeton à usage unique contre les doublons : chaque formulaire reçoit un code qui ne marche qu'une fois. Si on envoie le même formulaire deux fois, le serveur reconnaît que le code a déjà servi et n'enregistre rien de plus.
 
 ---
 
@@ -212,8 +212,8 @@ Une ligne par séance de travail.
 
 **Difficultés principales du projet :** garder des données cohérentes avec la suppression logique ; ne pas créer de doublon quand un envoi est répété ; faire évoluer la base sans perdre les données locales.
 
-**Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :** …
+**Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :** une route relie une adresse à une action du code, et c'est là qu'on vérifie qui a le droit d'y accéder. Les données d'un formulaire arrivent en POST et doivent toujours être vérifiées par le serveur. Pour la base, on utilise des requêtes préparées, qui empêchent d'injecter du SQL.
 
-**Évolution de la façon de travailler avec l'IA entre le niveau 1 et le niveau 3 :** …
+**Évolution de la façon de travailler avec l'IA entre le niveau 1 et le niveau 3 :** au début, nous demandions de gros morceaux de code d'un coup. Ensuite, nous avons avancé par petites tâches à partir d'une liste, en testant et en enregistrant chaque étape avant de passer à la suivante.
 
 **Points à reprendre avec l'enseignant :** Aucun

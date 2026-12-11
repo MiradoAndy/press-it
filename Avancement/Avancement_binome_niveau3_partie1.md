@@ -208,6 +208,6 @@ Une ligne par séance de travail.
 
 **Difficultés principales :** changer d'adresse sans perdre l'ancienne avant confirmation ; limiter les demandes sans révéler si un compte existe.
 
-**Notion de sécurité mieux comprise après cette partie, expliquée avec les mots du binôme :** …
+**Notion de sécurité mieux comprise après cette partie, expliquée avec les mots du binôme :** on ne garde pas le jeton tel quel dans la base, seulement son empreinte. Si quelqu'un lit la base, il ne peut pas fabriquer le lien et prendre le compte.
 
 **Points à reprendre avec l'enseignant :** Aucun
