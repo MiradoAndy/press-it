@@ -210,6 +210,23 @@ try:
     check('purge catégorie', 'définitivement' in admin.post('/trash', '/trash/categories/6/purge', {})[1], admin.last)
     check('suppression dépôt', 'corbeille' in boss.post(f'/orders/{oid}', f'/orders/{oid}/delete', {})[1], boss.last)
 
+    # Restauration : l'élément parent d'abord (service 9 et sa catégorie, dépôt et son client)
+    boss.post('/categories/create', '/categories', {'name': 'Tapis'})
+    carpet = re.findall(r'/categories/(\d+)', boss.get('/categories')[1])
+    carpet = max(int(i) for i in carpet)
+    boss.post('/products/create', '/products', {'category_id': str(carpet), 'name': 'Lavage tapis', 'price': '100', 'delay_days': '1', 'stock': ''})
+    product = boss.last and re.search(r'/products/(\d+)/delete', boss.last).group(1)
+    boss.post('/products', f'/products/{product}/delete', {})
+    boss.post('/categories', f'/categories/{carpet}/delete', {})
+    check('service non restauré sans sa catégorie', "Restaurez d'abord la catégorie" in boss.post('/trash', f'/trash/products/{product}/restore', {})[1].replace('&#039;', "'"), boss.last)
+    boss.post('/trash', f'/trash/categories/{carpet}/restore', {})
+    check('service restauré après sa catégorie', 'restauré' in boss.post('/trash', f'/trash/products/{product}/restore', {})[1], boss.last)
+
+    boss.post(f'/customers/{cid}', f'/customers/{cid}/delete', {})
+    check('dépôt non restauré sans son client', "Restaurez d'abord le client" in boss.post('/trash', f'/trash/orders/{oid}/restore', {})[1].replace('&#039;', "'"), boss.last)
+    boss.post('/trash', f'/trash/customers/{cid}/restore', {})
+    check('dépôt restauré après son client', 'restauré' in boss.post('/trash', f'/trash/orders/{oid}/restore', {})[1], boss.last)
+
     # Profil
     code, html, _ = new.post('/profile', '/profile', {'name': 'Testeur B', 'email': 'test@press-it.test', 'role': 'admin'})
     check('profil modifié, rôle ignoré', 'Testeur B<small>Employé ·' in html and new.get('/users')[0] == 403, html)

@@ -19,6 +19,17 @@ class OrderRepository extends SoftDeletableRepository
 
     private const FROM = 'FROM orders o JOIN customers c ON c.id = o.customer_id';
 
+    public function restoreBlocker(int $id): ?string
+    {
+        $orphan = $this->scalar(
+            'SELECT COUNT(*) FROM orders o JOIN customers c ON c.id = o.customer_id
+             WHERE o.id = ? AND c.deleted_at IS NOT NULL',
+            [$id]
+        );
+
+        return $orphan > 0 ? "Restaurez d'abord le client de ce dépôt." : null;
+    }
+
     /** @return array{rows: list<array<string,mixed>>, total: int, pages: int, amount: int} */
     public function search(ListQuery $query): array
     {

@@ -14,6 +14,16 @@ class ProductRepository extends SoftDeletableRepository
 
     private const FROM = 'FROM products p JOIN categories c ON c.id = p.category_id';
 
+    public function restoreBlocker(int $id): ?string
+    {
+        $orphan = $this->scalar(
+            'SELECT COUNT(*) ' . self::FROM . ' WHERE p.id = ? AND c.deleted_at IS NOT NULL',
+            [$id]
+        );
+
+        return $orphan > 0 ? "Restaurez d'abord la catégorie de ce service." : null;
+    }
+
     /**
      * La catégorie est jointe dans la même requête (pas de problème N+1).
      *

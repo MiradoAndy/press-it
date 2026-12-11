@@ -18,6 +18,12 @@ abstract class SoftDeletableRepository extends Repository
         $this->run('UPDATE ' . static::TABLE . ' SET deleted_at = ? WHERE id = ?', [$this->now(), $id]);
     }
 
+    /** Raison qui empêche la restauration, ou null si elle est possible. */
+    public function restoreBlocker(int $id): ?string
+    {
+        return null;
+    }
+
     public function restore(int $id): void
     {
         $this->run('UPDATE ' . static::TABLE . ' SET deleted_at = NULL WHERE id = ?', [$id]);

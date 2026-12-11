@@ -44,7 +44,14 @@ class TrashController extends Controller
 
     public function restore(string $type, string $id): void
     {
-        $this->repository($type)->restore((int) $id);
+        $repository = $this->repository($type);
+        $blocker = $repository->restoreBlocker((int) $id);
+        if ($blocker !== null) {
+            $this->redirect('/trash', null, $blocker);
+
+            return;
+        }
+        $repository->restore((int) $id);
         $this->log('restauration', $type, (int) $id);
         $this->redirect('/trash', 'Élément restauré.');
     }
