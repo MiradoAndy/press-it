@@ -41,7 +41,7 @@
 | 3 | Journal des actions sensibles | Terminé | 11/12/2026 |
 | 4 | Historique des changements de statut des commandes | Terminé | 11/12/2026 |
 | 5 | Tests de sécurité de la partie 1 | Terminé | 11/12/2026 |
-| 6 | Jalon de la partie 1 | En cours | … |
+| 6 | Jalon de la partie 1 | Terminé | 11/12/2026 |
 
 ---
 
@@ -159,7 +159,7 @@ Raison : l'application contient les coordonnées des clients, on ne les ouvre pa
 - [x] Dépôt Git propre, avec un historique de commits lisible
 - [x] `README` à jour (installation, lancement, comptes de démonstration, méthode d'envoi des e-mails)
 - [x] `schema.sql` et `seed.sql` à jour
-- [ ] Les trois fonctions (mot de passe oublié, vérification de l'e-mail, journal) présentables en démonstration
+- [x] Les trois fonctions (mot de passe oublié, vérification de l'e-mail, journal) présentables en démonstration
 
 **Adresse du dernier commit : https://github.com/MiradoAndy/press-it/commit/6aee1ca**
 
@@ -189,7 +189,7 @@ Une ligne par séance de travail.
 | Date | Durée | Réalisé | Reste à faire | Blocages |
 |---|---|---|---|---|
 | 08/12/2026 | … | Mot de passe oublié, journal et historique des statuts (première version) | Vérification de l'e-mail, filtres, tests | Aucun |
-| 11/12/2026 | … | Vérification de l'e-mail, limite des demandes, filtres du journal, ancien statut, tests de sécurité | Répéter la démonstration | Aucun |
+| 11/12/2026 | … | Vérification de l'e-mail, limite des demandes, filtres du journal, ancien statut, tests de sécurité | Rien | Aucun |
 
 ---
 

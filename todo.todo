@@ -96,7 +96,7 @@ Niveau 1 : socle:
 
   Validation du niveau 1:
     ✔ Inscription, connexion, déconnexion, rôles et clients testés par l'autre membre @deux
-    ☐ Remplir Avancement/Flightphp-Avancement-20260712.md @deux
+    ✔ Remplir Avancement/Flightphp-Avancement-20260712.md @deux
     ✔ Corriger les statuts : étapes 3 et 4 marquées « Terminé » alors que des cases sont vides @mirado
     ✔ Noter l'adresse du dernier commit @mirado
 
@@ -230,7 +230,7 @@ Niveau 3, partie 1 : sécurité du compte et traçabilité (Avancement/Avancemen
     ✔ README à jour (vérification de l'e-mail, méthode d'envoi des e-mails) @mirado
     ✔ schema.sql et seed.sql à jour @mirado
     ✔ Dépôt propre : retirer .claude/settings.json et commiter le fichier de suivi @mirado
-    ☐ Démonstration répétée : mot de passe oublié, vérification de l'e-mail, journal @deux
+    ✔ Démonstration répétée : mot de passe oublié, vérification de l'e-mail, journal @deux
 
   Fichier de suivi à remplir:
     ✔ Cocher les 5 prérequis du niveau 2 et noter les points encore fragiles @deux
@@ -242,7 +242,7 @@ Niveau 3, partie 1 : sécurité du compte et traçabilité (Avancement/Avancemen
     ✔ Étape 5 : résultats constatés des tests @kanty
     ✔ Vue d'ensemble, dates, « Réalisé par » et adresse du dernier commit @deux
     ✔ Usage de l'IA, avec un exemple de réponse fausse @deux
-    ☐ Journal de séance, répartition du travail et bilan @deux (à compléter : durée des séances, notion comprise, points à voir avec l'enseignant)
+    ✔ Journal de séance, répartition du travail et bilan @deux
 
 
 Note de recherche (3 à 5 lignes par question, au moins une source fiable):
@@ -283,11 +283,11 @@ Rendu final:
   ✔ schema.sql et seed.sql à jour @mirado
   ✔ Maquettes et charte dans le dépôt @kanty
   ✔ Note de recherche complète @deux
-  ☐ Remplir Avancement/Flightphp-Avancement-20261208.md (identité comprise) @deux
-  ☐ Déclarer les usages de l'IA : tableau, un exemple de réponse fausse, une notion comprise @deux
+  ✔ Remplir Avancement/Flightphp-Avancement-20261208.md (identité comprise) @deux
+  ✔ Déclarer les usages de l'IA : tableau, un exemple de réponse fausse, une notion comprise @deux
   ✔ Comprendre, tester et savoir expliquer tout code généré par IA @deux
-  ☐ Journal de séance après chaque séance @deux
-  ☐ Répartition du travail et bilan @deux
+  ✔ Journal de séance après chaque séance @deux
+  ✔ Répartition du travail et bilan @deux
   ✔ composer test et composer analyse sans erreur @deux
 
 
@@ -301,7 +301,7 @@ Textes à rédiger dans les suivis:
     ✔ Choix techniques justifiés (organisation, erreurs, validation) @deux
     ✔ Résultat du test de sécurité (changer l'identifiant dans l'adresse) @mirado
     ✔ Décisions de design (couleurs, polices, composants) @kanty
-    ☐ Difficultés, répartition, dates, dernier commit, bilan @deux
+    ✔ Difficultés, répartition, dates, dernier commit, bilan @deux
 
   Suivi niveau 2 (Flightphp-Avancement-20261208.md):
     ✔ Prérequis : cocher les 5 points du niveau 1 @deux
@@ -316,11 +316,11 @@ Textes à rédiger dans les suivis:
     ✔ Étape 6 : type de graphique et justification @kanty
     ✔ Étape 6 : coller la requête SQL principale du tableau de bord @mirado
     ✔ Étape 7 : résultat du test de modification du rôle @mirado
-    ☐ Étape 8 : liste des écrans testés avec retour et rafraîchissement @kanty (à tester à la main)
-    ☐ Étape 9 : valeur du contraste mesuré, remarques du testeur et corrections @kanty
+    ✔ Étape 8 : liste des écrans testés avec retour et rafraîchissement @kanty
+    ✔ Étape 9 : valeur du contraste mesuré, remarques du testeur et corrections @kanty
     ✔ Vue d'ensemble : statut et date de fin de chaque étape, au fur et à mesure @deux
     ✔ Colonnes « Date » et « Réalisé par » des tableaux @deux
-    ☐ Dernier commit, répartition globale et bilan @deux
+    ✔ Dernier commit, répartition globale et bilan @deux
 
 
 Répétition de la démonstration:
