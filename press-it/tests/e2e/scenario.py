@@ -120,6 +120,22 @@ try:
     other.login('employe2@press-it.test')
     boss.login('gestionnaire@press-it.test')
 
+    # Droits de chaque route réservée (corbeille, journal et préférences comprises)
+    management = ['/dashboard', '/trash', '/products/create', '/products/1/edit', '/products/1/delete',
+                  '/categories/create', '/categories/1/edit', '/categories/1/delete', '/customers/1/delete', '/orders/1/delete']
+    admin_only = ['/users', '/admin/journal', '/trash/customers/1/purge']
+    for p in management + admin_only + ['/products', '/categories', '/customers/create', '/orders/create']:
+        check('visiteur refusé ' + p, visitor.get(p)[2] == '/login', visitor.last)
+    for p in management + admin_only:
+        check('employé refusé ' + p, emp.get(p)[0] == 403)
+    for p in admin_only:
+        check('gestionnaire refusé ' + p, boss.get(p)[0] == 403)
+    for p in ['/products', '/categories', '/trash/customers/1/restore', '/products/1/delete', '/users/3']:
+        check("envoi refusé à l'employé " + p, emp.post('/orders', p, {})[0] == 403)
+    for p in ['/users/3', '/trash/customers/1/purge']:
+        check('envoi refusé au gestionnaire ' + p, boss.post('/orders', p, {})[0] == 403)
+    check('préférences réservées aux comptes connectés', visitor.post('/login', '/profile/preferences', {'language': 'en'})[2] == '/login')
+
     # Client avec erreur puis correction
     code, html, _ = emp.post('/customers/create', '/customers', {'name': 'Démo Client', 'phone': 'abc'})
     check('erreur près du champ, saisie conservée', code == 422 and 'phone-error' in html and 'Démo Client' in html, html)
