@@ -188,8 +188,8 @@ Une ligne par séance de travail.
 
 | Date | Durée | Réalisé | Reste à faire | Blocages |
 |---|---|---|---|---|
-| 08/12/2026 | … | Mot de passe oublié, journal et historique des statuts (première version) | Vérification de l'e-mail, filtres, tests | Aucun |
-| 11/12/2026 | … | Vérification de l'e-mail, limite des demandes, filtres du journal, ancien statut, tests de sécurité | Rien | Aucun |
+| 08/12/2026 | 3 h | Mot de passe oublié, journal et historique des statuts (première version) | Vérification de l'e-mail, filtres, tests | Aucun |
+| 11/12/2026 | 3 h | Vérification de l'e-mail, limite des demandes, filtres du journal, ancien statut, tests de sécurité | Rien | Aucun |
 
 ---
 
@@ -210,4 +210,4 @@ Une ligne par séance de travail.
 
 **Notion de sécurité mieux comprise après cette partie, expliquée avec les mots du binôme :** …
 
-**Points à reprendre avec l'enseignant :** …
+**Points à reprendre avec l'enseignant :** Aucun
