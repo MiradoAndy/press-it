@@ -5,15 +5,14 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Domain\Role;
-use App\Repository\AuditRepository;
 use App\Repository\UserRepository;
 use App\Support\Validator;
 use App\Support\Web;
 
-/** Administration des comptes et journal des actions. */
+/** Administration des comptes. */
 class UserController extends Controller
 {
-    public function __construct(Web $web, private UserRepository $users, private AuditRepository $audit)
+    public function __construct(Web $web, private UserRepository $users)
     {
         parent::__construct($web);
     }
@@ -44,11 +43,5 @@ class UserController extends Controller
         $this->users->updateAccess((int) $id, $role, $status);
         $this->log("droits : {$role}, {$status}", 'compte', (int) $id);
         $this->redirect('/users', 'Compte mis à jour.');
-    }
-
-    public function journal(): void
-    {
-        $query = $this->listQuery(AuditRepository::SORTABLE, 'date', 'desc');
-        $this->render('audit/index', ['query' => $query, 'result' => $this->audit->search($query)]);
     }
 }

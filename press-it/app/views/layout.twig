@@ -19,7 +19,7 @@
         {% if user and user.email_verified_at %}
             {% set links = [['orders', 'Dépôts'], ['customers', 'Clients'], ['products', 'Services'], ['categories', 'Catégories']] %}
             {% if user.role != 'employee' %}{% set links = links|merge([['dashboard', 'Tableau de bord'], ['trash', 'Corbeille']]) %}{% endif %}
-            {% if user.role == 'admin' %}{% set links = links|merge([['users', 'Comptes'], ['journal', 'Journal']]) %}{% endif %}
+            {% if user.role == 'admin' %}{% set links = links|merge([['users', 'Comptes'], ['admin/journal', 'Journal']]) %}{% endif %}
         {% endif %}
         {% for link in links %}
             <a href="{{ base_url }}{{ link[0] }}" {% if path starts with base_url ~ link[0] %}aria-current="page"{% endif %}>{{ link[1] }}</a>

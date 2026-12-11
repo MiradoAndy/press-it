@@ -55,6 +55,9 @@ class AuthController extends Controller
         $error = null;
         if ($user === null || !password_verify($input->value('password'), $user['password_hash'])) {
             $this->attempts->recordFailure($email, $ip);
+            // Seul le compte visé est noté : jamais le mot de passe ni le texte saisi.
+            $target = $user === null ? null : (int) $user['id'];
+            $this->web->audit->record($target, 'connexion échouée', 'compte', $target);
             if ($this->attempts->secondsBlocked($email, $ip) > 0) {
                 $this->showBlocked($email);
 

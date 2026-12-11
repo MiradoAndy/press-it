@@ -3,8 +3,30 @@
 {% block title %}Journal{% endblock %}
 {% block body %}
 <h1>Journal des actions</h1>
+<form method="get" class="filters" data-live>
+    <label>Action
+        <select name="action">
+            <option value="">Toutes</option>
+            {% for action in actions %}
+                <option value="{{ action }}" {{ query.get('action') == action ? 'selected' }}>{{ action }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>Utilisateur
+        <select name="user">
+            <option value="">Tous</option>
+            {% for account in users %}
+                <option value="{{ account.id }}" {{ query.get('user') == account.id ~ '' ? 'selected' }}>{{ account.name }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>Du <input type="date" name="from" value="{{ query.get('from') }}"></label>
+    <label>Au <input type="date" name="to" value="{{ query.get('to') }}"></label>
+    <button class="btn">Filtrer</button>
+    <a href="{{ base_url }}admin/journal">Réinitialiser</a>
+</form>
 {% if result.rows is empty %}
-    <p class="empty">Aucune action enregistrée.</p>
+    <p class="empty">Aucune action ne correspond.</p>
 {% else %}
     <div class="table-wrap"><table>
         <thead><tr><th>Quand</th><th>Qui</th><th>Action</th><th>Élément</th></tr></thead>

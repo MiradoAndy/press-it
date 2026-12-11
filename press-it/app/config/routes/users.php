@@ -10,5 +10,4 @@ use flight\net\Router;
 $router->group('', function (Router $router) {
     $router->get('/users', [UserController::class, 'index']);
     $router->post('/users/@id:[0-9]+', [UserController::class, 'update']);
-    $router->get('/journal', [UserController::class, 'journal']);
 }, $adminOnly);

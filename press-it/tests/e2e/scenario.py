@@ -227,7 +227,9 @@ try:
     check('pas ses propres droits', 'propres droits' in admin.post('/users', '/users/1', {'role': 'employee', 'status': 'disabled'})[1], admin.last)
     admin.post('/users', '/users/6', {'role': 'employee', 'status': 'disabled'})
     check('compte désactivé éjecté', new.get('/orders')[2] == '/login')
-    check('journal', 'adresse e-mail vérifiée' in admin.get('/journal')[1], admin.last)
+    check('journal', 'adresse e-mail vérifiée' in admin.get('/admin/journal')[1], admin.last)
+    for name, client in [('employé', emp), ('gestionnaire', boss)]:
+        check('journal refusé au ' + name, client.get('/admin/journal')[0] == 403)
 
     # Déconnexion
     check('déconnexion', 'déconnecté' in emp.post('/orders', '/logout', {})[1] and emp.get('/orders')[2] == '/login', emp.last)
@@ -248,6 +250,17 @@ try:
     for _ in range(5):
         intruder.login('gestionnaire@press-it.test', 'faux')
     check('autres comptes non bloqués', Client().login('admin@press-it.test')[2] == '/orders')
+
+    # Journal : connexions échouées, filtres, aucune donnée sensible
+    html = admin.get('/admin/journal?action=connexion+%C3%A9chou%C3%A9e')[1]
+    check('connexions échouées journalisées', '<td>connexion échouée</td>' in html and '<td>connexion</td>' not in html, html)
+    html = admin.get('/admin/journal?user=3&from=2020-01-01&to=2030-01-01')[1]
+    check('filtre par utilisateur et date', '<td>Employé Démo</td>' in html and '<td>Admin Démo</td>' not in html, html)
+    check('filtre sans résultat', 'Aucune action' in admin.get('/admin/journal?to=2000-01-01')[1], admin.last)
+    with sqlite3.connect(database) as db:
+        written = str(db.execute('SELECT action, entity FROM audit_logs').fetchall())
+    db.close()
+    check('ni mot de passe ni jeton dans le journal', 'Pressing2026' not in written and 'faux' not in written and not re.search(r'[a-f0-9]{64}', written))
 
     # Mot de passe oublié (e-mail écrit dans le journal local)
     visitor.post('/password/forgot', '/password/forgot', {'email': 'employe@press-it.test'})
