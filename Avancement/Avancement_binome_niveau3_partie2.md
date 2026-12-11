@@ -8,9 +8,9 @@
 
 | Champ | Valeur |
 |---|---|
-| Membre 1 (nom, prénom) | … |
+| Membre 1 (nom, prénom) | MiradoAndy |
 | ETU 1 (numéro étudiant du membre 1) | ETU004356 |
-| Membre 2 (nom, prénom) | … |
+| Membre 2 (nom, prénom) | Kanty753 |
 | ETU 2 (numéro étudiant du membre 2) | ETU004103 |
 | Contexte choisi (gargote, papeterie, autre) | pressing/laverie |
 | Nom du projet | press-it |
