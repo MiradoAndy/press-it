@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Repository\MailRequestRepository;
 use App\Repository\UserRepository;
 use App\Support\Mailer;
 use App\Support\Validator;
@@ -12,8 +13,12 @@ use App\Support\Web;
 /** Mot de passe oublié : lien à usage unique envoyé par e-mail. */
 class PasswordController extends Controller
 {
-    public function __construct(Web $web, private UserRepository $users, private Mailer $mailer)
-    {
+    public function __construct(
+        Web $web,
+        private UserRepository $users,
+        private MailRequestRepository $requests,
+        private Mailer $mailer
+    ) {
         parent::__construct($web);
     }
 
@@ -25,6 +30,12 @@ class PasswordController extends Controller
     public function sendLink(): void
     {
         $email = mb_strtolower((new Validator($this->input()))->value('email'));
+        // La limite compte toutes les adresses, connues ou non : elle ne révèle rien.
+        if (!$this->requests->allow('reset', $email)) {
+            $this->render('auth/forgot', ['error' => 'Trop de demandes pour cette adresse. Réessayez dans 15 minutes.'], 429);
+
+            return;
+        }
         $user = $this->users->findByEmail($email);
         if ($user !== null && $user['status'] === 'active') {
             $link = $this->mailer->url('/password/reset/' . $this->users->createResetToken((int) $user['id']));
@@ -36,13 +47,22 @@ class PasswordController extends Controller
 
     public function showReset(string $token): void
     {
-        $this->requireUserId($token);
+        if ($this->users->userIdForResetToken($token) === null) {
+            $this->showInvalidLink();
+
+            return;
+        }
         $this->render('auth/reset', ['token' => $token]);
     }
 
     public function reset(string $token): void
     {
-        $userId = $this->requireUserId($token);
+        $userId = $this->users->userIdForResetToken($token);
+        if ($userId === null) {
+            $this->showInvalidLink();
+
+            return;
+        }
         $input = new Validator($this->input());
         $password = $input->newPassword('password');
         if (!$input->passes()) {
@@ -57,13 +77,8 @@ class PasswordController extends Controller
         $this->redirect('/login', 'Mot de passe modifié. Vous pouvez vous connecter.');
     }
 
-    private function requireUserId(string $token): int
+    private function showInvalidLink(): void
     {
-        $userId = $this->users->userIdForResetToken($token);
-        if ($userId === null) {
-            $this->web->abort(404);
-        }
-
-        return (int) $userId;
+        $this->render('auth/link_invalid', ['retry' => 'password/forgot', 'retry_label' => 'Demander un nouveau lien'], 410);
     }
 }

@@ -4,6 +4,7 @@
 {% block body %}
 <section class="card narrow">
     <h1>Mot de passe oublié</h1>
+    {% if error is defined %}<p class="alert alert-error" role="alert">⚠ {{ error }}</p>{% endif %}
     <form method="post" action="{{ base_url }}password/forgot">
         {% include 'partials/csrf.twig' %}
         {{ ui.field('email', 'E-mail du compte', '', [], 'email', 'required') }}

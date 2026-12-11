@@ -253,7 +253,29 @@ try:
     visitor.post('/password/forgot', '/password/forgot', {'email': 'employe@press-it.test'})
     link = last_link('password/reset')
     check('réinitialisation', 'Mot de passe modifié' in visitor.post(link, link, {'password': 'AutrePasse1'})[1], visitor.last)
-    check('lien à usage unique', visitor.get(link)[0] == 404)
+    code, html, _ = visitor.get(link)
+    check('lien à usage unique', code == 410 and 'plus valable' in html, html)
+
+    def forgot(email):
+        return visitor.post('/password/forgot', '/password/forgot', {'email': email})
+
+    forgot('admin@press-it.test')
+    link = last_link('password/reset')
+    with sqlite3.connect(database) as db:  # simule l'heure écoulée
+        db.execute("UPDATE password_resets SET expires_at = datetime(expires_at, '-1 day')")
+    db.close()
+    code, html, _ = visitor.get(link)
+    check('lien expiré refusé avec un message clair', code == 410 and 'a expiré' in html, html)
+
+    known = re.search(r'role="status">([^<]+)<', forgot('gestionnaire@press-it.test')[1])
+    unknown = re.search(r'role="status">([^<]+)<', forgot('personne@press-it.test')[1])
+    check('même message pour une adresse inconnue', known and unknown and known.group(1) == unknown.group(1), (known, unknown))
+
+    for _ in range(2):
+        forgot('personne@press-it.test')
+    code, html, _ = forgot('personne@press-it.test')
+    check('limite de demandes appliquée', code == 429 and 'Trop de demandes' in html, html)
+    check('limite propre à chaque adresse', forgot('employe2@press-it.test')[0] == 200)
 finally:
     server.terminate()
     server.wait()
