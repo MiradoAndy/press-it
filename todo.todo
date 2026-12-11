@@ -188,61 +188,61 @@ Niveau 3, partie 1 : sécurité du compte et traçabilité (Avancement/Avancemen
   Ordre conseillé : étape 2, puis compléments des étapes 1, 3 et 4, tests, et enfin le fichier à remplir.
 
   Étape 2 : vérification de l'adresse e-mail (à faire en premier):
-    ☐ Décider la règle d'accès avant vérification (proposition : connexion permise, mais seulement le profil et « Renvoyer le lien ») @deux
-    ☐ Ajouter email_verified_at dans schema.sql et le remplir pour les comptes de seed.sql @mirado
-    ☐ Envoyer un lien de vérification à l'inscription (jeton haché et expirant) @mirado
-    ☐ Permettre de renvoyer le lien @mirado
-    ☐ Limiter l'accès tant que l'adresse n'est pas vérifiée (côté serveur) @mirado
-    ☐ Changement d'adresse : vérifier la nouvelle avant de remplacer, garder l'ancienne jusqu'à la confirmation @kanty
+    ✔ Décider la règle d'accès avant vérification (proposition : connexion permise, mais seulement le profil et « Renvoyer le lien ») @deux
+    ✔ Ajouter email_verified_at dans schema.sql et le remplir pour les comptes de seed.sql @mirado
+    ✔ Envoyer un lien de vérification à l'inscription (jeton haché et expirant) @mirado
+    ✔ Permettre de renvoyer le lien @mirado
+    ✔ Limiter l'accès tant que l'adresse n'est pas vérifiée (côté serveur) @mirado
+    ✔ Changement d'adresse : vérifier la nouvelle avant de remplacer, garder l'ancienne jusqu'à la confirmation @kanty
 
   Étape 1 : mot de passe oublié:
     ✔ Page de demande et page de saisie du nouveau mot de passe @mirado
     ✔ Jeton aléatoire, haché, à usage unique, valable 1 heure @mirado
     ✔ Envoi simulé du lien (app/log/mails.log) @mirado
     ✔ Message identique que le compte existe ou non @mirado
-    ☐ Limiter le nombre de demandes par adresse ou par période @mirado
-    ☐ Message clair pour un lien expiré ou déjà utilisé (aujourd'hui : page 404) @kanty
+    ✔ Limiter le nombre de demandes par adresse ou par période @mirado
+    ✔ Message clair pour un lien expiré ou déjà utilisé (aujourd'hui : page 404) @kanty
 
   Étape 3 : journal des actions sensibles:
     ✔ Table audit_logs dans le schéma @mirado
     ✔ Suppressions (logiques et définitives) et changements de rôle enregistrés @mirado
     ✔ Liste paginée réservée à l'administrateur @mirado
     ✔ Aucun mot de passe ni jeton écrit dans le journal @mirado
-    ☐ Enregistrer les connexions échouées @mirado
-    ☐ Déplacer l'écran de /journal vers /admin/journal @kanty
-    ☐ Filtres par action, utilisateur et date @kanty
+    ✔ Enregistrer les connexions échouées @mirado
+    ✔ Déplacer l'écran de /journal vers /admin/journal @kanty
+    ✔ Filtres par action, utilisateur et date @kanty
 
   Étape 4 : historique des statuts:
     ✔ Enregistrement automatique à chaque changement de statut @mirado
     ✔ Affichage chronologique dans le détail du dépôt @mirado
     ✔ Transitions autorisées contrôlées côté serveur @mirado
-    ☐ Enregistrer et afficher l'ancien statut en plus du nouveau @mirado
+    ✔ Enregistrer et afficher l'ancien statut en plus du nouveau @mirado
 
   Étape 5 : tests de sécurité:
     ✔ Jeton de réinitialisation déjà utilisé : refusé @mirado
     ✔ Changement de statut non autorisé : refusé @mirado
-    ☐ Jeton de réinitialisation expiré : refusé avec un message clair @kanty
-    ☐ Adresse inconnue : même message qu'une adresse connue @kanty
-    ☐ Demandes rapprochées : limite appliquée @kanty
-    ☐ Journal avec un compte non administrateur : refus 403 @kanty
+    ✔ Jeton de réinitialisation expiré : refusé avec un message clair @kanty
+    ✔ Adresse inconnue : même message qu'une adresse connue @kanty
+    ✔ Demandes rapprochées : limite appliquée @kanty
+    ✔ Journal avec un compte non administrateur : refus 403 @kanty
 
   Étape 6 : jalon:
-    ☐ README à jour (vérification de l'e-mail, méthode d'envoi des e-mails) @mirado
-    ☐ schema.sql et seed.sql à jour @mirado
-    ☐ Dépôt propre : retirer .claude/settings.json et commiter le fichier de suivi @mirado
+    ✔ README à jour (vérification de l'e-mail, méthode d'envoi des e-mails) @mirado
+    ✔ schema.sql et seed.sql à jour @mirado
+    ✔ Dépôt propre : retirer .claude/settings.json et commiter le fichier de suivi @mirado
     ☐ Démonstration répétée : mot de passe oublié, vérification de l'e-mail, journal @deux
 
   Fichier de suivi à remplir:
-    ☐ Cocher les 5 prérequis du niveau 2 et noter les points encore fragiles @deux
-    ☐ Étape 1 : justifier la durée du jeton, son hachage et l'envoi simulé @mirado
-    ☐ Étape 1 : expliquer en 3 lignes pourquoi le jeton expire et ne sert qu'une fois @mirado
-    ☐ Étape 2 : justifier la règle d'accès avant vérification @kanty
-    ☐ Étape 3 : liste des actions journalisées et raison de chacune @kanty
-    ☐ Étape 4 : tableau des transitions de statut et rôles autorisés @mirado
-    ☐ Étape 5 : résultats constatés des tests @kanty
-    ☐ Vue d'ensemble, dates, « Réalisé par » et adresse du dernier commit @deux
-    ☐ Usage de l'IA, avec un exemple de réponse fausse @deux
-    ☐ Journal de séance, répartition du travail et bilan @deux
+    ✔ Cocher les 5 prérequis du niveau 2 et noter les points encore fragiles @deux
+    ✔ Étape 1 : justifier la durée du jeton, son hachage et l'envoi simulé @mirado
+    ✔ Étape 1 : expliquer en 3 lignes pourquoi le jeton expire et ne sert qu'une fois @mirado
+    ✔ Étape 2 : justifier la règle d'accès avant vérification @kanty
+    ✔ Étape 3 : liste des actions journalisées et raison de chacune @kanty
+    ✔ Étape 4 : tableau des transitions de statut et rôles autorisés @mirado
+    ✔ Étape 5 : résultats constatés des tests @kanty
+    ✔ Vue d'ensemble, dates, « Réalisé par » et adresse du dernier commit @deux
+    ✔ Usage de l'IA, avec un exemple de réponse fausse @deux
+    ☐ Journal de séance, répartition du travail et bilan @deux (à compléter : durée des séances, notion comprise, points à voir avec l'enseignant)
 
 
 Note de recherche (3 à 5 lignes par question, au moins une source fiable):
