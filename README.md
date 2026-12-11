@@ -64,6 +64,12 @@ Copiez le lien qui s'y trouve dans le navigateur.
 Chaque lien ne sert qu'une fois. Une même adresse peut recevoir 3 e-mails de chaque sorte par 15 minutes.
 Tant que son adresse n'est pas vérifiée, un compte n'accède qu'à son profil.
 
+### Préférences et alertes
+
+- La langue (français ou anglais) et l'affichage des alertes se règlent dans « Mon profil ».
+- Le tableau de bord signale les services en stock bas (5 ou moins) et les dépôts en retard
+  (date de retrait dépassée, linge pas encore prêt).
+
 `Ctrl + C` arrête le serveur.
 
 ## 4. Après chaque `git pull`
@@ -122,6 +128,17 @@ Le détail est dans `Cahier_des_charges_application.pdf` (à lire par les deux).
 | Administrateur | Comptes, droits, journal des actions (`/admin/journal`) |
 
 Fonctionnalités : authentification, autorisation, navigation, liste, détail, formulaire, suppression, tableau de bord, profil et paramètres, retour utilisateur.
+
+## Ce qui n'est pas terminé
+
+| Fonction | État |
+|---|---|
+| Envoi réel d'e-mails | Non fait : les messages sont écrits dans `app/log/mails.log`. Seule `Mailer::send()` est à remplacer. |
+| Anglais | Partiel : menu, titres, tableaux et tableau de bord. Les formulaires de saisie, les messages et les erreurs restent en français. |
+| Perte de connexion | Couvre l'envoi des formulaires. Les liens et les filtres affichent l'erreur habituelle du navigateur ; il n'y a pas de saisie hors ligne. |
+| Notifications | Limitées aux alertes du tableau de bord : ni e-mail ni notification du navigateur. |
+| Stock | Saisi à la main : un dépôt ne le diminue pas. Le seuil d'alerte (5) est le même pour tous. |
+| Corbeille | Jamais vidée automatiquement. |
 
 ## 7. Travailler à deux
 

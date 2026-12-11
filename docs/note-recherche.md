@@ -105,6 +105,32 @@ puis on corrige et on recommence.
 Sources : <https://help.figma.com/hc/en-us>, <https://penpot.app/>,
 <https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/>
 
+## Confort et robustesse (niveau 3, partie 2)
+
+**Comment savoir si l'utilisateur a perdu la connexion ?**
+Le navigateur indique `navigator.onLine`, mais « en ligne » ne garantit pas que le serveur réponde.
+L'application demande donc un petit fichier au serveur avant d'envoyer un formulaire.
+Source : <https://developer.mozilla.org/en-US/docs/Web/API/Navigator/onLine>
+
+**Pourquoi un nouvel essai peut-il créer un doublon ?**
+La demande a pu arriver au serveur alors que la réponse s'est perdue. Envoyer deux fois une création
+n'est pas sans effet : un jeton à usage unique permet au serveur de refuser la seconde.
+Source : <https://developer.mozilla.org/en-US/docs/Glossary/Idempotent>
+
+**Comment signaler une alerte ?**
+Jamais par la couleur seule : chaque alerte a une icône et un texte.
+Source : <https://www.w3.org/WAI/WCAG21/Understanding/use-of-color.html>
+
+**Comment organiser les traductions ?**
+Les textes sont séparés du code, dans un fichier par langue, pour ajouter une langue sans toucher aux
+écrans. La page déclare sa langue (`<html lang>`).
+Source : <https://www.w3.org/International/questions/qa-i18n>
+
+**Que faire des données liées lors d'une restauration ?**
+Une base relationnelle impose que ce qui est référencé existe. Avec la suppression logique, la ligne
+existe encore : c'est à l'application de refuser la restauration d'un élément dont le parent est supprimé.
+Source : <https://www.sqlite.org/foreignkeys.html>
+
 ## Choix techniques justifiés
 
 - **FlightPHP (squelette officiel) :** imposé ; micro-framework lisible, structure prête.

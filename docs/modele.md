@@ -16,6 +16,7 @@ erDiagram
     users ||--o{ password_resets : demande
     users |o--o{ audit_logs : agit
     users ||--o{ email_verifications : confirme
+    users ||--o| user_preferences : regle
 
     users { int id PK; string name; string email UK; string password_hash; string role; string status; string created_at; string email_verified_at }
     customers { int id PK; string name; string phone; string email; string address; string created_at; string deleted_at }
@@ -26,6 +27,7 @@ erDiagram
     order_status_history { int id PK; int order_id FK; int user_id FK; string old_status; string status; string created_at }
     password_resets { int id PK; int user_id FK; string token_hash UK; string expires_at }
     email_verifications { int id PK; int user_id FK; string email; string token_hash UK; string expires_at }
+    user_preferences { int user_id PK; string language; int notifications }
     mail_requests { int id PK; string kind; string email; string requested_at }
     login_attempts { int id PK; string email; string ip; string attempted_at }
     audit_logs { int id PK; int user_id FK; string action; string entity; int entity_id; string created_at }
@@ -46,6 +48,12 @@ erDiagram
 - Un service supprimé disparaît du catalogue mais reste visible dans les anciens dépôts.
 - La suppression définitive est refusée tant qu'une autre ligne référence l'élément
   (`ON DELETE RESTRICT`). Les lignes d'un dépôt sont supprimées avec lui (`CASCADE`).
+
+## Restauration depuis la corbeille
+
+- Restaurer un client ne restaure pas ses dépôts : chacun a été supprimé volontairement.
+- Un dépôt ne se restaure pas tant que son client est dans la corbeille ; de même pour un service
+  et sa catégorie. On ne crée ainsi jamais d'élément visible rattaché à un élément supprimé.
 
 ## Statuts
 
