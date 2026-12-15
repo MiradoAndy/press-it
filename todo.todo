@@ -316,8 +316,8 @@ TP Webservices REST avec versions (webservice/TP-Webservice-Versions.md, suivi :
     ✔ Routes /api/v1/orders (liste et détail), JSON, accès réservé aux comptes connectés @mirado
     ✔ Répondre aux 2 questions de la partie 2 dans le suivi @kanty
   Partie 3 : codes HTTP et erreurs JSON:
-    ☐ Classe de réponse JSON commune et 404 JSON sous /api (adresse inconnue, version inconnue, verbe refusé) @kanty
-    ☐ 401 sans connexion, 403 sans droit, 500 sans détail technique @kanty
+    ✔ Classe de réponse JSON commune et 404 JSON sous /api (adresse inconnue, version inconnue, verbe refusé) @kanty
+    ✔ 401 sans connexion, 403 sans droit, 500 sans détail technique @kanty
   Partie 4 : POST, PUT, DELETE:
     ☐ POST (201 + Location), PUT (200, statut avec transitions), DELETE (204, corbeille) @mirado
     ☐ Contrôler à la main que la page web reflète chaque appel @kanty

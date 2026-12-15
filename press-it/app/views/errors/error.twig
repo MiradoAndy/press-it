@@ -1,6 +1,6 @@
 {% extends 'layout.twig' %}
-{% set titles = {403: 'Accès refusé', 404: 'Page introuvable', 500: 'Erreur'} %}
-{% set texts = {403: "Votre rôle ne permet pas cette action.", 404: "Cette adresse ou cet élément n'existe pas.", 500: "Un problème est survenu. Réessayez dans un instant."} %}
+{% set titles = {403: 'Accès refusé', 404: 'Page introuvable', 405: 'Action impossible', 500: 'Erreur'} %}
+{% set texts = {403: "Votre rôle ne permet pas cette action.", 404: "Cette adresse ou cet élément n'existe pas.", 405: "Cette adresse n'accepte pas cette action.", 500: "Un problème est survenu. Réessayez dans un instant."} %}
 {% block title %}{{ titles[code] }}{% endblock %}
 {% block body %}
 <section class="card">

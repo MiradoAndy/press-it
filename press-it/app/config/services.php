@@ -167,11 +167,31 @@ $twig->addGlobal('role_labels', Role::LABELS);
 $twig->addGlobal('status_labels', OrderStatus::LABELS);
 $twig->addGlobal('status_groups', OrderStatus::GROUPS);
 
-// Adresse inexistante, et erreur interne hors mode debug : pages sans détail technique
-$app->map('notFound', fn () => $web->abort(404));
+// Adresse inexistante, verbe refusé et erreur interne hors mode debug : pages sans détail technique,
+// ou JSON pour les adresses de l'API (/api).
+$api = new \App\Api\Response($app);
+$isApi = static fn (): bool => preg_match('#^/api(/|$)#', (string) parse_url($app->request()->url, PHP_URL_PATH)) === 1;
+$app->map('notFound', function () use ($web, $api, $isApi) {
+    if ($isApi()) {
+        $api->error('Route introuvable.', 404, 'NOT_FOUND');
+    }
+    $web->abort(404);
+});
+$app->map('methodNotFound', function (\flight\net\Route $route) use ($app, $web, $api, $isApi) {
+    $allowed = \App\Api\Response::allowedMethods((string) parse_url($app->request()->url, PHP_URL_PATH))
+        ?? implode(', ', $route->methods);
+    $app->response()->setHeader('Allow', $allowed);
+    if ($isApi()) {
+        $api->error("Verbe non autorisé. Verbes acceptés : {$allowed}.", 405, 'METHOD_NOT_ALLOWED');
+    }
+    $web->abort(405);
+});
 if (!$config->isDebug()) {
-    $app->map('error', function (\Throwable $error) use ($web) {
+    $app->map('error', function (\Throwable $error) use ($web, $api, $isApi) {
         Debugger::log($error, Debugger::EXCEPTION);
+        if ($isApi()) {
+            $api->error('Erreur interne.', 500, 'INTERNAL_ERROR');
+        }
         $web->abort(500);
     });
 }
