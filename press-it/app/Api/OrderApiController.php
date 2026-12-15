@@ -55,7 +55,7 @@ abstract class OrderApiController
     {
         [$data, $check] = $this->validator->validate($this->body(), null);
         if (!$check->passes()) {
-            $this->response->error('Données invalides.', 400, 'VALIDATION');
+            $this->response->validation($check->errors());
         }
 
         $id = $this->orders->create($data, $this->web->auth->id());
@@ -80,7 +80,7 @@ abstract class OrderApiController
         if ($changesData) {
             [$data, $check] = $this->validator->validate($input, $order);
             if (!$check->passes()) {
-                $this->response->error('Données invalides.', 400, 'VALIDATION');
+                $this->response->validation($check->errors());
             }
         }
         $status = $this->newStatus($order, $input);
@@ -140,7 +140,7 @@ abstract class OrderApiController
         }
         $status = (new Validator($input))->value('status');
         if (!isset(OrderStatus::LABELS[$status])) {
-            $this->response->error('Statut non valide ou transition non autorisée.', 400, 'VALIDATION');
+            $this->response->validation(['status' => 'Statut inconnu : ' . implode(', ', array_keys(OrderStatus::LABELS)) . '.']);
         }
         if ($status === $order['status']) {
             return null;
@@ -151,7 +151,7 @@ abstract class OrderApiController
         if (in_array($status, OrderStatus::transitions($order['status'], true), true)) {
             $this->response->error('Seule la gestion peut annuler un dépôt.', 403, 'FORBIDDEN');
         }
-        $this->response->error('Statut non valide ou transition non autorisée.', 400, 'VALIDATION');
+        $this->response->validation(['status' => "Passage de « {$order['status']} » à « {$status} » non autorisé."]);
     }
 
     /** @return array<string,mixed> Corps JSON de la requête */
