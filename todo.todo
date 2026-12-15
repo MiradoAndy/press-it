@@ -324,7 +324,7 @@ TP Webservices REST avec versions (webservice/TP-Webservice-Versions.md, suivi :
   Partie 5 : validation et format d'erreur v1:
     ✔ Appeler la même validation depuis le web et l'API, format { "erreur": "champ : message" } @mirado
   Partie 6 : pourquoi versionner (exercice):
-    ☐ Classer les 6 changements (compatible ou cassant) avec une justification @kanty
+    ✔ Classer les 6 changements (compatible ou cassant) avec une justification @kanty
   Partie 7 : version 2:
     ☐ Écrire tests/v1.sh (au moins 6 appels) et enregistrer la référence avant de toucher au modèle @kanty
     ☐ Modèle : paramètres facultatifs et comptage, sans changer la v1 @mirado

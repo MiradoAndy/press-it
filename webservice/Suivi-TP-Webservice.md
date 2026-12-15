@@ -73,12 +73,12 @@ Collez, pour chaque partie terminée, la commande `curl` utilisée et les premi�
 
 | # | Changement | Compatible ou cassant | Justification (1 phrase) |
 |---|------------|-----------------------|--------------------------|
-| 1 | Ajouter le champ `email` | | |
-| 2 | Renommer `date_cmd` en `date_commande` | | |
-| 3 | Passer `montant` à un objet `{valeur, devise}` | | |
-| 4 | Ajouter le paramètre facultatif `?statut=` | | |
-| 5 | Entourer la liste d'un objet `{ "data": [...] }` | | |
-| 6 | Renvoyer 404 au lieu d'une liste vide | | |
+| 1 | Ajouter le champ `email` | compatible | Un client qui ignore ce champ continue de lire les autres comme avant. |
+| 2 | Renommer `date_cmd` en `date_commande` | cassant | Un client qui lit `date_cmd` ne trouve plus rien. |
+| 3 | Passer `montant` à un objet `{valeur, devise}` | cassant | Un client qui attend un nombre reçoit un objet et ne peut plus calculer. |
+| 4 | Ajouter le paramètre facultatif `?statut=` | compatible | Sans le paramètre, la réponse est exactement la même qu'avant. |
+| 5 | Entourer la liste d'un objet `{ "data": [...] }` | cassant | Un client qui parcourt un tableau reçoit un objet. |
+| 6 | Renvoyer 404 au lieu d'une liste vide | cassant | Un client traite le 404 comme une erreur alors qu'une liste vide est un cas normal. |
 
 ---
 
