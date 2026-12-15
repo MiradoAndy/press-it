@@ -304,6 +304,49 @@ Niveau 3, partie 2 : confort et robustesse (Avancement/Avancement_binome_niveau3
     ✔ Journal de séance, répartition et bilan final du projet @deux
 
 
+TP Webservices REST avec versions (webservice/TP-Webservice-Versions.md, suivi : webservice/Suivi-TP-Webservice.md):
+  Choix retenus : ressource = dépôts (orders), accès par la session de connexion, corps JSON (customer_id, deposit, pickup_date, lines), statut changé par PUT avec les transitions du web, branche etape-1-webservice, un commit par partie.
+  Partie 0 : préparation:
+    ☐ Branche etape-1-webservice et tag v0 sur l'état actuel @mirado
+    ☐ Vérifier que l'application démarre et que curl répond @kanty
+  Partie 1 : isoler le modèle:
+    ☐ Vérifier qu'aucun SQL ne reste dans les routes, contrôleurs et vues @kanty
+    ☐ Extraire la validation d'un dépôt du contrôleur vers une classe partagée @mirado
+  Partie 2 : première route API v1 (lecture):
+    ☐ Routes /api/v1/orders (liste et détail), JSON, accès réservé aux comptes connectés @mirado
+    ☐ Répondre aux 2 questions de la partie 2 dans le suivi @kanty
+  Partie 3 : codes HTTP et erreurs JSON:
+    ☐ Classe de réponse JSON commune et 404 JSON sous /api (adresse inconnue, version inconnue, verbe refusé) @kanty
+    ☐ 401 sans connexion, 403 sans droit, 500 sans détail technique @kanty
+  Partie 4 : POST, PUT, DELETE:
+    ☐ POST (201 + Location), PUT (200, statut avec transitions), DELETE (204, corbeille) @mirado
+    ☐ Contrôler à la main que la page web reflète chaque appel @kanty
+  Partie 5 : validation et format d'erreur v1:
+    ☐ Appeler la même validation depuis le web et l'API, format { "erreur": "champ : message" } @mirado
+  Partie 6 : pourquoi versionner (exercice):
+    ☐ Classer les 6 changements (compatible ou cassant) avec une justification @kanty
+  Partie 7 : version 2:
+    ☐ Écrire tests/v1.sh (au moins 6 appels) et enregistrer la référence avant de toucher au modèle @kanty
+    ☐ Modèle : paramètres facultatifs et comptage, sans changer la v1 @mirado
+    ☐ Présentateurs V1 et V2, contrôleur V2 avec les six changements du cahier @mirado
+    ☐ Erreurs v2 champ par champ, groupe /api/v2, tests/v2.sh @kanty
+    ☐ Rejouer tests/v1.sh : la v1 ne change pas d'un octet @kanty
+    ☐ Répondre aux 3 questions de la partie 7 dans le suivi @mirado
+  Partie 8 : annoncer le retrait de la v1:
+    ☐ Middleware Deprecation, Sunset et Link sur la v1 seulement @mirado
+    ☐ Vérifier que /api/v9/orders renvoie un 404 JSON @kanty
+  Partie 9 : documentation:
+    ☐ docs/API.md : routes, exemples curl, différences v1/v2, calendrier, conseil de migration @mirado
+  Partie 10 : pour aller plus loin (facultatif):
+    ☐ GET /api (versions et état), en-tête X-API-Version @kanty
+    ☐ Test automatisé qui échoue si un champ de la v1 change (dans composer check) @mirado
+  Livrables et suivi:
+    ☐ Contrôle qualité : composer check, secrets, droits des routes API @kanty
+    ☐ Remplir Suivi-TP-Webservice.md (preuves curl, temps, commits, IA, répartition, bilan) @deux
+    ☐ README : section API et lien vers docs/API.md @mirado
+    ☐ Poser le tag v1.0-api et pousser la branche et les tags @mirado
+
+
 Note de recherche (3 à 5 lignes par question, au moins une source fiable):
 
   Fonctionnalités:
