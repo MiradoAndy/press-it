@@ -1,0 +1,15 @@
+<?php
+
+/**
+ * Routes de l'API REST, sous /api (le contrôle d'accès est posé sur le groupe /api).
+ *
+ * @var \flight\net\Router $router
+ */
+
+use App\Api\V1\OrderControllerV1;
+use flight\net\Router;
+
+$router->group('/v1', function (Router $router) {
+    $router->get('/orders', [OrderControllerV1::class, 'index']);
+    $router->get('/orders/@id:[0-9]+', [OrderControllerV1::class, 'show']);
+});

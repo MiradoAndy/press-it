@@ -8,7 +8,9 @@
  * @var \flight\Engine $app
  */
 
+use App\Api\Response as ApiResponse;
 use App\Domain\Role;
+use App\Middleware\ApiMiddleware;
 use App\Middleware\CsrfMiddleware;
 use App\Middleware\RoleMiddleware;
 use App\Middleware\SecurityHeadersMiddleware;
@@ -34,3 +36,9 @@ $router->group('', function (Router $router) use ($account, $staff, $management,
         require $file;
     }
 }, [SecurityHeadersMiddleware::class, CsrfMiddleware::class]);
+
+// API JSON : hors du groupe ci-dessus (pas de pages HTML, pas de jeton de formulaire).
+$api = [new ApiMiddleware($web, new ApiResponse($app))];
+$router->group('/api', function (Router $router) {
+    require __DIR__ . '/api.php';
+}, $api); // @phpstan-ignore-line (le routeur accepte aussi des objets)

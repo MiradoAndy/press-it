@@ -85,6 +85,46 @@ class OrderRepository extends SoftDeletableRepository
         return [$where, $params];
     }
 
+    /**
+     * Tous les dépôts (ou une page), du plus ancien au plus récent. Sans paramètre :
+     * la liste complète, comme avant l'ajout de la pagination de l'API.
+     *
+     * @param string|null $status un statut, ou un groupe de statuts (voir OrderStatus::GROUPS)
+     * @return list<array<string,mixed>>
+     */
+    public function list(?string $status = null, ?int $limit = null, int $offset = 0): array
+    {
+        [$where, $params] = $this->statusCondition($status);
+        $sql = 'SELECT o.*, c.name AS customer_name ' . self::FROM . ' WHERE ' . implode(' AND ', $where) . ' ORDER BY o.id';
+        if ($limit !== null) {
+            $sql .= ' LIMIT ? OFFSET ?';
+            array_push($params, $limit, $offset);
+        }
+
+        return $this->all($sql, $params);
+    }
+
+    public function count(?string $status = null): int
+    {
+        [$where, $params] = $this->statusCondition($status);
+
+        return $this->scalar('SELECT COUNT(*) ' . self::FROM . ' WHERE ' . implode(' AND ', $where), $params);
+    }
+
+    /** @return array{0: list<string>, 1: list<mixed>} */
+    private function statusCondition(?string $status): array
+    {
+        $where = ['o.deleted_at IS NULL'];
+        $params = [];
+        if ($status !== null && $status !== '') {
+            $statuses = OrderStatus::matching($status);
+            $where[] = 'o.status IN (' . implode(', ', array_fill(0, count($statuses), '?')) . ')';
+            array_push($params, ...$statuses);
+        }
+
+        return [$where, $params];
+    }
+
     public function countLate(): int
     {
         return $this->scalar(
