@@ -1,0 +1,4 @@
+code: 400
+type: application/json
+location: 
+{"erreur":"status : Passage de « processing » à « collected » non autorisé."}

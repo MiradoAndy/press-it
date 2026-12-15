@@ -1,0 +1,4 @@
+code: 403
+type: application/json
+location: 
+{"erreur":"Seule la gestion peut annuler un dépôt."}

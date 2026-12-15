@@ -1,0 +1,4 @@
+code: 401
+type: application/json
+location: 
+{"erreur":"Connexion requise."}

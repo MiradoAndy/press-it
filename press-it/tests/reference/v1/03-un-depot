@@ -1,0 +1,4 @@
+code: 200
+type: application/json
+location: 
+{"id":1,"customer_id":10,"customer_name":"Mamy Rivo","status":"collected","deposit":0,"total":7500,"pickup_date":"<date>","created_at":"<date>","lines":[{"product_id":1,"product_name":"Lavage et repassage chemise","quantity":1,"unit_price":3000},{"product_id":2,"product_name":"Repassage chemise","quantity":3,"unit_price":1500}]}

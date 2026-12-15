@@ -1,0 +1,4 @@
+code: 200
+type: application/json
+location: 
+{"id":42,"customer_id":1,"customer_name":"Rakoto Jean","status":"processing","deposit":2000,"total":6000,"pickup_date":"<date>","created_at":"<date>","lines":[{"product_id":1,"product_name":"Lavage et repassage chemise","quantity":2,"unit_price":3000}]}
