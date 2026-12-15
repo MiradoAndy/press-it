@@ -307,11 +307,11 @@ Niveau 3, partie 2 : confort et robustesse (Avancement/Avancement_binome_niveau3
 TP Webservices REST avec versions (webservice/TP-Webservice-Versions.md, suivi : webservice/Suivi-TP-Webservice.md):
   Choix retenus : ressource = dépôts (orders), accès par la session de connexion, corps JSON (customer_id, deposit, pickup_date, lines), statut changé par PUT avec les transitions du web, branche etape-1-webservice, un commit par partie.
   Partie 0 : préparation:
-    ☐ Branche etape-1-webservice et tag v0 sur l'état actuel @mirado
-    ☐ Vérifier que l'application démarre et que curl répond @kanty
+    ✔ Branche etape-1-webservice et tag v0 sur l'état actuel @mirado
+    ✔ Vérifier que l'application démarre et que curl répond @kanty
   Partie 1 : isoler le modèle:
-    ☐ Vérifier qu'aucun SQL ne reste dans les routes, contrôleurs et vues @kanty
-    ☐ Extraire la validation d'un dépôt du contrôleur vers une classe partagée @mirado
+    ✔ Vérifier qu'aucun SQL ne reste dans les routes, contrôleurs et vues @kanty
+    ✔ Extraire la validation d'un dépôt du contrôleur vers une classe partagée @mirado
   Partie 2 : première route API v1 (lecture):
     ☐ Routes /api/v1/orders (liste et détail), JSON, accès réservé aux comptes connectés @mirado
     ☐ Répondre aux 2 questions de la partie 2 dans le suivi @kanty
@@ -338,8 +338,8 @@ TP Webservices REST avec versions (webservice/TP-Webservice-Versions.md, suivi :
   Partie 9 : documentation:
     ☐ docs/API.md : routes, exemples curl, différences v1/v2, calendrier, conseil de migration @mirado
   Partie 10 : pour aller plus loin (facultatif):
-    ☐ GET /api (versions et état), en-tête X-API-Version @kanty
-    ☐ Test automatisé qui échoue si un champ de la v1 change (dans composer check) @mirado
+    ✔ GET /api (versions et état), en-tête X-API-Version @kanty
+    ✔ Test automatisé qui échoue si un champ de la v1 change (dans composer check) @mirado
   Livrables et suivi:
     ☐ Contrôle qualité : composer check, secrets, droits des routes API @kanty
     ☐ Remplir Suivi-TP-Webservice.md (preuves curl, temps, commits, IA, répartition, bilan) @deux
