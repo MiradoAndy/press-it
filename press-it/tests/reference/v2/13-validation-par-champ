@@ -1,0 +1,4 @@
+code: 400
+type: application/json
+location: 
+{"erreur":{"code":"VALIDATION","message":"Les données envoyées ne sont pas valides.","champs":{"deposit":"L'acompte : nombre entier entre 0 et 100000000.","pickup_date":"La date de retrait : date non valide.","lines":"Ajoutez au moins une ligne."}}}

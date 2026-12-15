@@ -1,0 +1,4 @@
+code: 400
+type: application/json
+location: 
+{"erreur":{"code":"VALIDATION","message":"Les données envoyées ne sont pas valides.","champs":{"status":"Passage de « processing » à « collected » non autorisé."}}}

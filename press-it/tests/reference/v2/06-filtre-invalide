@@ -1,0 +1,4 @@
+code: 400
+type: application/json
+location: 
+{"erreur":{"code":"VALIDATION","message":"Les données envoyées ne sont pas valides.","champs":{"statut":"Valeurs possibles : deposited, processing, ready, collected, cancelled, pending, not_cancelled."}}}

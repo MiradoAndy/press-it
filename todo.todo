@@ -327,11 +327,11 @@ TP Webservices REST avec versions (webservice/TP-Webservice-Versions.md, suivi :
     ✔ Classer les 6 changements (compatible ou cassant) avec une justification @kanty
   Partie 7 : version 2:
     ✔ Écrire tests/v1.sh (au moins 6 appels) et enregistrer la référence avant de toucher au modèle @kanty
-    ☐ Modèle : paramètres facultatifs et comptage, sans changer la v1 @mirado
-    ☐ Présentateurs V1 et V2, contrôleur V2 avec les six changements du cahier @mirado
-    ☐ Erreurs v2 champ par champ, groupe /api/v2, tests/v2.sh @kanty
-    ☐ Rejouer tests/v1.sh : la v1 ne change pas d'un octet @kanty
-    ☐ Répondre aux 3 questions de la partie 7 dans le suivi @mirado
+    ✔ Modèle : paramètres facultatifs et comptage, sans changer la v1 @mirado
+    ✔ Présentateurs V1 et V2, contrôleur V2 avec les six changements du cahier @mirado
+    ✔ Erreurs v2 champ par champ, groupe /api/v2, tests/v2.sh @kanty
+    ✔ Rejouer tests/v1.sh : la v1 ne change pas d'un octet @kanty
+    ✔ Répondre aux 3 questions de la partie 7 dans le suivi @mirado
   Partie 8 : annoncer le retrait de la v1:
     ☐ Middleware Deprecation, Sunset et Link sur la v1 seulement @mirado
     ☐ Vérifier que /api/v9/orders renvoie un 404 JSON @kanty

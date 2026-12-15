@@ -1,0 +1,4 @@
+code: 200
+type: application/json
+location: 
+{"data":[{"id":37,"customer_id":4,"customer_name":"Voahirana Lala","status":"processing","deposit":{"valeur":0,"devise":"MGA"},"total":{"valeur":11000,"devise":"MGA"},"date_retrait":"<date>","date_depot":"<date>"},{"id":38,"customer_id":5,"customer_name":"Randria Paul","status":"deposited","deposit":{"valeur":0,"devise":"MGA"},"total":{"valeur":40000,"devise":"MGA"},"date_retrait":"<date>","date_depot":"<date>"}],"meta":{"page":1,"limite":2,"total":5,"pages":3}}

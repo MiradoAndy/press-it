@@ -1,0 +1,4 @@
+code: 200
+type: application/json
+location: 
+{"data":[{"id":3,"customer_id":1,"customer_name":"Rakoto Jean","status":"ready","deposit":{"valeur":0,"devise":"MGA"},"total":{"valeur":23000,"devise":"MGA"},"date_retrait":"<date>","date_depot":"<date>"},{"id":10,"customer_id":5,"customer_name":"Randria Paul","status":"ready","deposit":{"valeur":0,"devise":"MGA"},"total":{"valeur":24000,"devise":"MGA"},"date_retrait":"<date>","date_depot":"<date>"},{"id":12,"customer_id":12,"customer_name":"Sitraka Ny Aina","status":"ready","deposit":{"valeur":0,"devise":"MGA"},"total":{"valeur":12000,"devise":"MGA"},"date_retrait":"<date>","date_depot":"<date>"}],"meta":{"page":1,"limite":3,"total":9,"pages":3}}

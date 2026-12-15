@@ -86,19 +86,19 @@ Collez, pour chaque partie terminée, la commande `curl` utilisée et les premi�
 
 **Partie 2 — Que renvoie l'API quand la table est vide ? Est-ce du JSON valide ?**
 
-…
+Elle renvoie `[]` avec le code 200 (en v2, `{"data":[],"meta":{...,"total":0}}`). C'est du JSON valide : une liste vide est un cas normal, pas une erreur.
 
 **Partie 7 — Pourquoi n'est-il pas nécessaire de dupliquer le SQL entre la v1 et la v2 ?**
 
-…
+Le SQL est dans `OrderRepository`, appelé par les deux contrôleurs. Les versions ne diffèrent que par le présentateur (forme d'un dépôt) et l'enveloppe de la réponse.
 
 **Partie 7 — Où modifier le code si une nouvelle règle de validation apparaît ? Combien de fichiers sont concernés ?**
 
-…
+Dans `OrderValidator`, un seul fichier : le formulaire web, la v1 et la v2 l'appellent. Un fichier de plus ne serait nécessaire que si le format des messages d'erreur changeait.
 
 **Partie 7 — Quel changement du cahier aurait pu être ajouté à la v1 sans la casser ? Pourquoi ne l'a-t-on pas fait ?**
 
-…
+Le filtre `?statut=` : facultatif, il ne change rien pour un client qui ne l'envoie pas. On ne l'a pas fait pour garder la v1 figée, vérifiée octet par octet par `tests/v1.sh`, et regrouper les nouveautés dans la v2. La pagination, elle, aurait été cassante dès qu'elle s'applique par défaut.
 
 ---
 

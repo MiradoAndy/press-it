@@ -1,0 +1,4 @@
+code: 404
+type: application/json
+location: 
+{"erreur":{"code":"NOT_FOUND","message":"Dépôt introuvable."}}
