@@ -13,6 +13,8 @@ use flight\Engine;
  */
 class Response
 {
+    /** Versions publiées. */
+    private const VERSIONS = [1, 2];
     private const JSON_FLAGS = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES;
 
     public function __construct(private Engine $app)
@@ -21,6 +23,7 @@ class Response
 
     public function ok(mixed $data, int $code = 200): void
     {
+        $this->stamp();
         $this->app->json($data, $code, true, 'utf-8', self::JSON_FLAGS);
     }
 
@@ -33,6 +36,7 @@ class Response
     /** Suppression réussie : aucun corps. */
     public function noContent(): never
     {
+        $this->stamp();
         $this->app->halt(204);
         exit;
     }
@@ -46,6 +50,7 @@ class Response
         } else {
             $body = ['erreur' => $message];
         }
+        $this->stamp();
         // Une erreur peut survenir avant le groupe /v1 (route inconnue, connexion) : annoncer le retrait ici aussi.
         DeprecationMiddleware::announce($this->app->response(), (string) parse_url($this->app->request()->url, PHP_URL_PATH));
         $this->app->jsonHalt($body, $status, true, 'utf-8', self::JSON_FLAGS);
@@ -60,6 +65,19 @@ class Response
             ? 'Les données envoyées ne sont pas valides.'
             : $field . ' : ' . ($errors[$field] ?? 'valeur non valide');
         $this->error($message, 400, 'VALIDATION', $errors);
+    }
+
+    /** En-tête X-API-Version sur toute réponse d'une version existante. */
+    private function stamp(): void
+    {
+        if (in_array($this->version(), self::VERSIONS, true) && $this->isVersioned()) {
+            $this->app->response()->setHeader('X-API-Version', (string) $this->version());
+        }
+    }
+
+    private function isVersioned(): bool
+    {
+        return preg_match('#^/api/v\d+(/|$)#', (string) parse_url($this->app->request()->url, PHP_URL_PATH)) === 1;
     }
 
     /** Verbes acceptés par une adresse de l'API (null si l'adresse n'existe pas). */

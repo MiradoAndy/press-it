@@ -9,6 +9,7 @@
  */
 
 use App\Api\Response as ApiResponse;
+use App\Api\VersionController;
 use App\Domain\Role;
 use App\Middleware\ApiMiddleware;
 use App\Middleware\CsrfMiddleware;
@@ -38,6 +39,7 @@ $router->group('', function (Router $router) use ($account, $staff, $management,
 }, [SecurityHeadersMiddleware::class, CsrfMiddleware::class]);
 
 // API JSON : hors du groupe ci-dessus (pas de pages HTML, pas de jeton de formulaire).
+$router->get('/api', [VersionController::class, 'index']); // publique : liste les versions
 $api = [new ApiMiddleware($web, new ApiResponse($app))];
 $router->group('/api', function (Router $router) {
     require __DIR__ . '/api.php';

@@ -5,6 +5,7 @@ vérifie la démonstration, les droits et la sécurité. Vos données ne sont pa
 Usage (depuis press-it/) : composer test:e2e
 """
 import datetime
+import json
 import http.cookiejar
 import os
 import pathlib
@@ -33,6 +34,23 @@ def check(label, condition, detail=''):
     count += 1
     if not condition:
         fails.append(label + ' ' + str(detail)[:600])
+
+
+def api(client, method, path, body=None, content_type='application/json'):
+    """Appel JSON de l'API avec la session de ce client : (code, en-têtes, JSON ou None)."""
+    data = json.dumps(body).encode() if body is not None else None
+    request = urllib.request.Request(BASE + path, data, method=method)
+    if data is not None:
+        request.add_header('Content-Type', content_type)
+    try:
+        r = client.opener.open(request, timeout=20)
+        code, headers, text = r.status, r.headers, r.read().decode()
+    except urllib.error.HTTPError as e:
+        code, headers, text = e.code, e.headers, e.read().decode()
+    try:
+        return code, headers, json.loads(text) if text else None
+    except ValueError:
+        return code, headers, text
 
 
 def card(client, dashboard, ident):
@@ -291,6 +309,64 @@ try:
     check('journal', 'adresse e-mail vérifiée' in admin.get('/admin/journal')[1], admin.last)
     for name, client in [('employé', emp), ('gestionnaire', boss)]:
         check('journal refusé au ' + name, client.get('/admin/journal')[0] == 403)
+
+    # API REST : v1 figée, v2 conforme au cahier, erreurs JSON, droits et en-têtes de dépréciation
+    ae, ao, ab = emp, other, boss
+    V1_FIELDS = {'id', 'customer_id', 'customer_name', 'status', 'deposit', 'total', 'pickup_date', 'created_at'}
+    V2_FIELDS = {'id', 'customer_id', 'customer_name', 'status', 'deposit', 'total', 'date_retrait', 'date_depot'}
+    code, headers, body = api(visitor, 'GET', '/api/v1/orders')
+    check('API : 401 sans connexion', code == 401 and body == {'erreur': 'Connexion requise.'}, (code, body))
+    check('API : 401 v2 au format v2', api(visitor, 'GET', '/api/v2/orders')[2]['erreur']['code'] == 'UNAUTHENTICATED')
+    code, headers, body = api(ae, 'GET', '/api/v1/orders')
+    check('API v1 : liste complète sans enveloppe', code == 200 and isinstance(body, list) and len(body) >= 20, (code, str(body)[:200]))
+    check('API v1 : champs inchangés', all(set(o) == V1_FIELDS for o in body), set(body[0]))
+    check('API v1 : montants en nombres', isinstance(body[0]['total'], int))
+    check('API v1 : en-têtes de dépréciation', headers['Deprecation'] == 'true' and 'Sunset' in headers
+          and headers['Link'] == '</api/v2/orders>; rel="successor-version"' and headers['X-API-Version'] == '1', dict(headers))
+    check('API : type JSON', headers['Content-Type'].startswith('application/json'), headers['Content-Type'])
+    code, headers, body = api(ae, 'GET', '/api/v2/orders?page=2&limite=5')
+    check('API v2 : enveloppe et pagination', code == 200 and set(body) == {'data', 'meta'} and len(body['data']) == 5
+          and body['meta']['page'] == 2 and body['meta']['limite'] == 5 and body['meta']['total'] >= 20, str(body)[:300])
+    check('API v2 : champs et montants en objet', all(set(o) == V2_FIELDS for o in body['data'])
+          and body['data'][0]['total']['devise'] == 'MGA', str(body['data'][0]))
+    check('API v2 : pas de dépréciation', 'Deprecation' not in headers and headers['X-API-Version'] == '2', dict(headers))
+    ready = api(ae, 'GET', '/api/v2/orders?statut=ready&limite=100')[2]
+    check('API v2 : filtre par statut', ready['data'] and all(o['status'] == 'ready' for o in ready['data']), ready['meta'])
+    check('API v2 : statut inconnu refusé', api(ae, 'GET', '/api/v2/orders?statut=zzz')[0] == 400)
+    check('API v2 : limite bornée à 100', api(ae, 'GET', '/api/v2/orders?limite=5000')[2]['meta']['limite'] == 100)
+    versions = api(visitor, 'GET', '/api')[2]
+    check('API : liste des versions publique', [v['version'] for v in versions['versions']] == ['v1', 'v2'], versions)
+
+    new_order = {'customer_id': 1, 'deposit': 1000, 'pickup_date': '2030-01-01', 'lines': [{'product_id': 1, 'quantity': 2}]}
+    code, headers, body = api(ae, 'POST', '/api/v1/orders', new_order)
+    api_id = body['id'] if isinstance(body, dict) else 0
+    check('API : création 201 et Location', code == 201 and headers['Location'] == f'/api/v1/orders/{api_id}'
+          and body['total'] == sum(l['quantity'] * l['unit_price'] for l in body['lines']), (code, body))
+    check('API : le dépôt créé apparaît sur le site', f'Dépôt n° {api_id}' in ae.get(f'/orders/{api_id}')[1], ae.last[:200])
+    code, headers, body = api(ae, 'POST', '/api/v1/orders', {'customer_id': 1, 'deposit': -5})
+    check('API v1 : validation 400 avec un message', code == 400 and isinstance(body['erreur'], str) and body['erreur'].startswith('deposit :'), body)
+    code, headers, body = api(ae, 'POST', '/api/v2/orders', {'customer_id': 1, 'deposit': -5})
+    check('API v2 : validation 400 champ par champ', code == 400 and body['erreur']['code'] == 'VALIDATION'
+          and {'deposit', 'pickup_date', 'lines'} <= set(body['erreur']['champs']), body)
+    check('API : corps JSON invalide', api(ae, 'POST', '/api/v1/orders', [1, 2])[0] == 400)
+    check('API : type de contenu exigé', api(ae, 'POST', '/api/v1/orders', new_order, 'text/plain')[0] == 415)
+    code, headers, body = api(ae, 'GET', '/api/v1/orders/99999')
+    check('API : 404 JSON', code == 404 and body == {'erreur': 'Dépôt introuvable.'}, (code, body))
+    check('API : route inconnue en JSON', api(ae, 'GET', '/api/v1/inconnu')[2] == {'erreur': 'Route introuvable.'})
+    check('API : version inconnue en JSON', api(ae, 'GET', '/api/v9/orders')[0] == 404 and 'Deprecation' not in api(ae, 'GET', '/api/v9/orders')[1])
+    code, headers, body = api(ae, 'PATCH', f'/api/v1/orders/{api_id}', new_order)
+    check('API : 405 avec Allow', code == 405 and headers['Allow'] == 'GET, PUT, DELETE', (code, dict(headers)))
+    check("API : modification d'un dépôt d'un autre employé refusée", api(ao, 'PUT', f'/api/v1/orders/{api_id}', new_order)[0] == 403)
+    code, headers, body = api(ae, 'PUT', f'/api/v1/orders/{api_id}', dict(new_order, deposit=2000))
+    check('API : modification 200', code == 200 and body['deposit'] == 2000, (code, body))
+    check('API : statut suivant accepté', api(ae, 'PUT', f'/api/v1/orders/{api_id}', {'status': 'processing'})[2]['status'] == 'processing')
+    check('API : saut de statut refusé', api(ae, 'PUT', f'/api/v1/orders/{api_id}', {'status': 'collected'})[0] == 400)
+    check("API : annulation réservée à la gestion", api(ae, 'PUT', f'/api/v1/orders/{api_id}', {'status': 'cancelled'})[0] == 403)
+    check('API : suppression réservée à la gestion', api(ae, 'DELETE', f'/api/v1/orders/{api_id}')[0] == 403)
+    code, headers, body = api(ab, 'DELETE', f'/api/v2/orders/{api_id}')
+    check('API : suppression 204 sans corps', code == 204 and body is None, (code, body))
+    check('API : dépôt supprimé introuvable', api(ae, 'GET', f'/api/v2/orders/{api_id}')[2]['erreur']['code'] == 'NOT_FOUND')
+    check('API : dépôt supprimé en corbeille', f'Dépôt n° {api_id}' in ab.get('/trash')[1])
 
     # Déconnexion
     check('déconnexion', 'déconnecté' in emp.post('/orders', '/logout', {})[1] and emp.get('/orders')[2] == '/login', emp.last)
