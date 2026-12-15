@@ -336,7 +336,7 @@ TP Webservices REST avec versions (webservice/TP-Webservice-Versions.md, suivi :
     ✔ Middleware Deprecation, Sunset et Link sur la v1 seulement @mirado
     ✔ Vérifier que /api/v9/orders renvoie un 404 JSON @kanty
   Partie 9 : documentation:
-    ☐ docs/API.md : routes, exemples curl, différences v1/v2, calendrier, conseil de migration @mirado
+    ✔ docs/API.md : routes, exemples curl, différences v1/v2, calendrier, conseil de migration @mirado
   Partie 10 : pour aller plus loin (facultatif):
     ✔ GET /api (versions et état), en-tête X-API-Version @kanty
     ✔ Test automatisé qui échoue si un champ de la v1 change (dans composer check) @mirado
