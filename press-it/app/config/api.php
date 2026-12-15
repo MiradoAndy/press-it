@@ -12,4 +12,7 @@ use flight\net\Router;
 $router->group('/v1', function (Router $router) {
     $router->get('/orders', [OrderControllerV1::class, 'index']);
     $router->get('/orders/@id:[0-9]+', [OrderControllerV1::class, 'show']);
+    $router->post('/orders', [OrderControllerV1::class, 'store']);
+    $router->put('/orders/@id:[0-9]+', [OrderControllerV1::class, 'update']);
+    $router->delete('/orders/@id:[0-9]+', [OrderControllerV1::class, 'destroy']);
 });

@@ -319,8 +319,8 @@ TP Webservices REST avec versions (webservice/TP-Webservice-Versions.md, suivi :
     ✔ Classe de réponse JSON commune et 404 JSON sous /api (adresse inconnue, version inconnue, verbe refusé) @kanty
     ✔ 401 sans connexion, 403 sans droit, 500 sans détail technique @kanty
   Partie 4 : POST, PUT, DELETE:
-    ☐ POST (201 + Location), PUT (200, statut avec transitions), DELETE (204, corbeille) @mirado
-    ☐ Contrôler à la main que la page web reflète chaque appel @kanty
+    ✔ POST (201 + Location), PUT (200, statut avec transitions), DELETE (204, corbeille) @mirado
+    ✔ Contrôler à la main que la page web reflète chaque appel @kanty
   Partie 5 : validation et format d'erreur v1:
     ☐ Appeler la même validation depuis le web et l'API, format { "erreur": "champ : message" } @mirado
   Partie 6 : pourquoi versionner (exercice):
