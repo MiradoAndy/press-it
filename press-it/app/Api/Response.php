@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Api;
 
+use App\Middleware\DeprecationMiddleware;
 use flight\Engine;
 
 /**
@@ -45,6 +46,8 @@ class Response
         } else {
             $body = ['erreur' => $message];
         }
+        // Une erreur peut survenir avant le groupe /v1 (route inconnue, connexion) : annoncer le retrait ici aussi.
+        DeprecationMiddleware::announce($this->app->response(), (string) parse_url($this->app->request()->url, PHP_URL_PATH));
         $this->app->jsonHalt($body, $status, true, 'utf-8', self::JSON_FLAGS);
         exit;
     }

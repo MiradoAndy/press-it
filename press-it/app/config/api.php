@@ -8,6 +8,7 @@
 
 use App\Api\V1\OrderControllerV1;
 use App\Api\V2\OrderControllerV2;
+use App\Middleware\DeprecationMiddleware;
 use flight\net\Router;
 
 $router->group('/v1', function (Router $router) {
@@ -16,7 +17,7 @@ $router->group('/v1', function (Router $router) {
     $router->post('/orders', [OrderControllerV1::class, 'store']);
     $router->put('/orders/@id:[0-9]+', [OrderControllerV1::class, 'update']);
     $router->delete('/orders/@id:[0-9]+', [OrderControllerV1::class, 'destroy']);
-});
+}, [DeprecationMiddleware::class]);
 
 $router->group('/v2', function (Router $router) {
     $router->get('/orders', [OrderControllerV2::class, 'index']);
