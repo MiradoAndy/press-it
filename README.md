@@ -70,6 +70,13 @@ Tant que son adresse n'est pas vérifiée, un compte n'accède qu'à son profil.
 - Le tableau de bord signale les services en stock bas (5 ou moins) et les dépôts en retard
   (date de retrait dépassée, linge pas encore prêt).
 
+### API REST
+
+Les dépôts sont aussi disponibles en JSON : `/api/v1/orders` (dépréciée, retrait le 30 juin 2027) et
+`/api/v2/orders`. L'API utilise la session de connexion et les mêmes règles que les pages.
+Routes, exemples `curl`, différences entre les versions et migration : [docs/API.md](docs/API.md).
+`GET /api` liste les versions.
+
 `Ctrl + C` arrête le serveur.
 
 ## 4. Après chaque `git pull`
@@ -88,6 +95,7 @@ Si `config_sample.php` ou `.env.example` a changé, reporter les nouveautés dan
 |---|---|
 | `app/config/routes/` | Un fichier de routes par fonctionnalité, avec les droits |
 | `app/Controller/` | Reçoit la requête, valide, choisit la vue |
+| `app/Api/` | API JSON : contrôleur commun, présentateurs `V1` et `V2`, réponses |
 | `app/Repository/` | Tout le SQL |
 | `app/Domain/` | Règles métier (rôles, statuts) |
 | `app/Support/` | Validation, session, CSRF, listes |
@@ -109,7 +117,8 @@ Pour ajouter une fonctionnalité : une classe dans `Repository/`, un contrôleur
 | `composer test` | Règles métier et socle (PHPUnit) |
 | `composer analyse` | Types et erreurs de code (PHPStan) |
 | `composer test:e2e` | Application complète sur une base temporaire (Python 3 requis) |
-| `composer check` | Les trois à la suite |
+| `composer check` | Les trois à la suite (l'API est vérifiée par `test:e2e`) |
+| `bash tests/v1.sh` et `bash tests/v2.sh` | Réponses de l'API comparées aux références de `tests/reference/` (serveur jetable, `--save` pour réenregistrer) |
 
 GitHub Actions exécute `composer check` à chaque push et pull request.
 
