@@ -342,9 +342,9 @@ TP Webservices REST avec versions (webservice/TP-Webservice-Versions.md, suivi :
     ✔ Test automatisé qui échoue si un champ de la v1 change (dans composer check) @mirado
   Livrables et suivi:
     ✔ Contrôle qualité : composer check, secrets, droits des routes API @kanty
-    ☐ Remplir Suivi-TP-Webservice.md (preuves curl, temps, commits, IA, répartition, bilan) @deux
+    ✔ Remplir Suivi-TP-Webservice.md (preuves curl, temps, commits, IA, répartition, bilan) @deux
     ✔ README : section API et lien vers docs/API.md @mirado
-    ☐ Poser le tag v1.0-api et pousser la branche et les tags @mirado
+    ✔ Poser le tag v1.0-api et pousser la branche et les tags @mirado
 
 
 Note de recherche (3 à 5 lignes par question, au moins une source fiable):
